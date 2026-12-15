@@ -1,6 +1,6 @@
 <x-customer.layouts.app :title="__('Book a Ride')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Book a Ride') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Book a Ride') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Set your pickup, drop-off, and trip details — the same booking engine as our homepage, right here in your account.') }}</p>
     </div>
 

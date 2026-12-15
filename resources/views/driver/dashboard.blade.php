@@ -14,7 +14,7 @@
 
     {{-- Greeting --}}
     <div class="mb-4">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ $greeting }}, {{ $firstName }}</h2>
+        <h2 class="la-pagehead__title">{{ $greeting }}, {{ $firstName }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Ready for your next ride?') }}</p>
     </div>
 

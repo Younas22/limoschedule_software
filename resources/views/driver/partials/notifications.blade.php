@@ -6,7 +6,7 @@
 
 <div x-data="{ open: false }" class="relative">
     <button @click="open = !open" @click.outside="open = false"
-        class="tap-scale relative flex h-9 w-9 items-center justify-center rounded-lg border border-luxury-border text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+        class="la-iconbtn">
         <x-icon name="bell" class="h-4 w-4" />
         @if ($unreadCount > 0)
             <span class="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-luxury-gold px-1 text-[10px] font-bold text-luxury-black">
@@ -16,7 +16,7 @@
     </button>
 
     <div x-show="open" x-cloak x-transition
-        class="absolute end-0 z-30 mt-2 w-80 overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl sm:w-96">
+        class="la-menu !w-80 sm:!w-96">
         <div class="flex items-center justify-between border-b border-luxury-border px-4 py-3">
             <p class="text-sm font-semibold text-luxury-white">{{ __('Notifications') }}</p>
             @if ($unreadCount > 0)

@@ -1,6 +1,6 @@
 <x-customer.layouts.app :title="__('Profile Settings')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Profile Settings') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Profile Settings') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Update your personal information and profile photo.') }}</p>
     </div>
 
@@ -67,7 +67,7 @@
                     <div class="sm:col-span-2">
                         <x-admin.input-label for="gender" value="Gender" />
                         <select id="gender" name="gender"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                            class="la-input">
                             <option value="">{{ __('Prefer not to say') }}</option>
                             @foreach (\App\Models\Customer::GENDERS as $value => $label)
                                 <option value="{{ $value }}" @selected(old('gender', $customer->gender) === $value)>{{ __($label) }}</option>
@@ -83,7 +83,7 @@
 
         {{-- Change password --}}
         <div class="space-y-4">
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <div class="flex items-center gap-3">
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-luxury-gold/10 text-luxury-gold">
                         <x-icon name="lock" class="h-5 w-5" />
@@ -99,7 +99,7 @@
                 </a>
             </div>
 
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <p class="text-xs uppercase tracking-wide text-luxury-muted">{{ __('Member Since') }}</p>
                 <p class="mt-1 text-sm font-medium text-luxury-white">{{ $customer->created_at->format('M d, Y') }}</p>
             </div>

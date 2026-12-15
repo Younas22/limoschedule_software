@@ -20,36 +20,36 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="min-h-screen bg-luxury-charcoal font-sans text-luxury-white antialiased">
+<body class="min-h-screen font-sans antialiased">
     @include('components.page-progress')
     @include('components.notifications')
 
-    <div x-data="driverAppShell(@js($themeMode))" class="flex min-h-screen">
+    <div x-data="driverAppShell(@js($themeMode))" class="la-app la-shell">
 
         {{-- Mobile overlay --}}
         <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
-             class="fixed inset-0 z-30 bg-black/70 lg:hidden" x-transition.opacity></div>
+             class="la-overlay" x-transition.opacity></div>
 
         {{-- Sidebar --}}
         <aside
-            :class="sidebarOpen ? 'translate-x-0' : '{{ $direction === 'rtl' ? 'translate-x-full' : '-translate-x-full' }} lg:translate-x-0'"
-            class="fixed inset-y-0 start-0 z-40 flex w-72 flex-col border-e border-luxury-border bg-luxury-charcoal transition-transform duration-300 ease-in-out lg:static lg:translate-x-0">
+            :class="sidebarOpen ? 'translate-x-0' : '{{ $direction === 'rtl' ? 'translate-x-full' : '-translate-x-full' }}'"
+            class="la-sidebar theme-dark-scope">
             @include('driver.partials.sidebar')
         </aside>
 
         {{-- Main column --}}
-        <div class="flex min-h-screen flex-1 flex-col">
+        <div class="la-main">
             @include('driver.partials.topbar')
 
-            <main class="flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-6">
+            <main class="la-content">
                 @if (session('status'))
-                    <div class="mb-6 rounded-lg border border-luxury-gold/30 bg-luxury-gold/10 px-4 py-3 text-sm text-luxury-gold" role="status">
+                    <div class="la-alert la-alert--success" role="status">
                         {{ session('status') }}
                     </div>
                 @endif
 
                 @if (session('error'))
-                    <div class="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400" role="alert">
+                    <div class="la-alert la-alert--error" role="alert">
                         {{ session('error') }}
                     </div>
                 @endif

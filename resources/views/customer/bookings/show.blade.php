@@ -1,10 +1,10 @@
 <x-customer.layouts.app :title="__('Booking').' '.$booking->booking_number">
     <div class="mb-6 flex items-center justify-between">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ $booking->booking_number }}</h2>
+            <h2 class="la-pagehead__title">{{ $booking->booking_number }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Booked on :date', ['date' => $booking->created_at->format('M d, Y')]) }}</p>
         </div>
-        <a href="{{ route('customer.bookings.index') }}" class="text-sm text-luxury-muted hover:text-luxury-white">&larr; {{ __('Back') }}</a>
+        <a href="{{ route('customer.bookings.index') }}" class="la-btn la-btn--ghost">&larr; {{ __('Back') }}</a>
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -65,7 +65,7 @@
                 <x-dispatch-card :booking="$booking" :dispatch="$dispatch" :poll-url="route('customer.bookings.dispatch', $booking)" />
             @endif
 
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <p class="text-xs uppercase tracking-wide text-luxury-muted">{{ __('Payment Status') }}</p>
                 <div class="mt-2"><x-customer.payment-badge :status="$booking->payment_status" /></div>
                 <div class="mt-4 border-t border-luxury-border pt-4">

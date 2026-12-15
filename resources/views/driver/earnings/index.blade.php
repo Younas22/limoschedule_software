@@ -1,6 +1,6 @@
 <x-driver.layouts.app :title="__('Earnings')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Earnings') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Earnings') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Commission rate: :rate%', ['rate' => (float) $commissionRate]) }}</p>
     </div>
 
@@ -43,7 +43,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-6 py-10 text-center text-luxury-muted">{{ __('No paid trips yet.') }}</td>
+                            <td colspan="4" class="la-empty">{{ __('No paid trips yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -70,17 +70,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($bookings->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $bookings->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $bookings->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $bookings->currentPage(), 'last' => $bookings->lastPage()]) }}</p>
             <div>
                 @if ($bookings->hasMorePages())
-                    <a href="{{ $bookings->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $bookings->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

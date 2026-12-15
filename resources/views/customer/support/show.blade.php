@@ -6,7 +6,7 @@
         </a>
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-2xl font-semibold text-luxury-white">{{ $ticket->subject }}</h2>
+                <h2 class="la-pagehead__title">{{ $ticket->subject }}</h2>
                 <p class="mt-1 text-sm text-luxury-muted">
                     {{ $ticket->ticket_number }} &middot; {{ __('Opened :date', ['date' => $ticket->created_at->format('M d, Y')]) }}
                     @if ($ticket->booking)

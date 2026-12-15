@@ -1,6 +1,6 @@
 <x-customer.layouts.guest :title="__('Create Account')">
-    <h1 class="mb-1 text-xl font-semibold text-luxury-white">{{ __('Create your account') }}</h1>
-    <p class="mb-6 text-sm text-luxury-muted">{{ __('Book luxury rides in minutes.') }}</p>
+    <h1 class="ls-auth__title">{{ __('Create your account') }}</h1>
+    <p class="ls-auth__sub mb-7">{{ __('Book luxury rides in minutes.') }}</p>
 
     <form method="POST" action="{{ route('customer.register') }}" class="space-y-5">
         @csrf

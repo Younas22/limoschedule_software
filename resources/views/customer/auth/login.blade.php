@@ -1,9 +1,9 @@
 <x-customer.layouts.guest :title="__('Sign In')">
-    <h1 class="mb-1 text-xl font-semibold text-luxury-white">{{ __('Welcome back') }}</h1>
-    <p class="mb-6 text-sm text-luxury-muted">{{ __('Sign in to manage your rides.') }}</p>
+    <h1 class="ls-auth__title">{{ __('Welcome back') }}</h1>
+    <p class="ls-auth__sub mb-7">{{ __('Sign in to manage your rides.') }}</p>
 
     @if (session('status'))
-        <div class="mb-6 rounded-lg border border-luxury-gold/30 bg-luxury-gold/10 px-4 py-3 text-sm text-luxury-gold">
+        <div class="la-alert la-alert--success">
             {{ session('status') }}
         </div>
     @endif
@@ -31,7 +31,7 @@
         </div>
 
         <label class="flex items-center gap-2 text-sm text-luxury-muted">
-            <input type="checkbox" name="remember" class="rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-luxury-gold">
+            <input type="checkbox" name="remember" class="la-check">
             {{ __('Remember me') }}
         </label>
 

@@ -1,6 +1,6 @@
 <x-customer.layouts.guest :title="__('Reset Password')">
-    <h1 class="mb-1 text-xl font-semibold text-luxury-white">{{ __('Reset your password') }}</h1>
-    <p class="mb-6 text-sm text-luxury-muted">{{ __('Choose a new password for your account.') }}</p>
+    <h1 class="ls-auth__title">{{ __('Reset your password') }}</h1>
+    <p class="ls-auth__sub mb-7">{{ __('Choose a new password for your account.') }}</p>
 
     <form method="POST" action="{{ route('driver.password.store') }}" class="space-y-5">
         @csrf

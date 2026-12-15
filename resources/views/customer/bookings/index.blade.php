@@ -1,6 +1,6 @@
 <x-customer.layouts.app :title="$heading">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ $heading }}</h2>
+        <h2 class="la-pagehead__title">{{ $heading }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('View, search, and filter your ride history.') }}</p>
     </div>
 
@@ -28,12 +28,12 @@
         </button>
 
         @if ($search || $statusFilter)
-            <a href="{{ url()->current() }}" class="text-sm text-luxury-muted hover:text-luxury-white">{{ __('Clear') }}</a>
+            <a href="{{ url()->current() }}" class="la-btn la-btn--ghost">{{ __('Clear') }}</a>
         @endif
     </form>
 
     {{-- Desktop: table --}}
-    <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+    <div class="la-card hidden overflow-hidden sm:block">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -66,7 +66,7 @@
                             <td class="px-6 py-3"><x-customer.payment-badge :status="$booking->payment_status" /></td>
                             <td class="px-6 py-3">
                                 <div class="flex justify-end gap-2">
-                                    <a href="{{ route('customer.bookings.show', $booking) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                    <a href="{{ route('customer.bookings.show', $booking) }}" class="la-btn la-btn--secondary la-btn--xs">
                                         {{ __('View') }}
                                     </a>
                                 </div>
@@ -74,7 +74,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="px-6 py-10 text-center text-luxury-muted">
+                            <td colspan="9" class="la-empty">
                                 {{ ($search || $statusFilter) ? __('No bookings match your search.') : __('No bookings found.') }}
                             </td>
                         </tr>
@@ -119,7 +119,7 @@
                 </div>
             </a>
         @empty
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div class="la-card la-empty">
                 {{ ($search || $statusFilter) ? __('No bookings match your search.') : __('No bookings found.') }}
             </div>
         @endforelse
@@ -129,17 +129,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($bookings->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $bookings->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $bookings->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $bookings->currentPage(), 'last' => $bookings->lastPage()]) }}</p>
             <div>
                 @if ($bookings->hasMorePages())
-                    <a href="{{ $bookings->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $bookings->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

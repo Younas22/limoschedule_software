@@ -1,7 +1,7 @@
 <x-driver.layouts.app :title="__('Notifications')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Notifications') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Notifications') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Stay up to date on your assigned rides.') }}</p>
         </div>
         @if ($notifications->whereNull('read_at')->isNotEmpty())
@@ -12,7 +12,7 @@
         @endif
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="divide-y divide-luxury-border/60">
             @forelse ($notifications as $notification)
                 @php

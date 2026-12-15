@@ -15,40 +15,46 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="flex min-h-screen items-center justify-center bg-luxury-charcoal px-4 font-sans text-luxury-white antialiased">
+<body class="min-h-screen font-sans antialiased">
     @include('components.page-progress')
     @include('components.notifications')
 
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-        <div class="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-luxury-gold/10 blur-3xl"></div>
-    </div>
+    @php
+        // Photo for the left panel: the first active vehicle with an image.
+        $authPhoto = \App\Models\Vehicle::active()->whereNotNull('image')->orderBy('id', 'desc')->first()?->image_url;
+    @endphp
 
-    <div class="dashboard-page-enter relative w-full max-w-md py-10">
-        <div class="mb-8 flex flex-col items-center gap-3">
-            <a href="{{ route('pages.home') }}" class="flex flex-col items-center gap-3">
-                @if (setting('logo_url'))
-                    {{-- Natural aspect ratio, not squeezed into a fixed
-                         square box — the real logo is a wide wordmark, and
-                         forcing it into a 48×48 square shrank it down to a
-                         barely-visible sliver. The company-name caption
-                         below is dropped when a real logo renders (it
-                         already includes the name); the square lettermark
-                         fallback below is unaffected. --}}
-                    <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}" class="h-12 w-auto max-w-[240px] object-contain">
-                @else
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-luxury-gold text-lg font-bold text-luxury-black">
-                        {{ strtoupper(substr(setting('company_name', 'Limo Schedule'), 0, 1)) }}
-                    </div>
-                    <p class="text-sm uppercase tracking-[0.3em] text-luxury-muted">{{ setting('company_name', config('app.name', 'Limo Schedule')) }}</p>
-                @endif
-            </a>
-        </div>
+    {{-- Split auth screen — styles: resources/css/limo-theme.css (.ls-auth*). --}}
+    <div class="ls-auth la-app">
+        <aside class="ls-auth__aside theme-dark-scope">
+            @if ($authPhoto)
+                <img src="{{ $authPhoto }}" alt="">
+            @endif
+            <p class="ls-eyebrow">{{ setting('company_name', config('app.name')) }}</p>
+            <p class="mt-4 max-w-md text-4xl font-extrabold leading-tight tracking-tight">{{ __('Premium rides,') }} <span class="ls-accent">{{ __('managed in one place.') }}</span></p>
+            <p class="mt-4 max-w-md text-white/70">{{ setting('tagline') ?: __('Bookings, trips, payments and support — all from your account.') }}</p>
+        </aside>
 
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-8 shadow-2xl">
-            {{ $slot }}
-        </div>
+        <main class="ls-auth__main">
+            <div class="dashboard-page-enter w-full max-w-[27rem]">
+                <a href="{{ route('pages.home') }}" class="mb-8 flex justify-center">
+                    @if (setting('logo_url'))
+                        <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}" class="ls-auth-logo h-11 w-auto max-w-[230px] object-contain {{ setting('logo_dark_url') ? 'ls-logo-on-dark' : '' }}">
+                        @if (setting('logo_dark_url'))
+                            <img src="{{ setting('logo_dark_url') }}" alt="{{ setting('company_name') }}" class="ls-auth-logo ls-logo-on-light h-11 w-auto max-w-[230px] object-contain">
+                        @endif
+                    @else
+                        <span class="text-xl font-extrabold">{{ setting('company_name', config('app.name', 'Limo Schedule')) }}</span>
+                    @endif
+                </a>
 
-        <p class="mt-6 text-center text-xs text-luxury-muted">&copy; {{ now()->year }} {{ setting('company_name', config('app.name')) }}. {{ __('All rights reserved.') }}</p>
+                <div class="ls-auth__card">
+                    {{ $slot }}
+                </div>
+
+                <p class="mt-6 text-center text-xs text-luxury-muted">&copy; {{ now()->year }} {{ setting('company_name', config('app.name')) }}. {{ __('All rights reserved.') }}</p>
+            </div>
+        </main>
     </div>
 </body>
 </html>

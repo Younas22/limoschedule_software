@@ -1,7 +1,7 @@
 <x-customer.layouts.app :title="__('Notifications')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Notifications') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Notifications') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Stay up to date on your bookings and account.') }}</p>
         </div>
         @if ($notifications->whereNull('read_at')->isNotEmpty())
@@ -14,7 +14,7 @@
 
     <x-push-notification-toggle class="mb-6" />
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="divide-y divide-luxury-border/60">
             @forelse ($notifications as $notification)
                 @php
@@ -67,17 +67,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($notifications->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $notifications->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $notifications->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $notifications->currentPage(), 'last' => $notifications->lastPage()]) }}</p>
             <div>
                 @if ($notifications->hasMorePages())
-                    <a href="{{ $notifications->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $notifications->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

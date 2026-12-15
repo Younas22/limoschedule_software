@@ -1,6 +1,6 @@
 <x-customer.layouts.app :title="__('Preferences')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Preferences') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Preferences') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Language, currency, appearance, and notifications — changes save automatically.') }}</p>
     </div>
 
@@ -19,8 +19,8 @@
         </div>
 
         {{-- Language --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Language') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-4">{{ __('Language') }}</h3>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 @foreach ($languages as $language)
                     <button type="button" @click="setLocale('{{ $language->code }}')"
@@ -38,8 +38,8 @@
         </div>
 
         {{-- Currency --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Currency') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-4">{{ __('Currency') }}</h3>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 @foreach ($currencies as $currencyOption)
                     <button type="button" @click="setCurrency('{{ $currencyOption->code }}')"
@@ -53,8 +53,8 @@
         </div>
 
         {{-- Appearance --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('Appearance') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-1">{{ __('Appearance') }}</h3>
             <p class="mb-4 text-xs text-luxury-muted">{{ __('Applies to your dashboard only.') }}</p>
             <div class="grid grid-cols-2 gap-3 sm:max-w-sm">
                 <button type="button" @click="setTheme('dark')"
@@ -73,8 +73,8 @@
         </div>
 
         {{-- Notification Preferences --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Notification Preferences') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-4">{{ __('Notification Preferences') }}</h3>
 
             <div class="space-y-3">
                 <div class="flex items-center justify-between rounded-xl border border-luxury-border bg-luxury-graphite/40 p-4">

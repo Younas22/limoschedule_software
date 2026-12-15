@@ -4,7 +4,7 @@
             <x-icon name="chevron-left" class="h-4 w-4 rtl:rotate-180" />
             {{ __('Back to Support') }}
         </a>
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('New Support Ticket') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('New Support Ticket') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __("Tell us what's going on and we'll get back to you shortly.") }}</p>
     </div>
 
@@ -23,7 +23,7 @@
                     <div>
                         <x-admin.input-label for="booking_id" value="Related Booking (optional)" />
                         <select id="booking_id" name="booking_id"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                            class="la-input">
                             <option value="">{{ __('None') }}</option>
                             @foreach ($bookings as $booking)
                                 <option value="{{ $booking->id }}" @selected((string) old('booking_id') === (string) $booking->id)>
@@ -38,7 +38,7 @@
                 <div>
                     <x-admin.input-label for="message" value="Message" />
                     <textarea id="message" name="message" rows="6" required
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('message') }}</textarea>
+                        class="la-input">{{ old('message') }}</textarea>
                     <x-admin.input-error :messages="$errors->get('message')" />
                 </div>
 

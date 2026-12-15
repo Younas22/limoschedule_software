@@ -1,6 +1,6 @@
 <x-driver.layouts.app :title="__('Profile Settings')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Profile Settings') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Profile Settings') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Update your contact information and photo.') }}</p>
     </div>
 
@@ -37,7 +37,7 @@
             </div>
             <x-admin.input-error :messages="$errors->get('photo')" />
 
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <p class="text-xs font-semibold uppercase tracking-wider text-luxury-muted">{{ __('Contact Information') }}</p>
 
                 <div>
@@ -61,7 +61,7 @@
                 <div>
                     <x-admin.input-label for="address" value="{{ __('Address') }}" />
                     <textarea id="address" name="address" rows="2"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('address', $driver->address) }}</textarea>
+                        class="la-input">{{ old('address', $driver->address) }}</textarea>
                     <x-admin.input-error :messages="$errors->get('address')" />
                 </div>
             </div>
@@ -74,7 +74,7 @@
         {{-- Vehicle — read-only, assigned by the admin; shown here so it's
              actually visible somewhere in the driver panel at all. --}}
         <div class="space-y-4">
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <p class="text-xs font-semibold uppercase tracking-wider text-luxury-muted">{{ __('Your Vehicle') }}</p>
                 @if ($driver->vehicle)
                     <div class="mt-4 flex items-center gap-3">
@@ -99,7 +99,7 @@
                 @endif
             </div>
 
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <p class="text-xs font-semibold uppercase tracking-wider text-luxury-muted">{{ __('Status') }}</p>
                 <div class="mt-3 flex items-center gap-2">
                     <span class="h-2 w-2 rounded-full {{ $driver->is_online ? 'bg-emerald-400' : 'bg-luxury-muted' }}"></span>

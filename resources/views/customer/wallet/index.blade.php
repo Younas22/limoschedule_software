@@ -1,7 +1,7 @@
 <x-customer.layouts.app :title="__('Wallet')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Wallet') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Wallet') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Track your balance, loyalty points, and transaction history.') }}</p>
         </div>
 
@@ -66,21 +66,21 @@
             <p class="text-xs font-medium uppercase tracking-wider text-luxury-muted">{{ __('Wallet Balance') }}</p>
             <p class="mt-3 text-3xl font-semibold text-luxury-gold">{{ currency($balance) }}</p>
         </div>
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <p class="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-luxury-muted">
                 <x-icon name="arrow-down" class="h-3.5 w-3.5 text-emerald-400" />
                 {{ __('Total Credited') }}
             </p>
             <p class="mt-3 text-3xl font-semibold text-emerald-400">{{ currency($totalCredited) }}</p>
         </div>
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <p class="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-luxury-muted">
                 <x-icon name="arrow-up" class="h-3.5 w-3.5 text-red-400" />
                 {{ __('Total Debited') }}
             </p>
             <p class="mt-3 text-3xl font-semibold text-red-400">{{ currency($totalDebited) }}</p>
         </div>
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <p class="text-xs font-medium uppercase tracking-wider text-luxury-muted">{{ __('Loyalty Points') }}</p>
             <p class="mt-3 text-3xl font-semibold text-luxury-white">{{ number_format($loyaltyPoints) }}</p>
         </div>
@@ -133,7 +133,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-10 text-center text-luxury-muted">{{ __('No transactions yet.') }}</td>
+                            <td colspan="5" class="la-empty">{{ __('No transactions yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -170,17 +170,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($transactions->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $transactions->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $transactions->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $transactions->currentPage(), 'last' => $transactions->lastPage()]) }}</p>
             <div>
                 @if ($transactions->hasMorePages())
-                    <a href="{{ $transactions->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $transactions->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

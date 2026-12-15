@@ -10,7 +10,7 @@
     <div class="{{ $hasPrimaryAction ? 'pb-24 lg:pb-0' : '' }}">
         <div class="mb-6 flex items-center justify-between">
             <div>
-                <h2 class="text-2xl font-semibold text-luxury-white">{{ $booking->booking_number }}</h2>
+                <h2 class="la-pagehead__title">{{ $booking->booking_number }}</h2>
                 <p class="mt-1 text-sm text-luxury-muted">{{ __('Booked on :date', ['date' => $booking->created_at->format('M d, Y')]) }}</p>
             </div>
             <a href="{{ route('driver.bookings.index') }}" class="hidden text-sm text-luxury-muted hover:text-luxury-white lg:block">&larr; {{ __('Back') }}</a>
@@ -92,7 +92,7 @@
             </div>
 
             <div class="space-y-4">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+                <div class="la-card la-section">
                     <div class="flex items-center gap-3">
                         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-luxury-gold/10 text-luxury-gold">
                             <x-icon name="user" class="h-5 w-5" />
@@ -110,7 +110,7 @@
                     @endif
                 </div>
 
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+                <div class="la-card la-section">
                     <p class="text-[11px] uppercase tracking-wide text-luxury-muted">{{ __('Fare') }}</p>
                     <p class="mt-1 text-2xl font-semibold text-luxury-gold">{{ currency($booking->fare_amount) }}</p>
                     <div class="mt-2"><x-customer.payment-badge :status="$booking->payment_status" /></div>

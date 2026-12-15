@@ -1,12 +1,12 @@
 <x-driver.layouts.app :title="__('Security')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Security') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Security') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage your account password.') }}</p>
     </div>
 
     <div class="max-w-2xl">
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Change Password') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-4">{{ __('Change Password') }}</h3>
             <form method="POST" action="{{ route('driver.security.update') }}" class="space-y-5">
                 @csrf
                 @method('PUT')

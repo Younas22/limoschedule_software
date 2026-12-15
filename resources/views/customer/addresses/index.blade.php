@@ -26,9 +26,9 @@
     @endonce
 
     <div x-data="{ showForm: false }">
-        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="la-pagehead">
             <div>
-                <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Saved Addresses') }}</h2>
+                <h2 class="la-pagehead__title">{{ __('Saved Addresses') }}</h2>
                 <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage your frequent pickup and drop-off locations.') }}</p>
             </div>
             <button type="button" @click="showForm = !showForm" class="tap-scale inline-flex items-center gap-2 rounded-lg bg-luxury-gold px-4 py-2.5 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light">
@@ -58,7 +58,7 @@
                     </div>
                     <textarea id="address_line" name="address_line" rows="2" required x-ref="addressInput" x-model="addressLine"
                         @input="lat = null; lng = null; placeId = null; cityName = null"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('address_line') }}</textarea>
+                        class="la-input">{{ old('address_line') }}</textarea>
                     <x-admin.input-error :messages="$errors->get('address_line')" />
                     <p x-show="locateError" x-cloak x-text="locateError" class="mt-1 text-xs text-red-400"></p>
                     <p x-show="cityName" x-cloak class="mt-1 text-xs text-luxury-muted">
@@ -118,7 +118,7 @@
                 </div>
 
                 <label class="flex items-center gap-2 text-sm text-luxury-muted">
-                    <input type="checkbox" name="is_default" value="1" class="rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-luxury-gold">
+                    <input type="checkbox" name="is_default" value="1" class="la-check">
                     {{ __('Set as default') }}
                 </label>
                 <div class="sm:col-span-2">

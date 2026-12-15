@@ -16,7 +16,7 @@
     </button>
 
     <div x-show="open" x-cloak x-transition
-        class="absolute end-0 z-30 mt-2 w-80 overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl sm:w-96">
+        class="la-menu !w-80 sm:!w-96">
         <div class="flex items-center justify-between border-b border-luxury-border px-4 py-3">
             <p class="text-sm font-semibold text-luxury-white">{{ __('Notifications') }}</p>
             @if ($unreadCount > 0)

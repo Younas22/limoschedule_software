@@ -1,6 +1,6 @@
 <x-customer.layouts.app :title="__('Favorites')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Favorites') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Favorites') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Vehicles you\'ve saved for quick booking.') }}</p>
     </div>
 
@@ -15,17 +15,17 @@
             <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
                 <div>
                     @if ($vehicles->onFirstPage())
-                        <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                        <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                     @else
-                        <a href="{{ $vehicles->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                        <a href="{{ $vehicles->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                     @endif
                 </div>
                 <p>{{ __('Page :current of :last', ['current' => $vehicles->currentPage(), 'last' => $vehicles->lastPage()]) }}</p>
                 <div>
                     @if ($vehicles->hasMorePages())
-                        <a href="{{ $vehicles->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                        <a href="{{ $vehicles->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                     @else
-                        <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                        <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                     @endif
                 </div>
             </div>

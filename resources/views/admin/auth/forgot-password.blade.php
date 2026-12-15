@@ -1,9 +1,9 @@
 <x-admin.layouts.guest :title="__('Forgot Password')">
-    <h1 class="mb-1 text-xl font-semibold text-luxury-white">{{ __('Forgot your password?') }}</h1>
-    <p class="mb-6 text-sm text-luxury-muted">{{ __("Enter your email and we'll send you a reset link.") }}</p>
+    <h1 class="ls-auth__title">{{ __('Forgot your password?') }}</h1>
+    <p class="ls-auth__sub mb-7">{{ __("Enter your email and we'll send you a reset link.") }}</p>
 
     @if (session('status'))
-        <div class="mb-6 rounded-lg border border-luxury-gold/30 bg-luxury-gold/10 px-4 py-3 text-sm text-luxury-gold">
+        <div class="la-alert la-alert--success">
             {{ session('status') }}
         </div>
     @endif

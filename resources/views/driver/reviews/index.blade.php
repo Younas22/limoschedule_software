@@ -1,7 +1,7 @@
 <x-driver.layouts.app :title="__('Reviews')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Reviews') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Reviews') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('What customers are saying about you.') }}</p>
         </div>
         @if ($averageRating)
@@ -14,7 +14,7 @@
 
     <div class="space-y-4">
         @forelse ($reviews as $review)
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm font-semibold text-luxury-white">{{ $review->customer?->name ?? __('Customer') }}</p>
@@ -38,17 +38,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($reviews->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $reviews->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $reviews->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $reviews->currentPage(), 'last' => $reviews->lastPage()]) }}</p>
             <div>
                 @if ($reviews->hasMorePages())
-                    <a href="{{ $reviews->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $reviews->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

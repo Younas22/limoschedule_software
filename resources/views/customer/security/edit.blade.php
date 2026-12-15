@@ -1,13 +1,13 @@
 <x-customer.layouts.app :title="__('Security')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Security') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Security') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage your password, sessions, and account security.') }}</p>
     </div>
 
     <div class="max-w-2xl space-y-6">
         {{-- Change Password --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Change Password') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-4">{{ __('Change Password') }}</h3>
             <form method="POST" action="{{ route('customer.security.update') }}" class="space-y-5">
                 @csrf
                 @method('PUT')
@@ -35,7 +35,7 @@
         </div>
 
         {{-- Active Sessions --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Active Sessions') }}</h3>
                 @if ($activeSessions->count() > 1)
@@ -81,8 +81,8 @@
         </div>
 
         {{-- Login History --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Login History') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-4">{{ __('Login History') }}</h3>
 
             <div class="space-y-3">
                 @forelse ($loginHistories as $history)
@@ -104,16 +104,16 @@
                 <div class="mt-5 flex items-center justify-between text-sm text-luxury-muted">
                     <div>
                         @if ($loginHistories->onFirstPage())
-                            <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                            <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                         @else
-                            <a href="{{ $loginHistories->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                            <a href="{{ $loginHistories->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                         @endif
                     </div>
                     <div>
                         @if ($loginHistories->hasMorePages())
-                            <a href="{{ $loginHistories->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                            <a href="{{ $loginHistories->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                         @else
-                            <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                            <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                         @endif
                     </div>
                 </div>
@@ -121,8 +121,8 @@
         </div>
 
         {{-- Future-ready --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-            <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('More Security Options') }}</h3>
+        <div class="la-card la-section">
+            <h3 class="la-card__title mb-1">{{ __('More Security Options') }}</h3>
             <p class="mb-4 text-xs text-luxury-muted">{{ __('These features are architected and on the roadmap — not yet active.') }}</p>
 
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">

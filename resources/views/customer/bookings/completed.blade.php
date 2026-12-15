@@ -1,7 +1,7 @@
 <x-customer.layouts.app :title="__('Completed Trips')">
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Completed Trips') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Completed Trips') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Your ride history, drivers, and vehicles.') }}</p>
         </div>
         <div class="rounded-2xl border border-luxury-gold/30 bg-gradient-to-br from-luxury-charcoal to-luxury-graphite px-5 py-3 sm:text-end">
@@ -22,13 +22,13 @@
             {{ __('Search') }}
         </button>
         @if ($search)
-            <a href="{{ route('customer.bookings.completed') }}" class="text-sm text-luxury-muted hover:text-luxury-white">{{ __('Clear') }}</a>
+            <a href="{{ route('customer.bookings.completed') }}" class="la-btn la-btn--ghost">{{ __('Clear') }}</a>
         @endif
     </form>
 
     <div class="mx-auto max-w-2xl space-y-5">
         @forelse ($bookings as $booking)
-            <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+            <div class="la-card overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-luxury-border bg-luxury-graphite/40 px-5 py-3">
                     <div class="flex items-center gap-2">
                         <x-customer.status-badge :status="$booking->status" />
@@ -139,17 +139,17 @@
         <div class="mx-auto mt-6 flex max-w-2xl items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($bookings->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $bookings->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $bookings->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $bookings->currentPage(), 'last' => $bookings->lastPage()]) }}</p>
             <div>
                 @if ($bookings->hasMorePages())
-                    <a href="{{ $bookings->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $bookings->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

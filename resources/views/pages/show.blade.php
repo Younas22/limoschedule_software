@@ -27,7 +27,13 @@
     @endif
 
     @if ($breadcrumbItems)
-        <x-breadcrumbs :items="$breadcrumbItems" />
+        {{-- Pages that open with their own photo banner (service pages) get a
+             slim breadcrumb bar; every other inner page gets the full title band. --}}
+        @if ($sections->first()?->type === 'hero')
+            <x-breadcrumbs :items="$breadcrumbItems" />
+        @else
+            <x-page-header :title="__($page->name)" :subtitle="$page->meta_description ? \Illuminate\Support\Str::limit($page->meta_description, 170) : null" :items="$breadcrumbItems" />
+        @endif
     @endif
 
     @forelse ($sections as $section)

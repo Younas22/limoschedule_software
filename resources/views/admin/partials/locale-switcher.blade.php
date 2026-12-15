@@ -6,7 +6,7 @@
 @if ($currentLanguage && $activeLanguages->count() > 1)
     <div x-data="{ open: false }" class="relative inline-block">
         <button type="button" @click="open = !open" @click.outside="open = false"
-            class="tap-scale flex h-9 w-full items-center gap-1.5 whitespace-nowrap rounded-lg border border-luxury-border px-2.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-white">
+            class="la-iconbtn !w-auto gap-1.5 px-2.5 text-xs font-semibold">
             @if ($currentLanguage->flag_country_code)
                 <span class="fi fi-{{ $currentLanguage->flag_country_code }} shrink-0 rounded-sm"></span>
             @endif
@@ -15,7 +15,7 @@
         </button>
 
         <div x-show="open" x-cloak x-transition
-            class="absolute end-0 top-full z-30 w-full overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl">
+            class="la-menu !w-44">
             @foreach ($activeLanguages as $language)
                 <form method="POST" action="{{ route('admin.locale.switch', $language->code) }}">
                     @csrf

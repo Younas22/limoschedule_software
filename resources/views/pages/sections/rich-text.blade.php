@@ -1,21 +1,15 @@
-@props(['section'])
+@props(['section', 'page' => null])
 
-<section class="border-b border-luxury-border">
-    <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
-        @if ($section->heading)
-            <h2 class="text-2xl font-semibold text-luxury-white sm:text-3xl">{{ __($section->heading) }}</h2>
-        @endif
-        <div class="richtext-content mt-4 text-luxury-muted">
-            {!! __($section->body) !!}
+{{-- Long-form admin content (About story, legal pages). Typography: .ls-prose in limo-theme.css. --}}
+<section class="ls-section">
+    <div class="ls-container">
+        <div class="ls-doc">
+            @if ($section->heading && ! ($page && strcasecmp(trim(__($section->heading)), trim(__($page->name))) === 0))
+                <x-section-head :heading="$section->heading" align="start" class="mb-8" />
+            @endif
+            <div class="ls-prose">
+                {!! __($section->body) !!}
+            </div>
         </div>
     </div>
 </section>
-
-<style>
-    .richtext-content h2 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; color: #f4f4f5; }
-    .richtext-content h3 { font-size: 1.1rem; font-weight: 600; margin: 1rem 0 0.5rem; color: #f4f4f5; }
-    .richtext-content p { margin: 0.75rem 0; line-height: 1.7; }
-    .richtext-content ul { list-style: disc; padding-inline-start: 1.5rem; margin: 0.75rem 0; }
-    .richtext-content ol { list-style: decimal; padding-inline-start: 1.5rem; margin: 0.75rem 0; }
-    .richtext-content a { color: #c9a227; text-decoration: underline; }
-</style>

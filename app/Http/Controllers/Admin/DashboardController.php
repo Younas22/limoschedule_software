@@ -35,7 +35,7 @@ class DashboardController extends Controller
 
         $recentBookings = Booking::with(['customer', 'driver', 'vehicle'])
             ->latest()
-            ->take(5)
+            ->take(8)
             ->get();
 
         $onlineDrivers = Driver::where('is_online', true)->get();
@@ -44,6 +44,19 @@ class DashboardController extends Controller
             'online' => $onlineDrivers->count(),
             'busy' => $onlineDrivers->filter(fn (Driver $d) => (bool) $d->activeBooking())->count(),
         ];
+
+        // Bookings per pickup day for the last 7 days (dashboard mini chart).
+        $weekCounts = Booking::query()
+            ->whereDate('pickup_datetime', '>=', now()->subDays(6)->toDateString())
+            ->whereDate('pickup_datetime', '<=', now()->toDateString())
+            ->selectRaw('DATE(pickup_datetime) as day, COUNT(*) as total')
+            ->groupBy('day')
+            ->pluck('total', 'day');
+        $weekly = collect(range(6, 0))->map(function (int $daysAgo) use ($weekCounts) {
+            $date = now()->subDays($daysAgo);
+
+            return ['label' => $date->format('D'), 'total' => (int) ($weekCounts[$date->toDateString()] ?? 0)];
+        })->values();
 
         $pushStatus = PushNotificationSetting::current();
         $pushSubscriptionCount = PushSubscription::count();
@@ -58,7 +71,8 @@ class DashboardController extends Controller
             'unassignedBookings',
             'activeRides',
             'pushStatus',
-            'pushSubscriptionCount'
+            'pushSubscriptionCount',
+            'weekly'
         ));
     }
 }

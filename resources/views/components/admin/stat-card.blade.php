@@ -1,20 +1,14 @@
-@props(['label', 'value', 'trend' => null])
+@props(['label', 'value', 'trend' => null, 'href' => null, 'tone' => null])
 
-<div class="group relative overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal p-6 transition hover:border-luxury-gold/40">
-    <div class="absolute -end-6 -top-6 h-24 w-24 rounded-full bg-luxury-gold/5 blur-2xl transition group-hover:bg-luxury-gold/10"></div>
+@php $tag = $href ? 'a' : 'div'; @endphp
 
-    <div class="relative flex items-start justify-between">
-        <div>
-            <p class="text-xs font-medium uppercase tracking-wider text-luxury-muted">{{ $label }}</p>
-            <p class="mt-3 text-3xl font-semibold text-luxury-white">{{ $value }}</p>
-
-            @if ($trend)
-                <p class="mt-2 text-xs text-luxury-gold">{{ $trend }}</p>
-            @endif
-        </div>
-
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-luxury-gold/10 text-luxury-gold">
-            {{ $slot }}
-        </div>
+<{{ $tag }} @if ($href) href="{{ $href }}" @endif {{ $attributes->merge(['class' => 'la-stat'.($tone ? ' la-stat--'.$tone : '')]) }}>
+    <div class="min-w-0">
+        <p class="la-stat__label">{{ $label }}</p>
+        <p class="la-stat__value">{{ $value }}</p>
+        @if ($trend)
+            <p class="la-stat__hint">{{ $trend }}</p>
+        @endif
     </div>
-</div>
+    <span class="la-stat__icon">{{ $slot }}</span>
+</{{ $tag }}>

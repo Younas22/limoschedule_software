@@ -27,81 +27,62 @@
 @endphp
 
 @if ($vehicles->isNotEmpty())
-    <section class="border-b border-luxury-border" x-data="fleetShowcase({{ \Illuminate\Support\Js::from($searchIndex) }})">
-        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            @if ($section->heading || $section->subheading)
-                <div class="mx-auto max-w-2xl text-center">
-                    @if ($section->heading)
-                        <h2 class="text-2xl font-semibold text-luxury-white sm:text-3xl">{{ __($section->heading) }}</h2>
-                    @endif
-                    @if ($section->subheading)
-                        <p class="mt-3 text-luxury-muted">{{ __($section->subheading) }}</p>
-                    @endif
-                </div>
-            @endif
+    <section class="ls-section" x-data="fleetShowcase({{ \Illuminate\Support\Js::from($searchIndex) }})">
+        <div class="ls-container">
+            <div class="ls-section-head--split">
+                <x-section-head :eyebrow="__('Our Fleet')" :heading="$section->heading" :subheading="$section->subheading" align="start" class="max-w-2xl" />
+
+                @if ($layout === 'slider')
+                    <div class="ls-arrows">
+                        <button type="button" @click="scrollPrev" aria-label="{{ __('Previous') }}" class="ls-arrow">
+                            <x-icon name="chevron-left" class="h-4 w-4 rtl:rotate-180" />
+                        </button>
+                        <button type="button" @click="scrollNext" aria-label="{{ __('Next') }}" class="ls-arrow">
+                            <x-icon name="chevron-right" class="h-4 w-4 rtl:rotate-180" />
+                        </button>
+                    </div>
+                @endif
+            </div>
 
             {{-- Filter + Search --}}
-            <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" @click="activeCategory = 'all'"
-                        class="rounded-full border px-4 py-2 text-xs font-medium transition"
-                        :class="activeCategory === 'all' ? 'border-luxury-gold bg-luxury-gold/10 text-luxury-gold' : 'border-luxury-border text-luxury-muted hover:border-luxury-gold/40 hover:text-luxury-gold'">
-                        {{ __('All') }}
+            <div class="ls-toolbar">
+                <div class="ls-chips">
+                    <button type="button" @click="activeCategory = 'all'" class="ls-chip" :class="{ 'is-active': activeCategory === 'all' }">
+                        {{ __('All vehicles') }}
                     </button>
                     @foreach ($categories as $category)
-                        <button type="button" @click="activeCategory = '{{ $category->id }}'"
-                            class="rounded-full border px-4 py-2 text-xs font-medium transition"
-                            :class="activeCategory === '{{ $category->id }}' ? 'border-luxury-gold bg-luxury-gold/10 text-luxury-gold' : 'border-luxury-border text-luxury-muted hover:border-luxury-gold/40 hover:text-luxury-gold'">
+                        <button type="button" @click="activeCategory = '{{ $category->id }}'" class="ls-chip" :class="{ 'is-active': activeCategory === '{{ $category->id }}' }">
                             {{ $category->name }}
                         </button>
                     @endforeach
                 </div>
 
-                <div class="relative sm:w-64">
-                    <x-icon name="search" class="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-luxury-muted" />
-                    <input type="search" x-model="search" placeholder="{{ __('Search vehicles...') }}"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal py-2.5 ps-9 pe-3 text-sm text-luxury-white placeholder:text-luxury-muted/70 focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-                </div>
+                <label class="ls-search">
+                    <x-icon name="search" class="ls-search__icon h-4 w-4" />
+                    <input type="search" x-model="search" placeholder="{{ __('Search vehicles...') }}" aria-label="{{ __('Search vehicles...') }}">
+                </label>
             </div>
 
             @if ($layout === 'slider')
-                {{-- Slider --}}
-                <div class="relative mt-8">
-                    <button type="button" @click="scrollPrev" aria-label="{{ __('Previous') }}"
-                        class="absolute -start-4 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-luxury-border bg-luxury-charcoal text-luxury-muted shadow-lg transition hover:border-luxury-gold/40 hover:text-luxury-gold lg:flex">
-                        <x-icon name="chevron-left" class="h-4 w-4" />
-                    </button>
-
-                    <div x-ref="slider" class="scrollbar-luxury flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4">
-                        @foreach ($vehicles as $vehicle)
-                            <div class="w-[85%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]"
-                                x-show="matches({{ $vehicle->id }})">
-                                <x-vehicle-card :vehicle="$vehicle" />
-                            </div>
-                        @endforeach
-                    </div>
-
-                    <button type="button" @click="scrollNext" aria-label="{{ __('Next') }}"
-                        class="absolute -end-4 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-luxury-border bg-luxury-charcoal text-luxury-muted shadow-lg transition hover:border-luxury-gold/40 hover:text-luxury-gold lg:flex">
-                        <x-icon name="chevron-right" class="h-4 w-4" />
-                    </button>
+                <div x-ref="slider" class="ls-slider mt-8">
+                    @foreach ($vehicles as $vehicle)
+                        <div x-show="matches({{ $vehicle->id }})">
+                            <x-vehicle-card :vehicle="$vehicle" />
+                        </div>
+                    @endforeach
                 </div>
             @elseif ($layout === 'wide')
-                {{-- 1-2 vehicles: full-width cards, image on one side and details on the other. --}}
                 <div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
                     @foreach ($vehicles as $vehicle)
-                        <div class="{{ $wideColSpanClass }}"
-                            x-show="matches({{ $vehicle->id }})">
+                        <div class="{{ $wideColSpanClass }}" x-show="matches({{ $vehicle->id }})">
                             <x-vehicle-card :vehicle="$vehicle" :wide="true" />
                         </div>
                     @endforeach
                 </div>
             @else
-                {{-- A few vehicles: center them instead of using a slider built for scrolling past many. --}}
-                <div class="mt-8 flex flex-wrap justify-center gap-5">
+                <div class="ls-grid-3 mt-8">
                     @foreach ($vehicles as $vehicle)
-                        <div class="w-full max-w-sm sm:w-[46%] lg:w-[31%]"
-                            x-show="matches({{ $vehicle->id }})">
+                        <div x-show="matches({{ $vehicle->id }})">
                             <x-vehicle-card :vehicle="$vehicle" />
                         </div>
                     @endforeach

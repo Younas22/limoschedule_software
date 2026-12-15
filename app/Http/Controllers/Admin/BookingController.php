@@ -40,10 +40,25 @@ class BookingController extends Controller
         $bookings = Booking::with(['customer', 'driver', 'vehicle'])
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->query('status')))
             ->when($request->filled('type'), fn ($q) => $q->where('type', $request->query('type')))
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%'.trim((string) $request->query('q')).'%';
+                $q->where(fn ($inner) => $inner
+                    ->where('booking_number', 'like', $term)
+                    ->orWhere('pickup_location', 'like', $term)
+                    ->orWhere('dropoff_location', 'like', $term)
+                    ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', $term)->orWhere('email', 'like', $term)->orWhere('phone', 'like', $term)));
+            })
             ->latest('created_at')
             ->get();
 
-        return view('admin.bookings.index', compact('bookings', 'whatsapp'));
+        // Per-status totals for the filter tabs (ignores the status filter itself).
+        $statusCounts = Booking::query()
+            ->when($request->filled('type'), fn ($q) => $q->where('type', $request->query('type')))
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return view('admin.bookings.index', compact('bookings', 'whatsapp', 'statusCounts'));
     }
 
     public function show(Booking $booking, DriverDispatchService $dispatchService): View

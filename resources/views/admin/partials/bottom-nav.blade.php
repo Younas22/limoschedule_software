@@ -17,25 +17,21 @@
     $visibleTabs = collect($tabs)->filter(fn ($tab) => ! $tab['permission'] || $admin?->hasPermission($tab['permission']))->values();
 @endphp
 
-<nav class="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-luxury-border bg-luxury-charcoal/95 backdrop-blur lg:hidden">
-    <div class="grid" style="grid-template-columns: repeat({{ $visibleTabs->count() + 1 }}, minmax(0, 1fr));">
-        @foreach ($visibleTabs as $tab)
-            @php $isActive = request()->routeIs($tab['match']); @endphp
-            <a href="{{ route($tab['route']) }}" aria-current="{{ $isActive ? 'page' : 'false' }}"
-                class="tap-scale flex min-h-[3.25rem] flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition {{ $isActive ? 'text-luxury-gold' : 'text-luxury-muted' }}">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$tab['icon']] }}" />
-                </svg>
-                {{ $tab['label'] }}
-            </a>
-        @endforeach
-
-        <button type="button" @click="sidebarOpen = true" aria-label="{{ __('Open menu') }}"
-            class="tap-scale flex min-h-[3.25rem] flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium text-luxury-muted transition">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons['menu'] }}" />
+<nav class="la-bottomnav" aria-label="{{ __('Quick navigation') }}">
+    @foreach ($visibleTabs as $tab)
+        @php $isActive = request()->routeIs($tab['match']); @endphp
+        <a href="{{ route($tab['route']) }}" aria-current="{{ $isActive ? 'page' : 'false' }}" class="{{ $isActive ? 'is-active' : '' }}">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$tab['icon']] }}" />
             </svg>
-            {{ __('Menu') }}
-        </button>
-    </div>
+            {{ $tab['label'] }}
+        </a>
+    @endforeach
+
+    <button type="button" @click="sidebarOpen = true" aria-label="{{ __('Open menu') }}">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons['menu'] }}" />
+        </svg>
+        {{ __('Menu') }}
+    </button>
 </nav>

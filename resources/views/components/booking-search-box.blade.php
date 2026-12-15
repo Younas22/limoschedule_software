@@ -82,41 +82,6 @@
     @endif
 @endonce
 
-<style>
-    /* Browsers don't show a pointer/hand cursor on <button> by default (unlike <a>) —
-       every interactive control in this widget is a <button>, so without this the
-       cursor never changes on hover anywhere in the card. */
-    #booking-widget button:not(:disabled) {
-        cursor: pointer;
-    }
-
-    /* Slim, theme-colored scrollbars for the dropdown lists (Vehicle Category,
-       Phone country list, Trip Type) instead of the bulky default OS scrollbar
-       with up/down arrow buttons. */
-    #booking-widget * {
-        scrollbar-width: thin;
-        scrollbar-color: color-mix(in srgb, var(--color-luxury-gold) 45%, transparent) transparent;
-    }
-    #booking-widget *::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-    #booking-widget *::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    #booking-widget *::-webkit-scrollbar-thumb {
-        background-color: color-mix(in srgb, var(--color-luxury-gold) 45%, transparent);
-        border-radius: 9999px;
-    }
-    #booking-widget *::-webkit-scrollbar-thumb:hover {
-        background-color: color-mix(in srgb, var(--color-luxury-gold) 65%, transparent);
-    }
-</style>
-
-<p class="mb-3 text-center text-lg font-semibold text-luxury-white sm:text-xl">
-    {{ __('Book Ride & Fare Estimate') }}
-</p>
-
 <div id="booking-widget" data-booking-widget
     @select-vehicle-category.window="vehicleCategory = $event.detail"
     @select-route.window="pickup = $event.detail.pickup; dropoff = $event.detail.dropoff"
@@ -157,7 +122,7 @@
             phone: {{ \Illuminate\Support\Js::from(old('phone')) }},
         },
     })"
-    {{ $attributes->merge(['class' => 'relative rounded-3xl border border-luxury-border bg-luxury-black p-4 shadow-2xl shadow-black/40 sm:p-6 '.$class]) }}>
+    {{ $attributes->merge(['class' => 'ls-booking '.$class]) }}>
 
     @if (session('error'))
         <div class="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
@@ -165,48 +130,44 @@
         </div>
     @endif
 
-    {{-- Trip Type — compact pill, top-left --}}
-    <div class="mb-4">
-        <div class="relative isolate inline-block" :class="tripTypeOpen ? 'z-30' : 'z-20'" @click.outside="tripTypeOpen = false">
-            <button type="button" @click="tripTypeOpen = !tripTypeOpen" aria-haspopup="listbox" :aria-expanded="tripTypeOpen"
-                class="flex items-center gap-2 rounded-full border border-luxury-border bg-luxury-graphite/60 py-1.5 ps-3 pe-2 text-[11px] font-semibold text-luxury-white transition hover:border-luxury-gold/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold/50">
-                <x-icon name="car" class="h-3 w-3 text-luxury-gold" />
-                <span x-text="typeLabel()"></span>
-                <x-icon name="chevron-down" class="h-3 w-3 text-luxury-muted transition-transform" x-bind:class="{ 'rotate-180': tripTypeOpen }" />
-            </button>
-
-            <div x-show="tripTypeOpen" x-cloak
-                x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
-                x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                role="listbox" class="absolute start-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal py-1.5 shadow-2xl shadow-black/50">
-                <template x-for="option in serviceTypes" :key="option.value">
-                    <button type="button" role="option" :aria-selected="type === option.value" @click="type = option.value; tripTypeOpen = false"
-                        class="flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-sm transition hover:bg-luxury-graphite"
-                        :class="type === option.value ? 'text-luxury-gold' : 'text-luxury-muted'">
-                        <span x-text="option.label"></span>
-                        <x-icon name="check-circle" class="h-3.5 w-3.5" x-show="type === option.value" x-cloak />
-                    </button>
-                </template>
-            </div>
+    {{-- Card header --}}
+    <div class="ls-booking__head">
+        <div>
+            <p class="ls-booking__title">{{ __('Book your ride') }}</p>
+            <p class="ls-booking__subtitle">{{ __('Instant fare estimate · No hidden fees') }}</p>
         </div>
+        <span class="ls-booking__secure">
+            <x-icon name="lock" class="h-3 w-3" />
+            {{ __('Secure') }}
+        </span>
+    </div>
+
+    {{-- Trip Type — every option visible as a tab (one tap, no hidden dropdown) --}}
+    <div class="ls-trip-tabs" role="tablist" aria-label="{{ __('Trip type') }}">
+        <template x-for="option in serviceTypes" :key="option.value">
+            <button type="button" role="tab" :aria-selected="type === option.value" @click="type = option.value"
+                class="ls-trip-tab" :class="{ 'is-active': type === option.value }" x-text="option.label"></button>
+        </template>
     </div>
 
     <form method="POST" action="{{ route('booking.store') }}" @submit="handleSubmit($event)" class="space-y-5">
         @csrf
         <input type="hidden" name="type" :value="type">
 
+        <p class="ls-step"><span class="ls-step__num">1</span>{{ __('Route & schedule') }}</p>
+
         {{-- Outbound route --}}
         <div class="relative space-y-3 ps-1">
-            <div class="pointer-events-none absolute start-[9px] top-4 bottom-4 w-px bg-luxury-border"></div>
+            <div class="ls-route-line"></div>
 
             {{-- Pickup --}}
             <div class="relative flex items-start gap-3">
-                <span class="relative z-10 mt-4 h-4 w-4 shrink-0 rounded-full border-2 border-luxury-gold bg-luxury-black"></span>
+                <span class="ls-route-dot"></span>
                 <div class="relative flex-1">
                     <input type="text" id="pickup_location" name="pickup_location" x-ref="pickupInput" x-model="pickup" required placeholder=" "
                         @input="pickupLat = null; pickupLng = null; pickupPlaceId = null"
-                        class="peer w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-4 pb-2 pt-5 text-sm text-luxury-white placeholder-transparent transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-                    <label for="pickup_location" class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm text-luxury-muted transition-all duration-150 peer-focus:top-3.5 peer-focus:text-[11px] peer-focus:text-luxury-gold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-[11px]">
+                        class="ls-input ls-input--float">
+                    <label for="pickup_location" class="ls-float-label">
                         {{ __('Pick-Up Location') }}
                     </label>
                     @if ($voiceSearchEnabled)
@@ -215,23 +176,23 @@
                             <x-icon name="mic" class="h-3.5 w-3.5" />
                         </button>
                     @endif
-                    <p class="mt-1 text-xs text-red-400">{{ $errors->first('pickup_location') }}</p>
+                    <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('pickup_location') }}</p>
                 </div>
             </div>
 
             {{-- Stops --}}
             <template x-for="(stop, index) in stops" :key="'stop-'+index">
                 <div class="relative flex items-start gap-3" x-transition>
-                    <span class="relative z-10 mt-4 ms-[3px] h-2.5 w-2.5 shrink-0 rounded-full bg-luxury-muted"></span>
+                    <span class="relative z-10 mt-5 ms-[3px] h-2.5 w-2.5 shrink-0 rounded-full bg-luxury-muted"></span>
                     <div class="relative flex-1">
                         <input type="text" :name="'stops[' + index + '][location]'" x-model="stops[index].location" placeholder=" "
                             x-init="initStopAutocomplete($el, index, false)"
                             @input="stops[index].lat = null; stops[index].lng = null; stops[index].placeId = null"
-                            class="peer w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-4 pb-2 pt-5 text-sm text-luxury-white placeholder-transparent transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="ls-input ls-input--float">
                         <input type="hidden" :name="'stops[' + index + '][lat]'" :value="stops[index].lat ?? ''">
                         <input type="hidden" :name="'stops[' + index + '][lng]'" :value="stops[index].lng ?? ''">
                         <input type="hidden" :name="'stops[' + index + '][place_id]'" :value="stops[index].placeId ?? ''">
-                        <label class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm text-luxury-muted transition-all duration-150 peer-focus:top-3.5 peer-focus:text-[11px] peer-focus:text-luxury-gold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-[11px]"
+                        <label class="ls-float-label"
                             x-text="'{{ __('Stop') }} ' + (index + 1)"></label>
                         <button type="button" @click="stops.splice(index, 1)" aria-label="{{ __('Remove stop') }}"
                             class="absolute end-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-red-500/10 hover:text-red-400">
@@ -243,19 +204,19 @@
 
             {{-- Drop-off --}}
             <div class="relative flex items-start gap-3">
-                <span class="relative z-10 mt-4 h-4 w-4 shrink-0 rounded-full border-2 border-red-400 bg-luxury-black"></span>
+                <span class="ls-route-dot ls-route-dot--end"></span>
                 <div class="relative flex-1">
                     <input type="text" id="dropoff_location" name="dropoff_location" x-ref="dropoffInput" x-model="dropoff" :required="type !== 'hourly'" placeholder=" "
                         @input="dropoffLat = null; dropoffLng = null; dropoffPlaceId = null"
-                        class="peer w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-4 pb-2 pt-5 text-sm text-luxury-white placeholder-transparent transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-                    <label for="dropoff_location" class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm text-luxury-muted transition-all duration-150 peer-focus:top-3.5 peer-focus:text-[11px] peer-focus:text-luxury-gold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-[11px]">
+                        class="ls-input ls-input--float">
+                    <label for="dropoff_location" class="ls-float-label">
                         {{ __('Drop-off Location') }}
                     </label>
-                    <p class="mt-1 text-xs text-red-400">{{ $errors->first('dropoff_location') }}</p>
+                    <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('dropoff_location') }}</p>
                 </div>
             </div>
 
-            <button type="button" @click="stops.push({ location: '', lat: null, lng: null, placeId: null })" class="ms-7 text-xs font-medium text-luxury-gold hover:text-luxury-gold-light">
+            <button type="button" @click="stops.push({ location: '', lat: null, lng: null, placeId: null })" class="ms-7 text-xs font-bold text-luxury-gold hover:text-luxury-gold-dark">
                 + {{ __('Add Stop') }}
             </button>
         </div>
@@ -263,13 +224,13 @@
         {{-- Pick-Up Date / Pick-Up Time — custom Material-style pickers --}}
         <div class="grid grid-cols-2 gap-3">
             <div class="relative isolate" :class="(datePickerOpen && datePickerField === 'date') ? 'z-30' : 'z-20'">
-                <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                <label class="ls-label">
                     <x-icon name="calendar" class="h-3 w-3" />
                     {{ __('Pick-Up Date') }}
                 </label>
                 <button type="button" @click="openDatePicker('date')"
-                    class="flex w-full items-center gap-2 rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 text-start transition hover:border-luxury-gold/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold/50">
-                    <x-icon name="calendar" class="h-3.5 w-3.5 shrink-0 text-luxury-muted" />
+                    class="ls-input ls-input--button">
+                    <x-icon name="calendar" class="h-4 w-4 shrink-0 text-luxury-gold" />
                     <span class="flex-1 truncate text-sm text-luxury-white" x-text="formatDateDisplay('date') || '{{ __('Select date') }}'"></span>
                 </button>
                 <input type="hidden" name="pickup_date" :value="date">
@@ -277,7 +238,7 @@
                 <div x-show="datePickerOpen && datePickerField === 'date'" x-cloak @click.outside="datePickerOpen = false"
                     x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                     x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                    class="absolute start-0 top-full z-50 mt-2 w-72 rounded-2xl border border-luxury-border bg-luxury-charcoal p-3 shadow-2xl shadow-black/50">
+                    class="absolute start-0 top-full z-50 mt-2 w-72 ls-pop rounded-2xl border border-luxury-border bg-luxury-charcoal p-3 shadow-2xl shadow-black/50">
                     <div class="mb-2 flex items-center justify-between">
                         <button type="button" @click="calendarPrevMonth()" aria-label="{{ __('Previous month') }}"
                             class="flex h-7 w-7 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white">
@@ -306,17 +267,17 @@
                         </template>
                     </div>
                 </div>
-                <p class="mt-1 text-xs text-red-400">{{ $errors->first('pickup_date') }}</p>
+                <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('pickup_date') }}</p>
             </div>
 
             <div class="relative isolate" :class="(timePickerOpen && timePickerField === 'time') ? 'z-30' : 'z-20'">
-                <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                <label class="ls-label">
                     <x-icon name="clock" class="h-3 w-3" />
                     {{ __('Pick-Up Time') }}
                 </label>
                 <button type="button" @click="openTimePicker('time')"
-                    class="flex w-full items-center gap-2 rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 text-start transition hover:border-luxury-gold/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold/50">
-                    <x-icon name="clock" class="h-3.5 w-3.5 shrink-0 text-luxury-muted" />
+                    class="ls-input ls-input--button">
+                    <x-icon name="clock" class="h-4 w-4 shrink-0 text-luxury-gold" />
                     <span class="flex-1 truncate text-sm text-luxury-white" x-text="formatTimeDisplay('time') || '{{ __('Select time') }}'"></span>
                 </button>
                 <input type="hidden" name="pickup_time" :value="time">
@@ -324,7 +285,7 @@
                 <div x-show="timePickerOpen && timePickerField === 'time'" x-cloak @click.outside="timePickerOpen = false"
                     x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                     x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                    class="absolute start-0 top-full z-50 mt-2 max-h-64 w-40 overflow-y-auto rounded-2xl border border-luxury-border bg-luxury-charcoal p-1.5 shadow-2xl shadow-black/50">
+                    class="absolute start-0 top-full z-50 mt-2 max-h-64 w-40 overflow-y-auto ls-pop rounded-2xl border border-luxury-border bg-luxury-charcoal p-1.5 shadow-2xl shadow-black/50">
                     <template x-for="slot in timeSlots" :key="slot">
                         <button type="button" @click="selectTime(slot)"
                             class="flex w-full items-center rounded-lg px-3 py-2 text-start text-sm transition hover:bg-luxury-graphite"
@@ -332,19 +293,19 @@
                             x-text="formatTimeLabel(slot)"></button>
                     </template>
                 </div>
-                <p class="mt-1 text-xs text-red-400">{{ $errors->first('pickup_time') }}</p>
+                <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('pickup_time') }}</p>
             </div>
         </div>
 
         {{-- Hourly: Number of Hours --}}
         <div x-show="type === 'hourly'" x-cloak x-transition class="max-w-[12rem]">
-            <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+            <label class="ls-label">
                 <x-icon name="clock" class="h-3 w-3" />
                 {{ __('Number of Hours') }}
             </label>
             <input type="number" name="hours" x-model.number="hours" min="1" max="24"
-                class="w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-            <p class="mt-1 text-xs text-red-400">{{ $errors->first('hours') }}</p>
+                class="ls-input">
+            <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('hours') }}</p>
         </div>
 
         {{-- Round Trip: Return Journey --}}
@@ -358,35 +319,35 @@
             </p>
 
             <div class="relative space-y-3 ps-1">
-                <div class="pointer-events-none absolute start-[9px] top-4 bottom-4 w-px bg-luxury-border"></div>
+                <div class="ls-route-line"></div>
 
                 {{-- Return Pickup --}}
                 <div class="relative flex items-start gap-3">
-                    <span class="relative z-10 mt-4 h-4 w-4 shrink-0 rounded-full border-2 border-luxury-gold bg-luxury-black"></span>
+                    <span class="ls-route-dot"></span>
                     <div class="relative flex-1">
                         <input type="text" id="return_pickup_location" name="return_pickup_location" x-ref="returnPickupInput" x-model="returnPickup" :required="type === 'round_trip'" placeholder=" "
                             @input="returnPickupLat = null; returnPickupLng = null; returnPickupPlaceId = null"
-                            class="peer w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-4 pb-2 pt-5 text-sm text-luxury-white placeholder-transparent transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-                        <label for="return_pickup_location" class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm text-luxury-muted transition-all duration-150 peer-focus:top-3.5 peer-focus:text-[11px] peer-focus:text-luxury-gold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-[11px]">
+                            class="ls-input ls-input--float">
+                        <label for="return_pickup_location" class="ls-float-label">
                             {{ __('Return Pickup Location') }}
                         </label>
-                        <p class="mt-1 text-xs text-red-400">{{ $errors->first('return_pickup_location') }}</p>
+                        <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('return_pickup_location') }}</p>
                     </div>
                 </div>
 
                 {{-- Return Stops --}}
                 <template x-for="(stop, index) in returnStops" :key="'return-stop-'+index">
                     <div class="relative flex items-start gap-3" x-transition>
-                        <span class="relative z-10 mt-4 ms-[3px] h-2.5 w-2.5 shrink-0 rounded-full bg-luxury-muted"></span>
+                        <span class="relative z-10 mt-5 ms-[3px] h-2.5 w-2.5 shrink-0 rounded-full bg-luxury-muted"></span>
                         <div class="relative flex-1">
                             <input type="text" :name="'return_stops[' + index + '][location]'" x-model="returnStops[index].location" placeholder=" "
                                 x-init="initStopAutocomplete($el, index, true)"
                                 @input="returnStops[index].lat = null; returnStops[index].lng = null; returnStops[index].placeId = null"
-                                class="peer w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-4 pb-2 pt-5 text-sm text-luxury-white placeholder-transparent transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                class="ls-input ls-input--float">
                             <input type="hidden" :name="'return_stops[' + index + '][lat]'" :value="returnStops[index].lat ?? ''">
                             <input type="hidden" :name="'return_stops[' + index + '][lng]'" :value="returnStops[index].lng ?? ''">
                             <input type="hidden" :name="'return_stops[' + index + '][place_id]'" :value="returnStops[index].placeId ?? ''">
-                            <label class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm text-luxury-muted transition-all duration-150 peer-focus:top-3.5 peer-focus:text-[11px] peer-focus:text-luxury-gold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-[11px]"
+                            <label class="ls-float-label"
                                 x-text="'{{ __('Stop') }} ' + (index + 1)"></label>
                             <button type="button" @click="returnStops.splice(index, 1)" aria-label="{{ __('Remove stop') }}"
                                 class="absolute end-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-red-500/10 hover:text-red-400">
@@ -398,32 +359,32 @@
 
                 {{-- Return Drop-off --}}
                 <div class="relative flex items-start gap-3">
-                    <span class="relative z-10 mt-4 h-4 w-4 shrink-0 rounded-full border-2 border-red-400 bg-luxury-black"></span>
+                    <span class="ls-route-dot ls-route-dot--end"></span>
                     <div class="relative flex-1">
                         <input type="text" id="return_dropoff_location" name="return_dropoff_location" x-ref="returnDropoffInput" x-model="returnDropoff" :required="type === 'round_trip'" placeholder=" "
                             @input="returnDropoffLat = null; returnDropoffLng = null; returnDropoffPlaceId = null"
-                            class="peer w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-4 pb-2 pt-5 text-sm text-luxury-white placeholder-transparent transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-                        <label for="return_dropoff_location" class="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm text-luxury-muted transition-all duration-150 peer-focus:top-3.5 peer-focus:text-[11px] peer-focus:text-luxury-gold peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-[11px]">
+                            class="ls-input ls-input--float">
+                        <label for="return_dropoff_location" class="ls-float-label">
                             {{ __('Return Drop-off Location') }}
                         </label>
-                        <p class="mt-1 text-xs text-red-400">{{ $errors->first('return_dropoff_location') }}</p>
+                        <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('return_dropoff_location') }}</p>
                     </div>
                 </div>
 
-                <button type="button" @click="returnStops.push({ location: '', lat: null, lng: null, placeId: null })" class="ms-7 text-xs font-medium text-luxury-gold hover:text-luxury-gold-light">
+                <button type="button" @click="returnStops.push({ location: '', lat: null, lng: null, placeId: null })" class="ms-7 text-xs font-bold text-luxury-gold hover:text-luxury-gold-dark">
                     + {{ __('Add Stop') }}
                 </button>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div class="relative isolate" :class="(datePickerOpen && datePickerField === 'returnDate') ? 'z-30' : 'z-20'">
-                    <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                    <label class="ls-label">
                         <x-icon name="calendar" class="h-3 w-3" />
                         {{ __('Return Date') }}
                     </label>
                     <button type="button" @click="openDatePicker('returnDate')"
-                        class="flex w-full items-center gap-2 rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 text-start transition hover:border-luxury-gold/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold/50">
-                        <x-icon name="calendar" class="h-3.5 w-3.5 shrink-0 text-luxury-muted" />
+                        class="ls-input ls-input--button">
+                        <x-icon name="calendar" class="h-4 w-4 shrink-0 text-luxury-gold" />
                         <span class="flex-1 truncate text-sm text-luxury-white" x-text="formatDateDisplay('returnDate') || '{{ __('Select date') }}'"></span>
                     </button>
                     <input type="hidden" name="return_date" :value="returnDate">
@@ -431,7 +392,7 @@
                     <div x-show="datePickerOpen && datePickerField === 'returnDate'" x-cloak @click.outside="datePickerOpen = false"
                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                        class="absolute start-0 top-full z-50 mt-2 w-72 rounded-2xl border border-luxury-border bg-luxury-charcoal p-3 shadow-2xl shadow-black/50">
+                        class="absolute start-0 top-full z-50 mt-2 w-72 ls-pop rounded-2xl border border-luxury-border bg-luxury-charcoal p-3 shadow-2xl shadow-black/50">
                         <div class="mb-2 flex items-center justify-between">
                             <button type="button" @click="calendarPrevMonth()" aria-label="{{ __('Previous month') }}"
                                 class="flex h-7 w-7 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white">
@@ -460,16 +421,16 @@
                             </template>
                         </div>
                     </div>
-                    <p class="mt-1 text-xs text-red-400">{{ $errors->first('return_date') }}</p>
+                    <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('return_date') }}</p>
                 </div>
                 <div class="relative isolate" :class="(timePickerOpen && timePickerField === 'returnTime') ? 'z-30' : 'z-20'">
-                    <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                    <label class="ls-label">
                         <x-icon name="clock" class="h-3 w-3" />
                         {{ __('Return Time') }}
                     </label>
                     <button type="button" @click="openTimePicker('returnTime')"
-                        class="flex w-full items-center gap-2 rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 text-start transition hover:border-luxury-gold/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold/50">
-                        <x-icon name="clock" class="h-3.5 w-3.5 shrink-0 text-luxury-muted" />
+                        class="ls-input ls-input--button">
+                        <x-icon name="clock" class="h-4 w-4 shrink-0 text-luxury-gold" />
                         <span class="flex-1 truncate text-sm text-luxury-white" x-text="formatTimeDisplay('returnTime') || '{{ __('Select time') }}'"></span>
                     </button>
                     <input type="hidden" name="return_time" :value="returnTime">
@@ -477,7 +438,7 @@
                     <div x-show="timePickerOpen && timePickerField === 'returnTime'" x-cloak @click.outside="timePickerOpen = false"
                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                        class="absolute start-0 top-full z-50 mt-2 max-h-64 w-40 overflow-y-auto rounded-2xl border border-luxury-border bg-luxury-charcoal p-1.5 shadow-2xl shadow-black/50">
+                        class="absolute start-0 top-full z-50 mt-2 max-h-64 w-40 overflow-y-auto ls-pop rounded-2xl border border-luxury-border bg-luxury-charcoal p-1.5 shadow-2xl shadow-black/50">
                         <template x-for="slot in timeSlots" :key="slot">
                             <button type="button" @click="selectTime(slot)"
                                 class="flex w-full items-center rounded-lg px-3 py-2 text-start text-sm transition hover:bg-luxury-graphite"
@@ -485,21 +446,23 @@
                                 x-text="formatTimeLabel(slot)"></button>
                         </template>
                     </div>
-                    <p class="mt-1 text-xs text-red-400">{{ $errors->first('return_time') }}</p>
+                    <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('return_time') }}</p>
                 </div>
             </div>
         </div>
 
-        {{-- Vehicle Category / Full Name / Email / Phone — 4 equal columns on wide screens --}}
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <p class="ls-step"><span class="ls-step__num">2</span>{{ __('Vehicle & contact') }}</p>
+
+        {{-- Vehicle Category / Full Name / Email / Phone --}}
+        <div class="ls-booking__grid">
             {{-- Vehicle Category — rich searchable listbox --}}
             <div class="relative isolate" :class="vehicleOpen ? 'z-30' : 'z-20'" @click.outside="vehicleOpen = false">
-                <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                <label class="ls-label">
                     <x-icon name="car" class="h-3 w-3" />
                     {{ __('Vehicle Category') }}
                 </label>
                 <button type="button" @click="vehicleOpen = !vehicleOpen" aria-haspopup="listbox" :aria-expanded="vehicleOpen"
-                    class="flex w-full items-center gap-2 rounded-xl border border-luxury-border bg-luxury-black/40 px-2 py-1.5 text-start transition hover:border-luxury-gold/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold/50">
+                    class="ls-input ls-input--button !py-1.5 !ps-1.5">
                     <template x-if="currentCategory()?.image_url">
                         <img :src="currentCategory().image_url" alt="" class="h-7 w-10 shrink-0 rounded-lg object-cover">
                     </template>
@@ -516,7 +479,7 @@
                 <div x-show="vehicleOpen" x-cloak
                     x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                     x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                    role="listbox" class="absolute start-0 end-0 top-full z-50 mt-2 max-h-72 overflow-y-auto rounded-2xl border border-luxury-border bg-luxury-charcoal p-1.5 shadow-2xl shadow-black/50">
+                    role="listbox" class="absolute start-0 end-0 top-full z-50 mt-2 max-h-72 overflow-y-auto ls-pop rounded-2xl border border-luxury-border bg-luxury-charcoal p-1.5 shadow-2xl shadow-black/50">
                     <template x-for="category in categories" :key="category.id">
                         <button type="button" role="option" :aria-selected="vehicleCategory == category.id" @click="vehicleCategory = category.id; vehicleOpen = false"
                             class="flex w-full items-center gap-2 rounded-xl px-1.5 py-1.5 text-start transition hover:bg-luxury-graphite">
@@ -535,13 +498,13 @@
                         </button>
                     </template>
                 </div>
-                <p class="mt-1 text-xs text-red-400">{{ $errors->first('vehicle_category_id') }}</p>
+                <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('vehicle_category_id') }}</p>
             </div>
 
             @auth('customer')
                 {{-- Logged-in customers book under their own account — no need to retype contact details. --}}
                 @php $widgetCustomer = auth()->guard('customer')->user(); @endphp
-                <div class="flex items-center gap-3 rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 sm:col-span-2 lg:col-span-3">
+                <div class="flex items-center gap-3 rounded-xl border border-luxury-border bg-luxury-graphite px-3 py-2.5 ls-span-all">
                     <img src="{{ $widgetCustomer->avatar_url }}" alt="{{ $widgetCustomer->name }}"
                         class="h-9 w-9 shrink-0 rounded-lg object-cover" onerror="this.src='https://ui-avatars.com/api/?background=c9a24b&color=0a0a0a&name={{ urlencode($widgetCustomer->name) }}'">
                     <div class="min-w-0 flex-1">
@@ -553,33 +516,33 @@
             @else
                 {{-- Full Name --}}
                 <div>
-                    <label for="name" class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                    <label for="name" class="ls-label">
                         <x-icon name="user" class="h-3 w-3" />
                         {{ __('Full Name') }}
                     </label>
                     <input type="text" id="name" name="name" x-model="name" required placeholder="{{ __('Full Name') }}"
-                        class="w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 text-sm text-luxury-white placeholder:text-luxury-muted transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-                    <p class="mt-1 text-xs text-red-400">{{ $errors->first('name') }}</p>
+                        class="ls-input">
+                    <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('name') }}</p>
                 </div>
 
                 {{-- Email --}}
                 <div>
-                    <label for="email" class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                    <label for="email" class="ls-label">
                         <x-icon name="mail" class="h-3 w-3" />
                         {{ __('Email') }} <span class="text-luxury-muted/60">({{ __('optional') }})</span>
                     </label>
                     <input type="email" id="email" name="email" x-model="email" placeholder="{{ __('Email') }}"
-                        class="w-full rounded-xl border border-luxury-border bg-luxury-black/40 px-3 py-2.5 text-sm text-luxury-white placeholder:text-luxury-muted transition focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
-                    <p class="mt-1 text-xs text-red-400">{{ $errors->first('email') }}</p>
+                        class="ls-input">
+                    <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('email') }}</p>
                 </div>
 
                 {{-- Phone: country code + number, one unified box --}}
                 <div>
-                    <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                    <label class="ls-label">
                         <x-icon name="phone" class="h-3 w-3" />
                         {{ __('Phone') }}
                     </label>
-                    <div class="relative isolate flex items-stretch rounded-xl border border-luxury-border bg-luxury-black/40 transition focus-within:border-luxury-gold focus-within:ring-1 focus-within:ring-luxury-gold" :class="phoneCodeOpen ? 'z-30' : 'z-20'" @click.outside="phoneCodeOpen = false; dialSearch = ''">
+                    <div class="ls-input ls-input--box relative isolate" :class="phoneCodeOpen ? 'z-30' : 'z-20'" @click.outside="phoneCodeOpen = false; dialSearch = ''">
                         <button type="button" @click="phoneCodeOpen = !phoneCodeOpen; dialSearch = ''; $nextTick(() => $refs.dialSearchInput?.focus())" aria-haspopup="listbox" :aria-expanded="phoneCodeOpen"
                             class="flex shrink-0 items-center gap-1.5 rounded-s-xl border-e border-luxury-border/60 px-2 py-2.5 text-sm text-luxury-white transition hover:bg-luxury-graphite/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold/50">
                             <span class="fi" :class="'fi-' + dialCountry().iso2"></span>
@@ -593,10 +556,10 @@
                              can never be wider than its own field column — no more page overflow. --}}
                         <div x-show="phoneCodeOpen" x-cloak
                             x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
-                            role="listbox" class="absolute start-0 end-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal shadow-2xl shadow-black/50">
+                            role="listbox" class="absolute start-0 end-0 top-full z-50 mt-2 overflow-hidden ls-pop rounded-2xl border border-luxury-border bg-luxury-charcoal shadow-2xl shadow-black/50">
                             <div class="border-b border-luxury-border/60 p-2">
                                 <input type="text" x-ref="dialSearchInput" x-model="dialSearch" placeholder="{{ __('Search country or code') }}"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-black/40 px-3 py-1.5 text-xs text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-1.5 text-xs text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
                             </div>
                             <div class="max-h-56 overflow-y-auto p-1.5">
                                 <template x-for="country in filteredDialCodes()" :key="country.iso2 + country.dial">
@@ -634,7 +597,7 @@
         <input type="hidden" name="return_distance_km" :value="returnDistanceKm ?? ''">
 
         {{-- Live Quote --}}
-        <div x-show="calculating" x-cloak x-transition class="rounded-xl border border-luxury-border bg-luxury-black/40 px-4 py-3 text-center text-sm text-luxury-muted">
+        <div x-show="calculating" x-cloak x-transition class="rounded-xl border border-luxury-border bg-luxury-graphite px-4 py-3 text-center text-sm text-luxury-muted">
             <span class="inline-flex items-center gap-2">
                 <svg class="h-4 w-4 animate-spin text-luxury-gold" viewBox="0 0 24 24" fill="none">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -646,7 +609,7 @@
 
         <div x-show="quoteError" x-cloak x-transition class="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-center text-sm text-red-400" x-text="quoteError"></div>
 
-        <div x-show="quote && !calculating" x-cloak x-transition class="space-y-3 rounded-2xl border border-luxury-border bg-luxury-black/40 p-4">
+        <div x-show="quote && !calculating" x-cloak x-transition class="ls-quote space-y-3">
             <div class="flex items-center justify-between gap-3">
                 <p class="text-xs font-semibold uppercase tracking-wide text-luxury-muted">{{ __('Estimated Fare') }}</p>
                 <p x-show="availableDriversCount > 0" x-cloak class="flex items-center gap-1.5 text-xs text-emerald-400">
@@ -698,7 +661,7 @@
                     <div class="flex items-center gap-2">
                         <input type="text" x-model="couponCode" @keydown.enter.prevent="applyCoupon()"
                             placeholder="{{ __('Coupon code') }}"
-                            class="min-w-0 flex-1 rounded-lg border border-luxury-border bg-luxury-black/40 px-3 py-2 text-sm uppercase text-luxury-white placeholder:text-luxury-muted placeholder:normal-case focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="min-w-0 flex-1 rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm uppercase text-luxury-white placeholder:text-luxury-muted placeholder:normal-case focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
                         <button type="button" @click="applyCoupon()" :disabled="couponChecking || !couponCode.trim()"
                             class="shrink-0 rounded-lg border border-luxury-gold/40 px-4 py-2 text-xs font-semibold text-luxury-gold transition hover:bg-luxury-gold/10 disabled:cursor-not-allowed disabled:opacity-50">
                             <span x-show="!couponChecking">{{ __('Apply') }}</span>
@@ -739,7 +702,7 @@
             <div class="border-t border-luxury-border/60 pt-3 text-center">
                 <p class="text-xs uppercase tracking-wide text-luxury-muted">{{ __('Estimated Total') }}</p>
                 <p x-show="appliedCoupon" x-cloak class="text-sm text-luxury-muted line-through decoration-red-500 decoration-2" x-text="quote ? money(quote.total) : ''"></p>
-                <p class="text-3xl font-bold text-luxury-gold" x-text="quote ? money(finalTotal()) : ''"></p>
+                <p class="ls-quote__total" x-text="quote ? money(finalTotal()) : ''"></p>
             </div>
 
             <p class="text-center text-[11px] leading-snug text-luxury-muted">
@@ -749,7 +712,7 @@
             <div x-show="drivers.length > 0" x-cloak class="space-y-2 border-t border-luxury-border/60 pt-3">
                 <p class="text-xs font-semibold uppercase tracking-wide text-luxury-muted">{{ __('Drivers for This Vehicle') }}</p>
                 <template x-for="driver in drivers" :key="driver.name + driver.status">
-                    <div class="flex items-center justify-between gap-3 rounded-lg bg-luxury-black/30 px-3 py-2 text-xs">
+                    <div class="flex items-center justify-between gap-3 rounded-lg bg-luxury-graphite px-3 py-2 text-xs">
                         <span class="flex items-center gap-2 text-luxury-white">
                             <span class="h-1.5 w-1.5 shrink-0 rounded-full"
                                 :class="{
@@ -766,41 +729,41 @@
         </div>
 
         {{-- Passengers / Luggage (left) + Book Now (right) --}}
-        <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-end sm:justify-between">
-            <div class="grid grid-cols-2 gap-2 sm:w-52">
+        <div class="ls-booking__footer">
+            <div class="ls-booking__counters">
                 <div>
-                    <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                    <label class="ls-label">
                         <x-icon name="users" class="h-3 w-3" />
                         {{ __('Passengers') }}
                     </label>
-                    <div class="flex items-center justify-between rounded-xl border border-luxury-border bg-luxury-black/40 px-1.5 py-1">
+                    <div class="ls-counter">
                         <button type="button" @click="incrementPassengers(-1)" aria-label="{{ __('Decrease passengers') }}"
-                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white active:scale-90">&minus;</button>
-                        <span class="text-sm font-medium text-luxury-white" x-text="passengers"></span>
+                            class="">&minus;</button>
+                        <span x-text="passengers"></span>
                         <input type="hidden" name="passengers" :value="passengers">
                         <button type="button" @click="incrementPassengers(1)" aria-label="{{ __('Increase passengers') }}"
-                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white active:scale-90">+</button>
+                            class="">+</button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="mb-1 flex items-center gap-1 text-[11px] font-medium text-luxury-muted">
+                    <label class="ls-label">
                         <x-icon name="briefcase" class="h-3 w-3" />
                         {{ __('Luggage') }}
                     </label>
-                    <div class="flex items-center justify-between rounded-xl border border-luxury-border bg-luxury-black/40 px-1.5 py-1">
+                    <div class="ls-counter">
                         <button type="button" @click="incrementLuggage(-1)" aria-label="{{ __('Decrease luggage') }}"
-                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white active:scale-90">&minus;</button>
-                        <span class="text-sm font-medium text-luxury-white" x-text="luggage"></span>
+                            class="">&minus;</button>
+                        <span x-text="luggage"></span>
                         <input type="hidden" name="luggage" :value="luggage">
                         <button type="button" @click="incrementLuggage(1)" aria-label="{{ __('Increase luggage') }}"
-                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white active:scale-90">+</button>
+                            class="">+</button>
                     </div>
                 </div>
             </div>
 
             <button type="submit" :disabled="submitting"
-                class="flex w-full items-center justify-center gap-2 rounded-xl bg-luxury-gold px-6 py-3.5 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[12rem]">
+                class="ls-btn ls-btn--primary ls-booking__submit">
                 <template x-if="!submitting">
                     <span class="flex items-center gap-2">
                         <x-icon name="search" class="h-3.5 w-3.5" />
@@ -819,6 +782,12 @@
             </button>
         </div>
     </form>
+
+    <div class="ls-booking__hint">
+        <span><x-icon name="check-circle" class="h-3.5 w-3.5 text-luxury-gold" />{{ __('Instant confirmation') }}</span>
+        <span><x-icon name="shield" class="h-3.5 w-3.5 text-luxury-gold" />{{ __('Licensed chauffeurs') }}</span>
+        <span><x-icon name="clock" class="h-3.5 w-3.5 text-luxury-gold" />{{ __('24/7 support') }}</span>
+    </div>
 </div>
 
 <script>

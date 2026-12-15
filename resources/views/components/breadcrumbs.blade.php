@@ -2,15 +2,14 @@
 
 {{--
     $items: array<int, array{label: string, url: ?string}> — the last item
-    is treated as the current page (no link, aria-current). Renders both the
-    visible trail and its BreadcrumbList JSON-LD, built from the exact same
-    data so the two can never drift apart.
+    is the current page. Slim dark bar used above pages that open with their
+    own photo banner; renders the BreadcrumbList JSON-LD from the same data.
 --}}
 
 @if (! empty($items))
-    <nav aria-label="{{ __('Breadcrumb') }}" class="border-b border-luxury-border">
-        <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-            <ol class="flex flex-wrap items-center gap-1.5 text-xs text-luxury-muted">
+    <nav aria-label="{{ __('Breadcrumb') }}" class="ls-crumbs-bar theme-dark-scope">
+        <div class="ls-container">
+            <ol class="ls-crumbs">
                 @foreach ($items as $item)
                     <li class="flex items-center gap-1.5">
                         @if (! $loop->first)
@@ -18,9 +17,9 @@
                         @endif
 
                         @if (! $loop->last && ! empty($item['url']))
-                            <a href="{{ $item['url'] }}" class="transition hover:text-luxury-gold">{{ $item['label'] }}</a>
+                            <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>
                         @else
-                            <span aria-current="page" class="text-luxury-white">{{ $item['label'] }}</span>
+                            <span aria-current="page">{{ $item['label'] }}</span>
                         @endif
                     </li>
                 @endforeach

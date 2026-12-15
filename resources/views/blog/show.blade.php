@@ -9,131 +9,108 @@
         @endif
     </x-slot:head>
 
-    <x-breadcrumbs :items="[
+    <x-page-header :title="$post->title" :items="[
         ['label' => __('Home'), 'url' => route('pages.home')],
         ['label' => __('Blog'), 'url' => route('blog.index')],
-        ['label' => $post->title, 'url' => null],
-    ]" />
-    @if ($post->featured_image_url)
-        <div class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
-            <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}" class="mx-auto max-h-[32rem] w-full rounded-2xl object-contain">
+        ['label' => \Illuminate\Support\Str::limit($post->title, 40), 'url' => null],
+    ]">
+        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/70">
+            @if ($post->category)
+                <a href="{{ route('blog.category', $post->category->slug) }}" class="ls-tag">{{ $post->category->name }}</a>
+            @endif
+            @if ($post->author)
+                <span class="flex items-center gap-2">
+                    <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="h-7 w-7 rounded-full object-cover">
+                    {{ $post->author->name }}
+                </span>
+            @endif
+            <span>{{ $post->published_at?->format('M d, Y') }}</span>
+            <span>{{ $post->reading_time }} {{ __('min read') }}</span>
+            <span class="flex items-center gap-1"><x-icon name="eye" class="h-4 w-4" /> {{ number_format($post->views_count) }}</span>
         </div>
-    @endif
+    </x-page-header>
 
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-4">
-            @if (! empty($post->table_of_contents))
-                <aside class="order-2 lg:order-1 lg:col-span-1">
-                    <div class="toc-scroll lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto rounded-2xl border border-luxury-border bg-luxury-graphite p-5">
-                        <h3 class="text-sm font-semibold text-luxury-white">{{ __('Table of Contents') }}</h3>
-                        <nav class="mt-3 space-y-2.5 text-sm">
-                            @foreach ($post->table_of_contents as $item)
-                                <a href="#{{ $item['id'] }}" class="block text-luxury-muted transition hover:text-luxury-gold {{ $item['level'] === 3 ? 'ps-4 text-xs' : '' }}">
-                                    {{ $item['text'] }}
-                                </a>
-                            @endforeach
-                        </nav>
-                    </div>
-                </aside>
+    <section class="ls-section">
+        <div class="ls-container">
+            @if ($post->featured_image_url)
+                <div class="ls-article-cover mb-10">
+                    <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}">
+                </div>
             @endif
 
-            <article class="order-1 lg:order-2 {{ empty($post->table_of_contents) ? 'lg:col-span-4' : 'lg:col-span-3' }}">
-                @if ($post->category)
-                    <a href="{{ route('blog.category', $post->category->slug) }}" class="text-xs font-medium uppercase tracking-wide text-luxury-gold hover:text-luxury-gold-light">
-                        {{ $post->category->name }}
-                    </a>
-                @endif
-
-                <h1 class="mt-2 text-2xl font-semibold text-luxury-white sm:text-3xl">{{ $post->title }}</h1>
-
-                <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-luxury-muted">
-                    @if ($post->author)
-                        <span class="flex items-center gap-2">
-                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="h-6 w-6 rounded-full object-cover">
-                            {{ __('By') }} {{ $post->author->name }}
-                        </span>
-                        <span>&middot;</span>
-                    @endif
-                    <span>{{ $post->published_at?->format('M d, Y') }}</span>
-                    <span>&middot;</span>
-                    <span>{{ $post->reading_time }} {{ __('min read') }}</span>
-                    <span>&middot;</span>
-                    <span class="flex items-center gap-1"><x-icon name="eye" class="h-4 w-4" /> {{ number_format($post->views_count) }} {{ __('views') }}</span>
-                </div>
-
-                <div class="mt-5">
-                    <x-share-buttons :url="url()->current()" :title="$post->title" />
-                </div>
-
-                <div class="richtext-content mt-8 text-luxury-muted">
-                    {!! $post->body_with_heading_ids !!}
-                </div>
-
-                @if ($post->tags->isNotEmpty())
-                    <div class="mt-8 flex flex-wrap items-center gap-2 border-t border-luxury-border pt-6">
-                        @foreach ($post->tags as $tag)
-                            <a href="{{ route('blog.tag', $tag->slug) }}" class="rounded-full border border-luxury-border px-3 py-1 text-xs text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
-                                #{{ $tag->name }}
-                            </a>
-                        @endforeach
+            <div class="ls-blog-layout">
+                <article class="min-w-0">
+                    <div class="mb-8">
+                        <x-share-buttons :url="url()->current()" :title="$post->title" />
                     </div>
-                @endif
 
-                @if ($previousPost || $nextPost)
-                    <div class="mt-8 grid grid-cols-1 gap-4 border-t border-luxury-border pt-6 sm:grid-cols-2">
-                        @if ($previousPost)
-                            <a href="{{ route('blog.show', $previousPost->slug) }}" class="group rounded-xl border border-luxury-border p-4 transition hover:border-luxury-gold/40">
-                                <span class="flex items-center gap-1 text-xs text-luxury-muted">
-                                    <x-icon name="chevron-right" class="h-3.5 w-3.5 rotate-180 rtl:rotate-0" />
-                                    {{ __('Previous') }}
-                                </span>
-                                <p class="mt-1.5 line-clamp-2 text-sm font-medium text-luxury-white group-hover:text-luxury-gold">{{ $previousPost->title }}</p>
-                            </a>
-                        @else
-                            <span></span>
-                        @endif
-
-                        @if ($nextPost)
-                            <a href="{{ route('blog.show', $nextPost->slug) }}" class="group rounded-xl border border-luxury-border p-4 text-end transition hover:border-luxury-gold/40">
-                                <span class="flex items-center justify-end gap-1 text-xs text-luxury-muted">
-                                    {{ __('Next') }}
-                                    <x-icon name="chevron-right" class="h-3.5 w-3.5 rtl:rotate-180" />
-                                </span>
-                                <p class="mt-1.5 line-clamp-2 text-sm font-medium text-luxury-white group-hover:text-luxury-gold">{{ $nextPost->title }}</p>
-                            </a>
-                        @endif
+                    <div class="ls-prose ls-prose--article">
+                        {!! $post->body_with_heading_ids !!}
                     </div>
-                @endif
 
-                @if ($related->isNotEmpty())
-                    <div class="mt-12">
-                        <h2 class="mb-5 text-lg font-semibold text-luxury-white">{{ __('Related Posts') }}</h2>
-                        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                            @foreach ($related as $relatedPost)
-                                <x-blog.post-card :post="$relatedPost" />
+                    @if ($post->tags->isNotEmpty())
+                        <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-luxury-border pt-6">
+                            @foreach ($post->tags as $tag)
+                                <a href="{{ route('blog.tag', $tag->slug) }}" class="ls-chip !px-3 !py-1.5 !text-xs">#{{ $tag->name }}</a>
                             @endforeach
                         </div>
-                    </div>
-                @endif
-            </article>
-        </div>
-    </div>
+                    @endif
 
-    <style>
-        .toc-scroll { scrollbar-width: thin; scrollbar-color: #c9a227 transparent; }
-        .toc-scroll::-webkit-scrollbar { width: 6px; }
-        .toc-scroll::-webkit-scrollbar-track { background: transparent; }
-        .toc-scroll::-webkit-scrollbar-thumb { background-color: #c9a227; border-radius: 9999px; }
-        .toc-scroll::-webkit-scrollbar-thumb:hover { background-color: #e0b830; }
-        .richtext-content h2 { font-size: 1.25rem; font-weight: 600; margin: 1.25rem 0 0.5rem; color: #f4f4f5; scroll-margin-top: 5.5rem; }
-        .richtext-content h3 { font-size: 1.1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; color: #f4f4f5; scroll-margin-top: 5.5rem; }
-        .richtext-content p { margin: 0.75rem 0; line-height: 1.7; }
-        .richtext-content ul { list-style: disc; padding-inline-start: 1.5rem; margin: 0.75rem 0; }
-        .richtext-content ol { list-style: decimal; padding-inline-start: 1.5rem; margin: 0.75rem 0; }
-        .richtext-content img { display: block; max-width: 100%; height: auto; margin: 1rem auto; border-radius: 0.5rem; }
-        .richtext-content a { color: #c9a227; text-decoration: underline; }
-        .richtext-content table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.875rem; overflow-x: auto; display: block; }
-        .richtext-content th, .richtext-content td { border: 1px solid #2e2e33; padding: 0.6rem 0.9rem; text-align: start; }
-        .richtext-content th { background: #1c1c1f; font-weight: 600; color: #f4f4f5; }
-    </style>
+                    @if ($previousPost || $nextPost)
+                        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            @if ($previousPost)
+                                <a href="{{ route('blog.show', $previousPost->slug) }}" class="ls-info-card flex-col !gap-1">
+                                    <span class="flex items-center gap-1 text-xs text-luxury-muted">
+                                        <x-icon name="chevron-left" class="h-3.5 w-3.5 rtl:rotate-180" />
+                                        {{ __('Previous') }}
+                                    </span>
+                                    <span class="line-clamp-2 text-sm font-bold text-luxury-white">{{ $previousPost->title }}</span>
+                                </a>
+                            @else
+                                <span></span>
+                            @endif
+                            @if ($nextPost)
+                                <a href="{{ route('blog.show', $nextPost->slug) }}" class="ls-info-card flex-col items-end !gap-1 text-end">
+                                    <span class="flex items-center gap-1 text-xs text-luxury-muted">
+                                        {{ __('Next') }}
+                                        <x-icon name="chevron-right" class="h-3.5 w-3.5 rtl:rotate-180" />
+                                    </span>
+                                    <span class="line-clamp-2 text-sm font-bold text-luxury-white">{{ $nextPost->title }}</span>
+                                </a>
+                            @endif
+                        </div>
+                    @endif
+                </article>
+
+                <aside class="space-y-5">
+                    @if (! empty($post->table_of_contents))
+                        <div class="ls-side-card ls-toc lg:sticky lg:top-24">
+                            <h3 class="ls-side-card__title">{{ __('Table of Contents') }}</h3>
+                            <nav class="space-y-2 text-sm">
+                                @foreach ($post->table_of_contents as $item)
+                                    <a href="#{{ $item['id'] }}" class="block text-luxury-muted transition hover:text-luxury-gold {{ $item['level'] === 3 ? 'ps-4 text-xs' : '' }}">{{ $item['text'] }}</a>
+                                @endforeach
+                            </nav>
+                        </div>
+                    @endif
+                    <div class="ls-cta-card theme-dark-scope !p-6 !text-start">
+                        <p class="text-lg font-extrabold">{{ __('Need a ride?') }}</p>
+                        <p class="mt-1 text-sm text-white/70">{{ __('Get an instant fare and book a chauffeur in under a minute.') }}</p>
+                        <a href="{{ route('pages.home') }}#booking-widget" class="ls-btn ls-btn--primary mt-4 w-full">{{ __('Book Now') }}</a>
+                    </div>
+                </aside>
+            </div>
+
+            @if ($related->isNotEmpty())
+                <div class="mt-16">
+                    <h2 class="ls-route-group__title">{{ __('Related Posts') }}</h2>
+                    <div class="ls-grid-3">
+                        @foreach ($related as $relatedPost)
+                            <x-blog.post-card :post="$relatedPost" />
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </section>
 </x-layouts.public>

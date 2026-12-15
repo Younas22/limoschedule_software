@@ -1,12 +1,13 @@
 @php
     $navItems = [
         // Overview
-        ['label' => __('Dashboard'), 'route' => 'admin.dashboard', 'permission' => 'dashboard.view', 'icon' => 'grid'],
-        ['label' => __('Reports'), 'route' => 'admin.reports.index', 'permission' => 'reports.view', 'icon' => 'bar-chart'],
+        ['section' => __('Overview'), 'label' => __('Dashboard'), 'route' => 'admin.dashboard', 'permission' => 'dashboard.view', 'icon' => 'grid'],
+        ['section' => __('Overview'), 'label' => __('Reports'), 'route' => 'admin.reports.index', 'permission' => 'reports.view', 'icon' => 'bar-chart'],
 
         // Core operations
         [
             'type' => 'group',
+            'section' => __('Operations'),
             'label' => __('Bookings'),
             'permission' => 'bookings.view',
             'icon' => 'calendar',
@@ -17,6 +18,7 @@
         ],
         [
             'type' => 'group',
+            'section' => __('Operations'),
             'label' => __('Fleet'),
             'permission' => ['vehicles.view', 'drivers.view'],
             'icon' => 'car',
@@ -29,6 +31,7 @@
         ],
         [
             'type' => 'group',
+            'section' => __('Operations'),
             'label' => __('Customers'),
             'permission' => 'customers.view',
             'icon' => 'users',
@@ -41,6 +44,7 @@
         // Money
         [
             'type' => 'group',
+            'section' => __('Business'),
             'label' => __('Billing'),
             'permission' => ['pricing.view', 'payments.view', 'coupons.view', 'promotions.view'],
             'icon' => 'cash',
@@ -55,6 +59,7 @@
         // Content / website
         [
             'type' => 'group',
+            'section' => __('Website'),
             'label' => __('Content'),
             'permission' => ['content.view', 'blog.view', 'routes.view', 'areas.view'],
             'icon' => 'document',
@@ -71,6 +76,7 @@
         ],
         [
             'type' => 'group',
+            'section' => __('Website'),
             'label' => __('Locations'),
             'permission' => 'locations.view',
             'icon' => 'map',
@@ -87,6 +93,7 @@
         // Communication
         [
             'type' => 'group',
+            'section' => __('Support'),
             'label' => __('Communication'),
             'permission' => ['messages.view', 'support.view'],
             'icon' => 'chat',
@@ -100,6 +107,7 @@
         // System / configuration
         [
             'type' => 'group',
+            'section' => __('Configuration'),
             'label' => __('Settings'),
             'permission' => 'settings.view',
             'icon' => 'settings',
@@ -112,6 +120,7 @@
         ],
         [
             'type' => 'group',
+            'section' => __('Configuration'),
             'label' => __('System'),
             'permission' => ['roles.view', 'languages.view', 'currencies.view', 'system.view'],
             'icon' => 'wrench',
@@ -162,77 +171,79 @@
     };
 @endphp
 
-<div class="flex h-16 shrink-0 items-center gap-3 border-b border-luxury-border px-6">
-    @if (setting('favicon_url'))
-        <img src="{{ setting('favicon_url') }}" alt="{{ setting('company_name') }}" class="h-9 w-9 rounded-lg object-contain">
+{{-- Brand --}}
+<a href="{{ route('admin.dashboard') }}" class="la-brand">
+    @if (setting('logo_url'))
+        <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}">
     @else
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-luxury-gold text-luxury-black font-bold">
-            {{ strtoupper(substr(setting('company_name', 'Limo Schedule'), 0, 1)) }}
-        </div>
+        <span class="text-base font-extrabold text-white">{{ setting('company_name', config('app.name', 'Limo Schedule')) }}</span>
     @endif
-    <div class="min-w-0 leading-tight">
-        <p class="truncate text-sm font-semibold tracking-wide text-luxury-white">{{ setting('company_name', config('app.name', 'Limo Schedule')) }}</p>
-        <p class="text-[11px] uppercase tracking-widest text-luxury-muted">{{ __('Admin Panel') }}</p>
-    </div>
+    <span class="la-brand__badge">{{ __('Admin') }}</span>
+</a>
+
+{{-- Menu search: type to filter every menu item (including sub-items). --}}
+<div x-data="{ q: '' }" class="flex min-h-0 flex-1 flex-col" @keydown.window.slash.prevent="$refs.navq.focus()">
+    <label class="la-navsearch">
+        <x-icon name="search" class="h-4 w-4" />
+        <input type="search" x-ref="navq" x-model.debounce.100ms="q" placeholder="{{ __('Search menu…') }}  /" aria-label="{{ __('Search menu') }}">
+    </label>
+
+    <nav class="la-nav">
+        @php $currentSection = null; @endphp
+        @foreach ($navItems as $item)
+            @continue(! $canSeeNavItem($item['permission'] ?? null))
+
+            @php
+                $searchText = strtolower($item['label'].' '.collect($item['children'] ?? [])->pluck('label')->implode(' '));
+            @endphp
+
+            @if (($item['section'] ?? null) && $item['section'] !== $currentSection)
+                @php $currentSection = $item['section']; @endphp
+                <p class="la-nav__heading" x-show="!q">{{ $currentSection }}</p>
+            @endif
+
+            @if (($item['type'] ?? null) === 'group')
+                @php
+                    $childIsActive = collect($item['children'])->contains(fn ($child) => $child['route'] && \Illuminate\Support\Facades\Route::has($child['route']) && request()->routeIs($child['route'].'*'));
+                @endphp
+                <div x-data="{ open: {{ $childIsActive ? 'true' : 'false' }} }" x-show="!q || {{ \Illuminate\Support\Js::from($searchText) }}.includes(q.toLowerCase())">
+                    <button type="button" @click="open = !open" class="la-nav__item" :class="{ 'is-open': open || q }" :aria-expanded="(open || !!q).toString()">
+                        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$item['icon']] }}" /></svg>
+                        <span>{{ $item['label'] }}</span>
+                        <svg class="la-nav__chev" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                    </button>
+
+                    <div x-show="open || q" x-cloak x-transition.opacity class="la-nav__sub">
+                        @foreach ($item['children'] as $child)
+                            @continue(! $canSeeNavItem($child['permission'] ?? null))
+
+                            @if ($child['route'] && \Illuminate\Support\Facades\Route::has($child['route']))
+                                <a href="{{ route($child['route']) }}"
+                                    x-show="!q || {{ \Illuminate\Support\Js::from(strtolower($item['label'].' '.$child['label'])) }}.includes(q.toLowerCase())"
+                                    class="la-nav__sublink {{ request()->routeIs($child['route']) ? 'is-active' : '' }}">{{ $child['label'] }}</a>
+                            @else
+                                <span class="la-nav__sublink flex cursor-not-allowed items-center opacity-50">
+                                    {{ $child['label'] }}
+                                    <span class="la-nav__soon">{{ __('Soon') }}</span>
+                                </span>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+            @elseif ($item['route'] && \Illuminate\Support\Facades\Route::has($item['route']))
+                <a href="{{ route($item['route']) }}" x-show="!q || {{ \Illuminate\Support\Js::from($searchText) }}.includes(q.toLowerCase())"
+                    class="la-nav__item {{ request()->routeIs($item['route'].'*') ? 'is-active' : '' }}">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$item['icon']] }}" /></svg>
+                    <span>{{ $item['label'] }}</span>
+                </a>
+            @endif
+        @endforeach
+    </nav>
 </div>
 
-<nav class="scrollbar-luxury flex-1 space-y-1 overflow-y-auto px-3 py-6">
-    @foreach ($navItems as $item)
-        @continue(! $canSeeNavItem($item['permission'] ?? null))
-
-        @if (($item['type'] ?? null) === 'group')
-            @php
-                $childIsActive = collect($item['children'])->contains(fn ($child) => $child['route'] && \Illuminate\Support\Facades\Route::has($child['route']) && request()->routeIs($child['route']));
-            @endphp
-            <div x-data="{ open: {{ $childIsActive ? 'true' : 'false' }} }">
-                <button type="button" @click="open = !open"
-                    class="flex w-full cursor-pointer items-center gap-3 rounded-lg border-s-2 px-4 py-2.5 text-sm font-medium transition {{ $childIsActive ? 'border-luxury-gold bg-luxury-gold/10 text-luxury-gold' : 'border-transparent text-luxury-muted hover:bg-luxury-graphite hover:text-luxury-white' }}">
-                    <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$item['icon']] }}" />
-                    </svg>
-                    {{ $item['label'] }}
-                    <svg class="ms-auto h-4 w-4 shrink-0 transition-transform" :class="open ? 'rotate-90' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                    </svg>
-                </button>
-
-                <div x-show="open" x-cloak x-transition class="ms-4 mt-1 space-y-1 border-s border-luxury-border ps-4">
-                    @foreach ($item['children'] as $child)
-                        @continue(! $canSeeNavItem($child['permission'] ?? null))
-
-                        @if ($child['route'] && \Illuminate\Support\Facades\Route::has($child['route']))
-                            <a href="{{ route($child['route']) }}"
-                                class="block rounded-lg px-3 py-2 text-sm transition {{ request()->routeIs($child['route']) ? 'text-luxury-gold' : 'text-luxury-muted hover:text-luxury-white' }}">
-                                {{ $child['label'] }}
-                            </a>
-                        @else
-                            <span class="flex cursor-not-allowed items-center gap-2 rounded-lg px-3 py-2 text-sm text-luxury-muted/40">
-                                {{ $child['label'] }}
-                                <span class="ms-auto rounded-full bg-luxury-slate px-2 py-0.5 text-[10px] uppercase tracking-wide">{{ __('Soon') }}</span>
-                            </span>
-                        @endif
-                    @endforeach
-                </div>
-            </div>
-        @elseif ($item['route'] && \Illuminate\Support\Facades\Route::has($item['route']))
-            <x-admin.nav-link :href="route($item['route'])" :active="request()->routeIs($item['route'].'*')">
-                <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$item['icon']] }}" />
-                </svg>
-                {{ $item['label'] }}
-            </x-admin.nav-link>
-        @else
-            <span class="flex cursor-not-allowed items-center gap-3 rounded-lg border-s-2 border-transparent px-4 py-2.5 text-sm font-medium text-luxury-muted/40">
-                <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="{{ $icons[$item['icon']] }}" />
-                </svg>
-                {{ $item['label'] }}
-                <span class="ms-auto rounded-full bg-luxury-slate px-2 py-0.5 text-[10px] uppercase tracking-wide">{{ __('Soon') }}</span>
-            </span>
-        @endif
-    @endforeach
-</nav>
-
-<div class="border-t border-luxury-border p-4">
-    <p class="text-center text-[11px] text-luxury-muted">&copy; {{ now()->year }} {{ setting('company_name', config('app.name')) }}</p>
+<div class="la-sidebar__foot">
+    <a href="{{ route('pages.home') }}" target="_blank" rel="noopener" class="la-sidebar__site">
+        <x-icon name="globe" class="h-4 w-4" />
+        {{ __('View website') }}
+    </a>
 </div>

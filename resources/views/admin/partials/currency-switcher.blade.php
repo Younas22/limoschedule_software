@@ -6,13 +6,13 @@
 @if ($currentCurrency && $activeCurrencies->count() > 1)
     <div x-data="{ open: false }" class="relative">
         <button @click="open = !open" @click.outside="open = false"
-            class="flex h-10 items-center gap-1.5 rounded-lg border border-luxury-border px-3 text-sm text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+            class="la-iconbtn !w-auto gap-1.5 px-2.5 text-xs font-semibold">
             <span class="font-semibold text-luxury-white">{{ $currentCurrency->symbol }}</span>
             <span class="hidden sm:inline">{{ $currentCurrency->code }}</span>
         </button>
 
         <div x-show="open" x-cloak x-transition
-            class="absolute end-0 z-30 mt-2 w-52 overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl">
+            class="la-menu">
             @foreach ($activeCurrencies as $currency)
                 <form method="POST" action="{{ route('admin.currency.switch', $currency->code) }}">
                     @csrf

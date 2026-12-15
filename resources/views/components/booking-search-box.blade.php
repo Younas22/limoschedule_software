@@ -82,41 +82,6 @@
     @endif
 @endonce
 
-<style>
-    /* Browsers don't show a pointer/hand cursor on <button> by default (unlike <a>) —
-       every interactive control in this widget is a <button>, so without this the
-       cursor never changes on hover anywhere in the card. */
-    #booking-widget button:not(:disabled) {
-        cursor: pointer;
-    }
-
-    /* Slim, theme-colored scrollbars for the dropdown lists (Vehicle Category,
-       Phone country list, Trip Type) instead of the bulky default OS scrollbar
-       with up/down arrow buttons. */
-    #booking-widget * {
-        scrollbar-width: thin;
-        scrollbar-color: color-mix(in srgb, var(--color-luxury-gold) 45%, transparent) transparent;
-    }
-    #booking-widget *::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-    #booking-widget *::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    #booking-widget *::-webkit-scrollbar-thumb {
-        background-color: color-mix(in srgb, var(--color-luxury-gold) 45%, transparent);
-        border-radius: 9999px;
-    }
-    #booking-widget *::-webkit-scrollbar-thumb:hover {
-        background-color: color-mix(in srgb, var(--color-luxury-gold) 65%, transparent);
-    }
-</style>
-
-<p class="mb-3 text-center text-lg font-semibold text-luxury-white sm:text-xl">
-    {{ __('Book Ride & Fare Estimate') }}
-</p>
-
 <div id="booking-widget" data-booking-widget
     @select-vehicle-category.window="vehicleCategory = $event.detail"
     @select-route.window="pickup = $event.detail.pickup; dropoff = $event.detail.dropoff"

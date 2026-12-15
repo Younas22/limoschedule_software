@@ -735,7 +735,16 @@ body {
     .ls-hero__grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
         gap: 3.5rem;
+        align-items: start;
     }
+
+    .ls-hero__grid .ls-hero__copy {
+        position: sticky;
+        top: calc(var(--ls-header-h) + 2.5rem);
+        padding-top: 2.5rem;
+    }
+
+    .ls-hero__grid--solo .ls-hero__copy { position: static; padding-top: 0; }
 
     .ls-hero__grid--solo {
         grid-template-columns: minmax(0, 48rem);
@@ -787,8 +796,8 @@ body {
 
 .ls-hero__title {
     margin-top: 1.25rem;
-    font-size: clamp(2.25rem, 1.4rem + 4vw, 4.4rem);
-    line-height: 1.02;
+    font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.75rem);
+    line-height: 1.05;
     font-weight: 800;
     letter-spacing: -0.04em;
     color: #fff;
@@ -997,19 +1006,16 @@ body {
 
 .ls-trip-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.25rem;
     margin-bottom: 1.25rem;
     padding: 0.3rem;
-    overflow-x: auto;
-    border-radius: 999px;
+    border-radius: 1.1rem;
     background: var(--color-luxury-graphite);
-    scrollbar-width: none;
 }
 
-.ls-trip-tabs::-webkit-scrollbar { display: none; }
-
 .ls-trip-tab {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     padding: 0.55rem 0.85rem;
     border-radius: 999px;
     font-size: 0.78rem;
@@ -2081,3 +2087,12 @@ body {
         text-align: start;
     }
 }
+
+/* Slim, brand-colored scrollbars inside the booking card's dropdown lists
+   (vehicle list, country codes, time slots). */
+#booking-widget * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-luxury-gold) 45%, transparent) transparent;
+}
+
+#booking-widget button:not(:disabled) { cursor: pointer; }

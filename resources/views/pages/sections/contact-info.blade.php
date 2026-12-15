@@ -133,15 +133,19 @@
                             <p class="ls-info-card__title">{{ __('Working Hours') }}</p>
                             <dl class="mt-1.5 space-y-0.5">
                                 @foreach ($businessHours as $day => $dayHours)
-                                    <div class="flex items-center justify-between gap-3 text-sm text-luxury-muted">
+                                    <div class="flex items-start justify-between gap-3 text-sm text-luxury-muted">
                                         <dt>{{ __(ucfirst($day)) }}</dt>
-                                        <dd>
+                                        <dd class="text-end">
                                             @if ($dayHours['closed'])
                                                 {{ __('Closed') }}
                                             @else
-                                                {{ \Illuminate\Support\Carbon::parse($dayHours['open'])->format('g:i A') }}
-                                                –
-                                                {{ \Illuminate\Support\Carbon::parse($dayHours['close'])->format('g:i A') }}
+                                                @foreach ($dayHours['slots'] as $slot)
+                                                    <span class="block">
+                                                        {{ \Illuminate\Support\Carbon::parse($slot['open'])->format('g:i A') }}
+                                                        –
+                                                        {{ \Illuminate\Support\Carbon::parse($slot['close'])->format('g:i A') }}
+                                                    </span>
+                                                @endforeach
                                             @endif
                                         </dd>
                                     </div>

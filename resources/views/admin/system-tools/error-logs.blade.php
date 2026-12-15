@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="__('Error Logs')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Error Logs') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Error Logs') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Most recent :count entries from storage/logs/laravel.log (:size KB).', ['count' => count($entries), 'size' => $logSize]) }}</p>
         </div>
         <div class="flex items-center gap-2">
@@ -17,7 +17,7 @@
         </div>
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -44,7 +44,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" class="px-6 py-10 text-center text-luxury-muted">{{ __('No log entries found.') }}</td>
+                            <td colspan="3" class="la-empty">{{ __('No log entries found.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>

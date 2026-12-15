@@ -33,7 +33,7 @@
         </div>
 
         <label class="flex items-center gap-2 text-sm text-luxury-muted">
-            <input type="checkbox" name="remember" class="rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-luxury-gold">
+            <input type="checkbox" name="remember" class="la-check">
             {{ __('Remember me') }}
         </label>
 

@@ -2,14 +2,14 @@
 
 <div class="space-y-6">
     {{-- Basic Information --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Basic Information') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div class="sm:col-span-2">
                 <x-admin.input-label for="vehicle_category_id" value="{{ __('Category') }}" />
                 <select id="vehicle_category_id" name="vehicle_category_id" required
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     <option value="">{{ __('Select a category') }}</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}" @selected(old('vehicle_category_id', $vehicle?->vehicle_category_id) == $category->id)>{{ $category->name }}</option>
@@ -63,7 +63,7 @@
             <div>
                 <x-admin.input-label for="transmission" value="{{ __('Transmission') }}" />
                 <select id="transmission" name="transmission" required
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     <option value="automatic" @selected(old('transmission', $vehicle?->transmission ?? 'automatic') === 'automatic')>{{ __('Automatic') }}</option>
                     <option value="manual" @selected(old('transmission', $vehicle?->transmission) === 'manual')>{{ __('Manual') }}</option>
                 </select>
@@ -73,7 +73,7 @@
             <div>
                 <x-admin.input-label for="fuel_type" value="{{ __('Fuel Type') }}" />
                 <select id="fuel_type" name="fuel_type" required
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     @foreach (['petrol' => 'Petrol', 'diesel' => 'Diesel', 'hybrid' => 'Hybrid', 'electric' => 'Electric'] as $value => $label)
                         <option value="{{ $value }}" @selected(old('fuel_type', $vehicle?->fuel_type ?? 'petrol') === $value)>{{ __($label) }}</option>
                     @endforeach
@@ -84,14 +84,14 @@
             <div class="sm:col-span-2">
                 <x-admin.input-label for="description" value="{{ __('Description') }}" />
                 <textarea id="description" name="description" rows="3" placeholder="{{ __('Optional description shown to customers') }}"
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('description', $vehicle?->description) }}</textarea>
+                    class="la-input">{{ old('description', $vehicle?->description) }}</textarea>
                 <x-admin.input-error :messages="$errors->get('description')" />
             </div>
         </div>
     </div>
 
     {{-- Pricing --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <div>
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Pricing') }}</h3>
             <p class="text-xs text-luxury-muted">{{ __('Stored in the default currency (:code) and converted automatically for display.', ['code' => \App\Models\Currency::default()?->code ?? 'USD']) }}</p>
@@ -131,7 +131,7 @@
     </div>
 
     {{-- Features --}}
-    <div class="space-y-4 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-4">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Features') }}</h3>
 
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -158,7 +158,7 @@
     </div>
 
     {{-- Images --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Images') }}</h3>
 
         <div x-data="{ preview: '{{ $vehicle?->image_url }}' }">

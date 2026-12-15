@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="$page->name">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ $page->name }}</h2>
+            <h2 class="la-pagehead__title">{{ $page->name }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">/{{ $page->slug === 'home' ? '' : $page->slug }}</p>
         </div>
         <a href="{{ $page->slug === 'home' ? route('pages.home') : route('pages.show', $page->slug) }}" target="_blank" rel="noopener" class="text-sm text-luxury-gold hover:text-luxury-gold-light">
@@ -11,7 +11,7 @@
 
     <div class="space-y-6">
         {{-- Page Settings --}}
-        <form method="POST" action="{{ route('admin.pages.update', $page) }}" enctype="multipart/form-data" class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <form method="POST" action="{{ route('admin.pages.update', $page) }}" enctype="multipart/form-data" class="la-card la-section space-y-5">
             @csrf
             @method('PUT')
 
@@ -33,7 +33,7 @@
                 <div class="sm:col-span-2">
                     <x-admin.input-label for="meta_description" value="{{ __('Meta Description') }}" />
                     <textarea id="meta_description" name="meta_description" rows="2"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('meta_description', $page->meta_description) }}</textarea>
+                        class="la-input">{{ old('meta_description', $page->meta_description) }}</textarea>
                     <x-admin.input-error :messages="$errors->get('meta_description')" />
                 </div>
 
@@ -79,7 +79,7 @@
 
             <label class="flex items-center gap-2 text-sm text-luxury-muted">
                 <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $page->is_active))
-                    class="h-4 w-4 rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-1 focus:ring-luxury-gold">
+                    class="la-check">
                 {{ __('Page is published') }}
             </label>
 
@@ -89,7 +89,7 @@
         </form>
 
         {{-- Sections --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <div class="mb-5 flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Sections') }}</h3>
                 @permission('content.create')
@@ -162,11 +162,11 @@
                             @permission('content.edit')
                                 <form method="POST" action="{{ route('admin.pages.sections.toggle', [$page, $section]) }}">
                                     @csrf
-                                    <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                    <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                         {{ $section->is_active ? __('Disable') : __('Enable') }}
                                     </button>
                                 </form>
-                                <a href="{{ route('admin.pages.sections.edit', [$page, $section]) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                <a href="{{ route('admin.pages.sections.edit', [$page, $section]) }}" class="la-btn la-btn--secondary la-btn--xs">
                                     {{ __('Edit') }}
                                 </a>
                             @endpermission
@@ -174,7 +174,7 @@
                                 <form method="POST" action="{{ route('admin.pages.sections.destroy', [$page, $section]) }}" onsubmit="return confirm('{{ __('Remove this section?') }}');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                    <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                         {{ __('Delete') }}
                                     </button>
                                 </form>

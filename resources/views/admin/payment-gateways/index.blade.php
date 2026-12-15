@@ -1,12 +1,12 @@
 <x-admin.layouts.app :title="__('Payment Gateways')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Payment Gateways') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Payment Gateways') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage Stripe and PayPal credentials, sandbox/live mode, and availability.') }}</p>
     </div>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         @foreach ($gateways as $gateway)
-            <div class="space-y-4 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3">
                         @if ($gateway->code === 'stripe')
@@ -48,12 +48,12 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     @permission('payments.edit')
-                        <a href="{{ route('admin.payment-gateways.edit', $gateway) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                        <a href="{{ route('admin.payment-gateways.edit', $gateway) }}" class="la-btn la-btn--secondary la-btn--xs">
                             {{ __('Configure') }}
                         </a>
                         <form method="POST" action="{{ route('admin.payment-gateways.toggle', $gateway) }}">
                             @csrf
-                            <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                            <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                 {{ $gateway->is_enabled ? __('Disable') : __('Enable') }}
                             </button>
                         </form>

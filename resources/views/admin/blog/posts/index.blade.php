@@ -1,15 +1,15 @@
 <x-admin.layouts.app :title="__('Blog Posts')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Blog Posts') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Blog Posts') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Write, publish, and manage your blog.') }}</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('admin.blog.tags.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+            <a href="{{ route('admin.blog.tags.index') }}" class="la-btn la-btn--secondary">
                 {{ __('Tags') }}
             </a>
-            <a href="{{ route('admin.blog.categories.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+            <a href="{{ route('admin.blog.categories.index') }}" class="la-btn la-btn--secondary">
                 {{ __('Categories') }}
             </a>
             @permission('blog.create')
@@ -31,7 +31,7 @@
             class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
 
         <select name="status" onchange="this.form.submit()"
-            class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+            class="la-input la-input--sm !w-auto">
             <option value="">{{ __('All Statuses') }}</option>
             @foreach (\App\Models\BlogPost::STATUSES as $value => $label)
                 <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
@@ -39,7 +39,7 @@
         </select>
 
         <select name="category" onchange="this.form.submit()"
-            class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+            class="la-input la-input--sm !w-auto">
             <option value="">{{ __('All Categories') }}</option>
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}" @selected((string) request('category') === (string) $category->id)>{{ $category->name }}</option>
@@ -53,7 +53,7 @@
         @endif
     </form>
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -112,7 +112,7 @@
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
                                     @permission('blog.edit')
-                                        <a href="{{ route('admin.blog.edit', $post) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.blog.edit', $post) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Edit') }}
                                         </a>
                                     @endpermission
@@ -120,7 +120,7 @@
                                         <form method="POST" action="{{ route('admin.blog.destroy', $post) }}" onsubmit="return confirm('{{ __('Delete this post?') }}');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                 {{ __('Delete') }}
                                             </button>
                                         </form>
@@ -130,7 +130,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-10 text-center text-luxury-muted">{{ __('No blog posts found.') }}</td>
+                            <td colspan="7" class="la-empty">{{ __('No blog posts found.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -142,17 +142,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($posts->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $posts->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $posts->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $posts->currentPage(), 'last' => $posts->lastPage()]) }}</p>
             <div>
                 @if ($posts->hasMorePages())
-                    <a href="{{ $posts->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $posts->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

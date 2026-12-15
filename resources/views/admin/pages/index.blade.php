@@ -1,6 +1,6 @@
 <x-admin.layouts.app :title="__('Pages')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Pages') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Pages') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage the content sections that make up your public website.') }}</p>
     </div>
 

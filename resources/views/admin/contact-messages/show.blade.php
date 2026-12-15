@@ -1,10 +1,10 @@
 <x-admin.layouts.app :title="__('Contact Message')">
     <div class="mb-6 flex items-center justify-between">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ $message->subject ?: __('Contact Message') }}</h2>
+            <h2 class="la-pagehead__title">{{ $message->subject ?: __('Contact Message') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Received :date', ['date' => $message->created_at->format('M d, Y h:i A')]) }}</p>
         </div>
-        <a href="{{ route('admin.contact-messages.index') }}" class="text-sm text-luxury-muted hover:text-luxury-white">&larr; {{ __('Back to messages') }}</a>
+        <a href="{{ route('admin.contact-messages.index') }}" class="la-btn la-btn--ghost">&larr; {{ __('Back to messages') }}</a>
     </div>
 
     <div class="space-y-6 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">

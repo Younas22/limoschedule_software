@@ -56,7 +56,7 @@
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 {{-- Route --}}
                 <div class="la-route">
                     <div class="la-route__stop">
@@ -152,7 +152,7 @@
                 @endif
             </div>
 
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Customer') }}</h3>
                 @if ($booking->customer)
                     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -179,7 +179,7 @@
                 @endif
             </div>
 
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Vehicle & Driver') }}</h3>
                 <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
@@ -224,7 +224,7 @@
         </div>
 
         <div class="space-y-6">
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section">
                 <p class="text-xs uppercase tracking-wide text-luxury-muted">{{ __('Payment Status') }}</p>
                 <p class="mt-1 text-sm font-medium capitalize {{ $booking->payment_status === 'paid' ? 'text-emerald-400' : 'text-luxury-muted' }}">
                     {{ $booking->payment_status_label }}

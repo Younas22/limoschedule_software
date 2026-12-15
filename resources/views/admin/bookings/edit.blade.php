@@ -1,9 +1,9 @@
 @php $waLink = $whatsapp->linkFor($booking); @endphp
 
 <x-admin.layouts.app :title="__('Edit Booking')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Edit Booking') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Edit Booking') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ $booking->booking_number }}</p>
         </div>
 
@@ -25,8 +25,8 @@
 
         @include('admin.bookings._form', ['booking' => $booking])
 
-        <div class="mt-6 flex items-center justify-end gap-3">
-            <a href="{{ route('admin.bookings.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+        <div class="la-formfoot">
+            <a href="{{ route('admin.bookings.index') }}" class="la-btn la-btn--secondary">
                 {{ __('Cancel') }}
             </a>
             <x-admin.button type="submit" variant="primary">{{ __('Update Booking') }}</x-admin.button>

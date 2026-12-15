@@ -1,11 +1,11 @@
 @php $model = $model ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div class="sm:col-span-2">
             <x-admin.input-label for="city_id" value="{{ __('City') }}" />
             <select id="city_id" name="city_id" required
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 <option value="">{{ __('Select a city') }}</option>
                 @foreach ($cities->groupBy(fn ($city) => $city->country->name) as $countryName => $countryCities)
                     <optgroup label="{{ $countryName }}">
@@ -27,7 +27,7 @@
         <div>
             <x-admin.input-label for="type" value="{{ __('Type') }}" />
             <select id="type" name="type" required
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 @foreach ($types as $value => $label)
                     <option value="{{ $value }}" @selected(old('type', $model?->type ?? 'other') === $value)>{{ $label }}</option>
                 @endforeach

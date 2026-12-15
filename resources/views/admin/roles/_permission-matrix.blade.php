@@ -11,7 +11,7 @@
                 <th class="px-4 py-3 text-xs font-medium uppercase tracking-wider text-luxury-muted">
                     <label class="flex items-center gap-2">
                         <input type="checkbox"
-                            class="rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-luxury-gold"
+                            class="la-check"
                             @change="$el.closest('table').querySelectorAll('input[type=checkbox][name]').forEach(cb => cb.checked = $el.checked)"
                             {{ $disabled ?? false ? 'disabled' : '' }}>
                         {{ __('Module') }}
@@ -21,7 +21,7 @@
                     <th class="px-4 py-3 text-center text-xs font-medium uppercase tracking-wider text-luxury-muted">
                         <label class="flex flex-col items-center gap-1">
                             <input type="checkbox"
-                                class="rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-luxury-gold"
+                                class="la-check"
                                 @change="$el.closest('table').querySelectorAll('input[data-action={{ $actionSlug }}]').forEach(cb => cb.checked = $el.checked)"
                                 {{ $disabled ?? false ? 'disabled' : '' }}>
                             {{ $actionLabel }}
@@ -36,7 +36,7 @@
                     <td class="px-4 py-3">
                         <label class="flex items-center gap-2 font-medium text-luxury-white">
                             <input type="checkbox"
-                                class="rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-luxury-gold"
+                                class="la-check"
                                 @change="$el.closest('tr').querySelectorAll('input[type=checkbox][name]').forEach(cb => cb.checked = $el.checked)"
                                 {{ $disabled ?? false ? 'disabled' : '' }}>
                             {{ $moduleLabels[$module] ?? ucfirst($module) }}
@@ -50,7 +50,7 @@
                                     name="permissions[]"
                                     value="{{ $permission->id }}"
                                     data-action="{{ $actionSlug }}"
-                                    class="rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-luxury-gold"
+                                    class="la-check"
                                     @checked(in_array($permission->id, $selectedIds))
                                     {{ $disabled ?? false ? 'disabled' : '' }}>
                             @else

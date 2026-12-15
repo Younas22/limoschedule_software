@@ -1,13 +1,13 @@
 <x-admin.layouts.app :title="__('Customers Report')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Customers Report') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Customers Report') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Bookings, spend, and loyalty per customer.') }}</p>
         </div>
         <a href="{{ route('admin.reports.index') }}" class="text-xs text-luxury-muted hover:text-luxury-gold">&larr; {{ __('Back to Reports') }}</a>
     </div>
 
-    <div class="mb-6 flex flex-col gap-4 rounded-2xl border border-luxury-border bg-luxury-charcoal p-5 sm:flex-row sm:items-end sm:justify-between">
+    <div class="la-card mb-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between">
         <form method="GET">
             <x-admin.reports.date-filter :from="$from" :to="$to" />
         </form>
@@ -15,7 +15,7 @@
     </div>
 
     {{-- Desktop: table --}}
-    <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+    <div class="la-card hidden overflow-hidden sm:block">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -44,7 +44,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-luxury-muted">{{ __('No customers found.') }}</td>
+                            <td colspan="6" class="la-empty">{{ __('No customers found.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -80,7 +80,7 @@
                 </div>
             </a>
         @empty
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div class="la-card la-empty">
                 {{ __('No customers found.') }}
             </div>
         @endforelse
@@ -90,17 +90,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($rows->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $rows->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $rows->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $rows->currentPage(), 'last' => $rows->lastPage()]) }}</p>
             <div>
                 @if ($rows->hasMorePages())
-                    <a href="{{ $rows->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $rows->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

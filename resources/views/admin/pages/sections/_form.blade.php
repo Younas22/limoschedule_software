@@ -26,7 +26,7 @@
         heroButtons: {{ \Illuminate\Support\Js::from(!empty($initialHeroButtons) && is_array($initialHeroButtons) && array_is_list($initialHeroButtons) ? $initialHeroButtons : []) }},
     })">
 
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <div>
             <x-admin.input-label for="type" value="{{ __('Section Type') }}" />
             <select id="type" name="type" x-model="type" required
@@ -40,7 +40,7 @@
     </div>
 
     {{-- Heading / Subheading (all types except faq subheading) --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Content') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -175,7 +175,7 @@
                             <div>
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('Type') }}</label>
                                 <select :name="'hero_buttons[' + index + '][kind]'" x-model="button.kind"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                                     <option value="book_now">{{ __('Book Now (link)') }}</option>
                                     <option value="call_now">{{ __('Call Now') }}</option>
                                     <option value="phone_number">{{ __('Show Phone Number') }}</option>
@@ -187,12 +187,12 @@
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('Label (optional)') }}</label>
                                 <input type="text" :name="'hero_buttons[' + index + '][label]'" x-model="button.label"
                                     :placeholder="{ book_now: '{{ __('Book Now') }}', call_now: '{{ __('Call Now') }}', phone_number: '{{ setting('phone') ?: __('shows the number as-is') }}', price: '{{ __('Pricing') }}', custom: '{{ __('Learn More') }}' }[button.kind]"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                             </div>
                             <div class="sm:col-span-2" x-show="button.kind === 'book_now' || button.kind === 'custom'">
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('URL') }}</label>
                                 <input type="text" :name="'hero_buttons[' + index + '][url]'" x-model="button.url" placeholder="/#booking-widget"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                             </div>
                             <p class="text-xs text-luxury-muted sm:col-span-2" x-show="button.kind === 'call_now' || button.kind === 'phone_number'">
                                 {{ __('Uses the phone number from') }}
@@ -305,7 +305,7 @@
     </div>
 
     {{-- Vision & Mission fields --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-show="type === 'vision_mission'" x-cloak>
+    <div class="la-card la-section space-y-5" x-show="type === 'vision_mission'" x-cloak>
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Vision & Mission') }}</h3>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div class="space-y-4 rounded-xl border border-luxury-border/60 bg-luxury-graphite/40 p-4">
@@ -313,7 +313,7 @@
                 <div>
                     <x-admin.input-label for="vision_icon" value="{{ __('Icon') }}" />
                     <select id="vision_icon" name="vision_icon"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                        class="la-input">
                         @foreach (array_keys(config('icons')) as $iconName)
                             <option value="{{ $iconName }}" @selected(old('vision_icon', $section?->vision_mission['vision_icon'] ?? 'eye') === $iconName)>{{ ucfirst(str_replace('-', ' ', $iconName)) }}</option>
                         @endforeach
@@ -326,7 +326,7 @@
                 <div>
                     <x-admin.input-label for="vision_body" value="{{ __('Body') }}" />
                     <textarea id="vision_body" name="vision_body" rows="4"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('vision_body', $section?->vision_mission['vision_body'] ?? '') }}</textarea>
+                        class="la-input">{{ old('vision_body', $section?->vision_mission['vision_body'] ?? '') }}</textarea>
                     <x-admin.input-error :messages="$errors->get('vision_body')" />
                 </div>
             </div>
@@ -336,7 +336,7 @@
                 <div>
                     <x-admin.input-label for="mission_icon" value="{{ __('Icon') }}" />
                     <select id="mission_icon" name="mission_icon"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                        class="la-input">
                         @foreach (array_keys(config('icons')) as $iconName)
                             <option value="{{ $iconName }}" @selected(old('mission_icon', $section?->vision_mission['mission_icon'] ?? 'trending-up') === $iconName)>{{ ucfirst(str_replace('-', ' ', $iconName)) }}</option>
                         @endforeach
@@ -349,7 +349,7 @@
                 <div>
                     <x-admin.input-label for="mission_body" value="{{ __('Body') }}" />
                     <textarea id="mission_body" name="mission_body" rows="4"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('mission_body', $section?->vision_mission['mission_body'] ?? '') }}</textarea>
+                        class="la-input">{{ old('mission_body', $section?->vision_mission['mission_body'] ?? '') }}</textarea>
                     <x-admin.input-error :messages="$errors->get('mission_body')" />
                 </div>
             </div>
@@ -357,7 +357,7 @@
     </div>
 
     {{-- Testimonial settings --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-show="type === 'testimonials'" x-cloak>
+    <div class="la-card la-section space-y-5" x-show="type === 'testimonials'" x-cloak>
         <div>
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Testimonial Settings') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Pulls live from approved customer reviews — no manual content to enter here.') }}</p>
@@ -372,7 +372,7 @@
             <div>
                 <x-admin.input-label for="testimonial_min_rating" value="{{ __('Minimum Rating') }}" />
                 <select id="testimonial_min_rating" name="testimonial_min_rating"
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     @php $minRating = old('testimonial_min_rating', $section?->testimonial_settings['min_rating'] ?? 4); @endphp
                     @for ($i = 1; $i <= 5; $i++)
                         <option value="{{ $i }}" @selected((string) $minRating === (string) $i)>{{ trans_choice(':count Star & Up|:count Stars & Up', $i, ['count' => $i]) }}</option>
@@ -384,7 +384,7 @@
     </div>
 
     {{-- Fleet settings --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-show="type === 'fleet'" x-cloak>
+    <div class="la-card la-section space-y-5" x-show="type === 'fleet'" x-cloak>
         <div>
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Fleet Settings') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Pulls live from your active vehicles and categories — no manual content to enter here.') }}</p>
@@ -399,7 +399,7 @@
             <div>
                 <x-admin.input-label for="fleet_category_id" value="{{ __('Featured Category (optional)') }}" />
                 <select id="fleet_category_id" name="fleet_category_id"
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     <option value="">{{ __('All Categories') }}</option>
                     @foreach (\App\Models\VehicleCategory::active()->ordered()->get() as $category)
                         <option value="{{ $category->id }}" @selected((string) old('fleet_category_id', $section?->fleet_settings['category_id'] ?? '') === (string) $category->id)>{{ $category->name }}</option>
@@ -412,7 +412,7 @@
     </div>
 
     {{-- Popular routes settings --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-show="type === 'routes'" x-cloak>
+    <div class="la-card la-section space-y-5" x-show="type === 'routes'" x-cloak>
         <div>
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Popular Routes Settings') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Pulls live from your Popular Routes list (Admin → Popular Routes) — no manual content to enter here.') }}</p>
@@ -426,7 +426,7 @@
     </div>
 
     {{-- Blog settings --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-show="type === 'blog'" x-cloak>
+    <div class="la-card la-section space-y-5" x-show="type === 'blog'" x-cloak>
         <div>
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Blog Settings') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Pulls live from your published blog posts (Admin → Blog) — no manual content to enter here.') }}</p>
@@ -440,7 +440,7 @@
     </div>
 
     {{-- Repeatable items (items / trust_badges / faq / stats / team / process) --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-show="type === 'items' || type === 'trust_badges' || type === 'faq' || type === 'stats' || type === 'team' || type === 'process'" x-cloak>
+    <div class="la-card la-section space-y-5" x-show="type === 'items' || type === 'trust_badges' || type === 'faq' || type === 'stats' || type === 'team' || type === 'process'" x-cloak>
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-semibold text-luxury-white" x-text="type === 'faq' ? 'Questions' : (type === 'stats' ? 'Stats' : (type === 'team' ? 'Team Members' : (type === 'process' ? 'Steps' : (type === 'trust_badges' ? 'Trust Badges' : 'Items'))))"></h3>
             <button type="button" @click="items.push({ icon: 'star', title: '', description: '', link: '', question: '', answer: '', category: '', label: '', value: '', suffix: '', name: '', role: '', bio: '', existing_photo: '', photo_preview: '' })" class="text-xs font-medium text-luxury-gold hover:text-luxury-gold-light">
@@ -465,7 +465,7 @@
                         <div>
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Icon') }}</label>
                             <select :name="'items[' + index + '][icon]'" x-model="item.icon"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                class="la-input la-input--sm">
                                 @foreach (array_keys(config('icons')) as $iconName)
                                     <option value="{{ $iconName }}">{{ ucfirst(str_replace('-', ' ', $iconName)) }}</option>
                                 @endforeach
@@ -474,22 +474,22 @@
                         <div>
                             <label class="mb-1 block text-xs text-luxury-muted" x-text="type === 'trust_badges' ? '{{ __('Title (e.g. Licensed & Insured)') }}' : '{{ __('Title') }}'"></label>
                             <input type="text" :name="'items[' + index + '][title]'" x-model="item.title"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                class="la-input la-input--sm">
                         </div>
                         <div class="sm:col-span-2" x-show="type !== 'trust_badges'">
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Description') }}</label>
                             <textarea :name="'items[' + index + '][description]'" x-model="item.description" rows="2"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold"></textarea>
+                                class="la-input la-input--sm"></textarea>
                         </div>
                         <div class="sm:col-span-2" x-show="type === 'trust_badges'">
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Short note (optional)') }}</label>
                             <input type="text" :name="'items[' + index + '][description]'" x-model="item.description" placeholder="{{ __('e.g. Registered with the local transport authority') }}"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                class="la-input la-input--sm">
                         </div>
                         <div class="sm:col-span-2" x-show="type === 'items' || type === 'trust_badges'">
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Link (optional)') }}</label>
                             <input type="text" :name="'items[' + index + '][link]'" x-model="item.link" placeholder="/services"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                class="la-input la-input--sm">
                         </div>
                     </div>
                 </template>
@@ -501,18 +501,18 @@
                             <div>
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('Question') }}</label>
                                 <input type="text" :name="'items[' + index + '][question]'" x-model="item.question"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                             </div>
                             <div>
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('Category (optional)') }}</label>
                                 <input type="text" :name="'items[' + index + '][category]'" x-model="item.category" placeholder="{{ __('e.g. Booking, Payments') }}"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                             </div>
                         </div>
                         <div>
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Answer') }}</label>
                             <textarea :name="'items[' + index + '][answer]'" x-model="item.answer" rows="2"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold"></textarea>
+                                class="la-input la-input--sm"></textarea>
                         </div>
                     </div>
                 </template>
@@ -523,7 +523,7 @@
                         <div>
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Icon') }}</label>
                             <select :name="'items[' + index + '][icon]'" x-model="item.icon"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                class="la-input la-input--sm">
                                 @foreach (array_keys(config('icons')) as $iconName)
                                     <option value="{{ $iconName }}">{{ ucfirst(str_replace('-', ' ', $iconName)) }}</option>
                                 @endforeach
@@ -532,13 +532,13 @@
                         <div>
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Label') }}</label>
                             <input type="text" :name="'items[' + index + '][label]'" x-model="item.label" placeholder="{{ __('e.g. Total Rides') }}"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                class="la-input la-input--sm">
                         </div>
                         <div>
                             <label class="mb-1 block text-xs text-luxury-muted">{{ __('Value') }}</label>
                             <div class="flex gap-2">
                                 <input type="number" min="0" :name="'items[' + index + '][value]'" x-model="item.value" placeholder="e.g. 50000"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                                 <input type="text" :name="'items[' + index + '][suffix]'" x-model="item.suffix" placeholder="+" maxlength="10"
                                     class="w-16 shrink-0 rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
                             </div>
@@ -569,17 +569,17 @@
                             <div>
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('Name') }}</label>
                                 <input type="text" :name="'items[' + index + '][name]'" x-model="item.name"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                             </div>
                             <div>
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('Role') }}</label>
                                 <input type="text" :name="'items[' + index + '][role]'" x-model="item.role" placeholder="{{ __('e.g. Chief Executive Officer') }}"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                                    class="la-input la-input--sm">
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="mb-1 block text-xs text-luxury-muted">{{ __('Bio (optional)') }}</label>
                                 <textarea :name="'items[' + index + '][bio]'" x-model="item.bio" rows="2"
-                                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold"></textarea>
+                                    class="la-input la-input--sm"></textarea>
                             </div>
                         </div>
                     </div>

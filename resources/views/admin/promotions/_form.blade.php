@@ -1,6 +1,6 @@
 @php $promotion = $promotion ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
             <x-admin.input-label for="title" value="Title" />
@@ -18,7 +18,7 @@
     <div>
         <x-admin.input-label for="subtitle" value="Subtitle" />
         <textarea id="subtitle" name="subtitle" rows="2" placeholder="Short supporting text"
-            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('subtitle', $promotion?->subtitle) }}</textarea>
+            class="la-input">{{ old('subtitle', $promotion?->subtitle) }}</textarea>
         <x-admin.input-error :messages="$errors->get('subtitle')" />
     </div>
 
@@ -71,7 +71,7 @@
 
     <label class="flex items-center gap-2">
         <input type="hidden" name="is_active" value="0">
-        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $promotion?->is_active ?? true)) class="h-4 w-4 rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-1 focus:ring-luxury-gold">
+        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $promotion?->is_active ?? true)) class="la-check">
         <span class="text-sm text-luxury-white">Active</span>
     </label>
 </div>

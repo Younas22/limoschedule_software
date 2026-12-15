@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="__('Currencies')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Currencies') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Currencies') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage supported currencies and exchange rates.') }}</p>
         </div>
 
@@ -18,7 +18,7 @@
     </div>
 
     {{-- Desktop: table --}}
-    <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+    <div class="la-card hidden overflow-hidden sm:block">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -58,7 +58,7 @@
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
                                     @permission('currencies.edit')
-                                        <a href="{{ route('admin.currencies.edit', $currency) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.currencies.edit', $currency) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Edit') }}
                                         </a>
 
@@ -74,7 +74,7 @@
                                         @unless ($currency->is_default)
                                             <form method="POST" action="{{ route('admin.currencies.toggle', $currency) }}">
                                                 @csrf
-                                                <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                                <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                                     {{ $currency->is_active ? __('Disable') : __('Enable') }}
                                                 </button>
                                             </form>
@@ -86,7 +86,7 @@
                                             <form method="POST" action="{{ route('admin.currencies.destroy', $currency) }}" onsubmit="return confirm('{{ __('Delete this currency?') }}');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                                <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                     {{ __('Delete') }}
                                                 </button>
                                             </form>
@@ -97,7 +97,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-luxury-muted">{{ __('No currencies configured yet.') }}</td>
+                            <td colspan="6" class="la-empty">{{ __('No currencies configured yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -108,7 +108,7 @@
     {{-- Mobile: cards --}}
     <div class="space-y-3 sm:hidden">
         @forelse ($currencies as $currency)
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-4">
+            <div class="la-card p-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
@@ -131,7 +131,7 @@
 
                 <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-luxury-border pt-3">
                     @permission('currencies.edit')
-                        <a href="{{ route('admin.currencies.edit', $currency) }}" class="tap-scale rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                        <a href="{{ route('admin.currencies.edit', $currency) }}" class="la-btn la-btn--secondary la-btn--xs">
                             {{ __('Edit') }}
                         </a>
                         @unless ($currency->is_default)
@@ -143,7 +143,7 @@
                             </form>
                             <form method="POST" action="{{ route('admin.currencies.toggle', $currency) }}">
                                 @csrf
-                                <button type="submit" class="tap-scale rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                     {{ $currency->is_active ? __('Disable') : __('Enable') }}
                                 </button>
                             </form>
@@ -154,7 +154,7 @@
                             <form method="POST" action="{{ route('admin.currencies.destroy', $currency) }}" onsubmit="return confirm('{{ __('Delete this currency?') }}');" class="ms-auto">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="tap-scale rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                     {{ __('Delete') }}
                                 </button>
                             </form>
@@ -163,7 +163,7 @@
                 </div>
             </div>
         @empty
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div class="la-card la-empty">
                 {{ __('No currencies configured yet.') }}
             </div>
         @endforelse

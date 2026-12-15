@@ -1,6 +1,6 @@
 @php $model = $model ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6"
+<div class="la-card la-section space-y-5"
     x-data="{
         allStates: {{ \Illuminate\Support\Js::from($states->map(fn ($s) => ['id' => $s->id, 'name' => $s->name, 'country_id' => $s->country_id])->values()) }},
         country: {{ old('country_id', $model?->state?->country_id) ?: 'null' }},
@@ -10,7 +10,7 @@
         <div>
             <x-admin.input-label value="{{ __('Country') }}" />
             <select x-model.number="country" @change="state = null"
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 <option value="">{{ __('Select a country') }}</option>
                 @foreach ($countries as $countryOption)
                     <option value="{{ $countryOption->id }}">{{ $countryOption->name }}</option>

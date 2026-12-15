@@ -1,13 +1,13 @@
 <x-admin.layouts.app :title="__('Contact Messages')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Contact Messages') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Contact Messages') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Submissions from the public Contact page form.') }}</p>
     </div>
 
     {{-- Filter --}}
     <form method="GET" class="mb-6 flex flex-wrap items-center gap-3">
         <select name="status" onchange="this.form.submit()"
-            class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+            class="la-input la-input--sm !w-auto">
             <option value="">{{ __('All Messages') }}</option>
             <option value="unread" @selected(request('status') === 'unread')>{{ __('Unread') }}</option>
             <option value="read" @selected(request('status') === 'read')>{{ __('Read') }}</option>
@@ -19,7 +19,7 @@
     </form>
 
     {{-- Desktop: table --}}
-    <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+    <div class="la-card hidden overflow-hidden sm:block">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -51,14 +51,14 @@
                             </td>
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
-                                    <a href="{{ route('admin.contact-messages.show', $message) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                    <a href="{{ route('admin.contact-messages.show', $message) }}" class="la-btn la-btn--secondary la-btn--xs">
                                         {{ __('View') }}
                                     </a>
                                     @permission('messages.delete')
                                         <form method="POST" action="{{ route('admin.contact-messages.destroy', $message) }}" onsubmit="return confirm(@js(__('Delete this message?')));">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                 {{ __('Delete') }}
                                             </button>
                                         </form>
@@ -68,7 +68,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-10 text-center text-luxury-muted">{{ __('No messages received yet.') }}</td>
+                            <td colspan="5" class="la-empty">{{ __('No messages received yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -96,7 +96,7 @@
                 <p class="mt-1 text-[11px] text-luxury-muted">{{ $message->created_at->format('M d, Y h:i A') }}</p>
             </a>
         @empty
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div class="la-card la-empty">
                 {{ __('No messages received yet.') }}
             </div>
         @endforelse
@@ -106,17 +106,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($messages->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $messages->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $messages->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $messages->currentPage(), 'last' => $messages->lastPage()]) }}</p>
             <div>
                 @if ($messages->hasMorePages())
-                    <a href="{{ $messages->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $messages->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

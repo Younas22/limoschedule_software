@@ -1,13 +1,13 @@
 <x-admin.layouts.app :title="__('Popular Routes')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Popular Routes') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Popular Routes') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Airport, city, and intercity routes shown on the public website.') }}</p>
         </div>
 
         <div class="flex items-center gap-2">
             @permission('routes.view')
-                <a href="{{ route('admin.popular-routes.route-types.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                <a href="{{ route('admin.popular-routes.route-types.index') }}" class="la-btn la-btn--secondary">
                     {{ __('Route Types') }}
                 </a>
             @endpermission
@@ -28,7 +28,7 @@
     {{-- Filter --}}
     <form method="GET" class="mb-6 flex flex-wrap items-center gap-3">
         <select name="route_type_id" onchange="this.form.submit()"
-            class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+            class="la-input la-input--sm !w-auto">
             <option value="">{{ __('All Types') }}</option>
             @foreach ($routeTypes as $routeType)
                 <option value="{{ $routeType->id }}" @selected((string) request('route_type_id') === (string) $routeType->id)>{{ $routeType->name }}</option>
@@ -94,12 +94,12 @@
                                 <td class="px-6 py-3">
                                     <div class="flex flex-wrap items-center justify-end gap-2">
                                         @permission('routes.edit')
-                                            <a href="{{ route('admin.popular-routes.edit', $route) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                            <a href="{{ route('admin.popular-routes.edit', $route) }}" class="la-btn la-btn--secondary la-btn--xs">
                                                 {{ __('Edit') }}
                                             </a>
                                             <form method="POST" action="{{ route('admin.popular-routes.toggle', $route) }}">
                                                 @csrf
-                                                <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                                <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                                     {{ $route->is_active ? __('Disable') : __('Enable') }}
                                                 </button>
                                             </form>
@@ -109,7 +109,7 @@
                                             <form method="POST" action="{{ route('admin.popular-routes.destroy', $route) }}" onsubmit="return confirm('{{ __('Delete this route?') }}');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                                <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                     {{ __('Delete') }}
                                                 </button>
                                             </form>
@@ -126,7 +126,7 @@
         {{-- Mobile: one card per route. --}}
         <div class="space-y-3 md:hidden">
             @foreach ($routes as $route)
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-4">
+                <div class="la-card p-4">
                     <div class="flex items-start justify-between gap-3">
                         <span class="rounded-full bg-luxury-gold/10 px-2.5 py-1 text-xs font-medium text-luxury-gold">{{ $route->routeType?->name ?? '—' }}</span>
                         <x-admin.status-badge :active="$route->is_active" />
@@ -192,17 +192,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($routes->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $routes->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $routes->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $routes->currentPage(), 'last' => $routes->lastPage()]) }}</p>
             <div>
                 @if ($routes->hasMorePages())
-                    <a href="{{ $routes->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $routes->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

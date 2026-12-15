@@ -1,6 +1,6 @@
 @php $area = $area ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div>
         <x-admin.input-label for="name" :value="__('Area Name')" />
         <x-admin.text-input id="name" name="name" type="text" value="{{ old('name', $area?->name) }}" :placeholder="__('e.g. Hasselt')" required autofocus />
@@ -10,7 +10,7 @@
     <div>
         <x-admin.input-label for="description" :value="__('Description')" />
         <textarea id="description" name="description" rows="4" placeholder="{{ __('Optional — shown on this area\'s own detail page. Leave blank to use a default sentence.') }}"
-            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('description', $area?->description) }}</textarea>
+            class="la-input">{{ old('description', $area?->description) }}</textarea>
         <p class="mt-1.5 text-xs text-luxury-muted">{{ __('Also shown as a short snippet in the areas list above. Write something specific to this town — a page that only swaps the town name into a generic sentence is exactly what search engines penalize.') }}</p>
         <x-admin.input-error :messages="$errors->get('description')" />
     </div>
@@ -32,7 +32,7 @@
         <div class="sm:col-span-2">
             <x-admin.input-label for="meta_description" :value="__('Meta Description (optional)')" />
             <textarea id="meta_description" name="meta_description" rows="2" maxlength="500"
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('meta_description', $area?->meta_description) }}</textarea>
+                class="la-input">{{ old('meta_description', $area?->meta_description) }}</textarea>
             <p class="mt-1.5 text-xs text-luxury-muted">{{ __("Leave blank to fall back to the description above.") }}</p>
             <x-admin.input-error :messages="$errors->get('meta_description')" />
         </div>

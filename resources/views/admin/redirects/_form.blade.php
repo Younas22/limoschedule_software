@@ -1,6 +1,6 @@
 @php $redirect = $redirect ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div>
         <x-admin.input-label for="old_path" :value="__('Old Path')" />
         <div class="flex items-center gap-2">
@@ -28,7 +28,7 @@
     <div>
         <x-admin.input-label for="type" :value="__('Redirect Type')" />
         <select id="type" name="type" required
-            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+            class="la-input">
             @foreach (\App\Models\Redirect::TYPES as $value => $label)
                 <option value="{{ $value }}" @selected((int) old('type', $redirect?->type ?? 301) === $value)>{{ $label }}</option>
             @endforeach

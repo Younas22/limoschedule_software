@@ -1,6 +1,6 @@
 <x-admin.layouts.app :title="'Edit Promotion'">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">Edit Promotion</h2>
+        <h2 class="la-pagehead__title">Edit Promotion</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ $promotion->title }}</p>
     </div>
 
@@ -11,7 +11,7 @@
 
         <div class="flex items-center gap-3">
             <x-admin.button type="submit" variant="primary">Update Promotion</x-admin.button>
-            <a href="{{ route('admin.promotions.index') }}" class="text-sm text-luxury-muted hover:text-luxury-white">Cancel</a>
+            <a href="{{ route('admin.promotions.index') }}" class="la-btn la-btn--ghost">Cancel</a>
         </div>
     </form>
 </x-admin.layouts.app>

@@ -1,6 +1,6 @@
 <x-admin.layouts.app :title="__('Email Settings')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Email Settings') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Email Settings') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Configure outgoing mail via Resend, and verify delivery with a test email.') }}</p>
     </div>
 
@@ -10,7 +10,7 @@
             @method('PUT')
 
             <div class="space-y-6">
-                <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+                <div class="la-card la-section space-y-5">
                     <h3 class="text-sm font-semibold text-luxury-white">{{ __('Mail Driver') }}</h3>
 
                     <div>
@@ -27,7 +27,7 @@
                 </div>
 
                 {{-- Resend Credentials --}}
-                <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-show="mailer === 'resend'" x-cloak>
+                <div class="la-card la-section space-y-5" x-show="mailer === 'resend'" x-cloak>
                     <div>
                         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Resend API Key') }}</h3>
                         <p class="mt-1 text-xs text-luxury-muted">{{ __('RESEND_API_KEY — required while Resend is the selected mailer. Stored encrypted at rest.') }}</p>
@@ -38,7 +38,7 @@
                         <div class="flex items-center gap-2">
                             <input :type="reveal ? 'text' : 'password'" id="resend_api_key" name="resend_api_key" autocomplete="new-password"
                                 placeholder="{{ $settings->resend_api_key ? __('•••••••••••••••• (unchanged)') : 're_...' }}"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                                class="la-input">
                             <button type="button" @click="reveal = !reveal" class="shrink-0 rounded-lg border border-luxury-border px-3 py-3 text-xs text-luxury-muted hover:text-luxury-gold">
                                 <span x-text="reveal ? '{{ __('Hide') }}' : '{{ __('Show') }}'"></span>
                             </button>
@@ -49,7 +49,7 @@
                 </div>
 
                 {{-- From Address --}}
-                <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+                <div class="la-card la-section space-y-5">
                     <h3 class="text-sm font-semibold text-luxury-white">{{ __('From Address') }}</h3>
 
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -70,7 +70,7 @@
                 </div>
 
                 {{-- Admin Notification Inbox --}}
-                <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+                <div class="la-card la-section space-y-5">
                     <div>
                         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Admin Notification Email') }}</h3>
                         <p class="mt-1 text-xs text-luxury-muted">{{ __('New bookings, confirmations, cancellations, payments and every status change are emailed here. Separate multiple addresses with commas. Leave blank to email each admin at their login address instead.') }}</p>
@@ -84,13 +84,13 @@
                 </div>
             </div>
 
-            <div class="mt-6 flex items-center justify-end gap-3">
+            <div class="la-formfoot">
                 <x-admin.button type="submit" variant="primary">{{ __('Save Email Settings') }}</x-admin.button>
             </div>
         </form>
 
         {{-- Test Email --}}
-        <div class="space-y-4 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section space-y-4">
             <div>
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Send Test Email') }}</h3>
                 <p class="mt-1 text-xs text-luxury-muted">{{ __('Send a sample message using the settings saved above to confirm delivery works end-to-end.') }}</p>

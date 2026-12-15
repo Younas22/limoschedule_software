@@ -1,12 +1,12 @@
 <x-admin.layouts.app :title="__('Reports')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Reports') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Reports') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Revenue, bookings, fleet, and customer insights across your business.') }}</p>
     </div>
 
     {{-- Charts --}}
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Monthly Revenue') }}</h3>
             <p class="text-xs text-luxury-muted">{{ __('Paid bookings over the last 12 months.') }}</p>
             <div class="mt-4 h-64">
@@ -14,7 +14,7 @@
             </div>
         </div>
 
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Booking Growth') }}</h3>
             <p class="text-xs text-luxury-muted">{{ __('Total bookings created over the last 12 months.') }}</p>
             <div class="mt-4 h-64">

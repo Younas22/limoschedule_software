@@ -1,11 +1,11 @@
 <x-admin.layouts.app :title="__('Integrations')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Integrations') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Integrations') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Third-party API keys used across the site.') }}</p>
     </div>
 
     <div class="max-w-2xl space-y-6" x-data="googleMapsKeyForm(@js($googleMapsKeyMasked), '{{ route('admin.integrations.google-maps.test') }}')">
-        <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section space-y-5">
             <div class="flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Google Maps API Key') }}</h3>
                 @if ($googleMapsKeySet)

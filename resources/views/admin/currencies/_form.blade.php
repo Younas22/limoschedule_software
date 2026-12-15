@@ -1,6 +1,6 @@
 @php $currency = $currency ?? null; @endphp
 
-<div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
             <x-admin.input-label for="name" value="{{ __('Currency Name') }}" />

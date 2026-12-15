@@ -1169,3 +1169,43 @@ a.la-row:hover { background: var(--la-surface-2); }
 }
 
 .la-route__dot--end { border-color: var(--color-luxury-white); border-radius: 0.25rem; }
+
+/* Generic admin page pieces (applied across all admin screens) */
+.la-section { padding: 1.25rem; }
+
+@media (min-width: 640px) {
+    .la-section { padding: 1.5rem; }
+}
+
+.la-btn--xs { min-height: 1.9rem; padding: 0.3rem 0.7rem; font-size: 0.75rem; border-radius: 0.55rem; }
+
+.la-input--sm { min-height: 2.35rem; padding: 0.4rem 0.75rem; font-size: 0.8125rem; border-radius: 0.65rem; }
+
+.la-formfoot {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--la-radius-lg);
+    border: 1px solid var(--la-line);
+    background: color-mix(in srgb, var(--la-surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--la-shadow-lg);
+}
+
+@media (max-width: 1023px) {
+    .la-formfoot { bottom: 4.25rem; }
+}
+
+.la-content select.la-input,
+.la-content select.la-input--sm { cursor: pointer; }
+
+/* Consistent cell spacing for existing admin tables */
+.la-content thead tr { border-bottom: 1px solid var(--la-line); }
+
+.la-content tbody td { color: var(--color-luxury-muted); }

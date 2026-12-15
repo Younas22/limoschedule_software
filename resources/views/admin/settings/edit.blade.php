@@ -1,6 +1,6 @@
 <x-admin.layouts.app :title="__('Global Settings')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Global Settings') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Global Settings') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Control your company profile, branding and regional preferences.') }}</p>
     </div>
 
@@ -48,8 +48,8 @@
 
             {{-- General --}}
             <div x-show="tab === 'general'" x-cloak class="space-y-6">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Company Information') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-4">{{ __('Company Information') }}</h3>
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>
                             <x-admin.input-label for="company_name" value="{{ __('Company Name') }}" />
@@ -66,7 +66,7 @@
                         <div class="sm:col-span-2">
                             <x-admin.input-label for="business_type" value="{{ __('Business Type') }}" />
                             <select id="business_type" name="business_type"
-                                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                                class="la-input">
                                 @foreach (\App\Models\Setting::BUSINESS_TYPES as $value => $label)
                                     <option value="{{ $value }}" @selected(old('business_type', $settings->business_type) === $value)>{{ $label }}</option>
                                 @endforeach
@@ -77,13 +77,13 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Regional') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-4">{{ __('Regional') }}</h3>
 
                     <div class="mb-5">
                         <x-admin.input-label for="timezone" value="{{ __('Timezone') }}" />
                         <select id="timezone" name="timezone" required
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                            class="la-input">
                             @foreach ($timezones as $timezone)
                                 <option value="{{ $timezone }}" @selected(old('timezone', $settings->timezone) === $timezone)>{{ $timezone }}</option>
                             @endforeach
@@ -94,7 +94,7 @@
                     <div class="mb-5">
                         <x-admin.input-label for="default_country" value="{{ __('Default Country') }}" />
                         <select id="default_country" name="default_country"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                            class="la-input">
                             <option value="">{{ __('None') }}</option>
                             @foreach ($dialCodes as $dialCode)
                                 <option value="{{ $dialCode->iso2 }}" @selected(old('default_country', $settings->default_country) === $dialCode->iso2)>{{ $dialCode->name }} ({{ $dialCode->dial }})</option>
@@ -121,8 +121,8 @@
 
             {{-- Branding --}}
             <div x-show="tab === 'branding'" x-cloak class="space-y-6">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Branding') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-4">{{ __('Branding') }}</h3>
                     <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
                         <div x-data="{ preview: '{{ $settings->logo_url }}' }" class="rounded-xl border border-luxury-border bg-luxury-slate p-4">
                             <x-admin.input-label value="{{ __('Logo (White)') }}" />
@@ -194,8 +194,8 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('Theme') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('Theme') }}</h3>
                     <p class="mb-4 text-xs text-luxury-muted">{{ __('Colors apply to the public website immediately after saving — no rebuild required. The admin panel and customer portal keep their own fixed colors and are not affected.') }}</p>
 
                     <div class="mb-6">
@@ -242,8 +242,8 @@
 
             {{-- Contact & Hours --}}
             <div x-show="tab === 'contact'" x-cloak class="space-y-6">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('Contact Details') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-4">{{ __('Contact Details') }}</h3>
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                         <div>
                             <x-admin.input-label for="email" value="{{ __('Email Address') }}" />
@@ -267,7 +267,7 @@
                     <div class="mt-5">
                         <x-admin.input-label for="address" value="{{ __('Address') }}" />
                         <textarea id="address" name="address" rows="3"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('address', $settings->address) }}</textarea>
+                            class="la-input">{{ old('address', $settings->address) }}</textarea>
                         <x-admin.input-error :messages="$errors->get('address')" />
                     </div>
 
@@ -283,8 +283,8 @@
                     $homePage = \App\Models\Page::where('slug', 'home')->first();
                     $homeHeroSection = $homePage?->sections()->where('type', 'hero')->first();
                 @endphp
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('Top Navbar Buttons') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('Top Navbar Buttons') }}</h3>
                     <p class="text-xs text-luxury-muted">
                         {{ __('Book Now, Call Now / your phone number, Pricing, and any custom links — for both the top navbar and the homepage hero — are managed together in one place:') }}
                         @if ($homePage && $homeHeroSection)
@@ -298,8 +298,8 @@
                     </p>
                 </div>
 
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('Business Hours') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('Business Hours') }}</h3>
                     <p class="mb-4 text-xs text-luxury-muted">{{ __('Set your opening hours for each day, shown on the Contact page.') }}</p>
 
                     <div class="space-y-2">
@@ -365,8 +365,8 @@
 
             {{-- Billing --}}
             <div x-show="tab === 'billing'" x-cloak class="space-y-6">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('Invoice & Tax') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('Invoice & Tax') }}</h3>
                     <p class="mb-4 text-xs text-luxury-muted">{{ __('Applied as a tax-inclusive breakdown on booking invoices and payment receipts.') }}</p>
 
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -386,8 +386,8 @@
 
             {{-- SEO --}}
             <div x-show="tab === 'seo'" x-cloak class="space-y-6">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('SEO') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('SEO') }}</h3>
                     <p class="mb-4 text-xs text-luxury-muted">{{ __("Default meta tags used site-wide when an individual page doesn't set its own.") }}</p>
 
                     <div class="mb-5">
@@ -409,7 +409,7 @@
                     <div class="mb-5">
                         <x-admin.input-label for="meta_description" value="{{ __('Default Meta Description') }}" />
                         <textarea id="meta_description" name="meta_description" rows="2" maxlength="500"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('meta_description', $settings->meta_description) }}</textarea>
+                            class="la-input">{{ old('meta_description', $settings->meta_description) }}</textarea>
                         <x-admin.input-error :messages="$errors->get('meta_description')" />
                     </div>
 
@@ -455,8 +455,8 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('Search Engine Indexing') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('Search Engine Indexing') }}</h3>
                     <p class="mb-4 text-xs text-luxury-muted">{{ __("Default behavior for any page, area, or blog post that doesn't set its own — individual pages can still override this.") }}</p>
 
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -467,8 +467,8 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('robots.txt') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('robots.txt') }}</h3>
                     <p class="mb-4 text-xs text-luxury-muted">
                         {{ __('Served live at :url. Leave blank to use the automatically generated version below, which already respects the indexing toggle above.', ['url' => url('/robots.txt')]) }}
                     </p>
@@ -483,8 +483,8 @@
 
             {{-- Social --}}
             <div x-show="tab === 'social'" x-cloak class="space-y-6">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                    <h3 class="mb-1 text-sm font-semibold text-luxury-white">{{ __('Social Links') }}</h3>
+                <div class="la-card la-section">
+                    <h3 class="la-card__title mb-1">{{ __('Social Links') }}</h3>
                     <p class="mb-4 text-xs text-luxury-muted">{{ __('Used in structured data and footer social links.') }}</p>
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>

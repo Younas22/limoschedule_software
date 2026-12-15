@@ -1,18 +1,18 @@
 <x-admin.layouts.app :title="__('Notifications')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Notifications') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Notifications') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Booking activity across your fleet, delivered to your admin panel and email.') }}</p>
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('admin.notification-settings.edit') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+            <a href="{{ route('admin.notification-settings.edit') }}" class="la-btn la-btn--secondary">
                 {{ __('Preferences') }}
             </a>
             @if ($notifications->getCollection()->whereNull('read_at')->isNotEmpty())
                 <form method="POST" action="{{ route('admin.notifications.read-all') }}">
                     @csrf
-                    <button type="submit" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                    <button type="submit" class="la-btn la-btn--secondary">
                         {{ __('Mark All Read') }}
                     </button>
                 </form>
@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="divide-y divide-luxury-border/60">
             @forelse ($notifications as $notification)
                 <div class="group relative">
@@ -36,7 +36,7 @@
                     </form>
                 </div>
             @empty
-                <p class="px-6 py-10 text-center text-luxury-muted">{{ __('No notifications yet.') }}</p>
+                <p class="la-empty">{{ __('No notifications yet.') }}</p>
             @endforelse
         </div>
     </div>
@@ -45,17 +45,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($notifications->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $notifications->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $notifications->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $notifications->currentPage(), 'last' => $notifications->lastPage()]) }}</p>
             <div>
                 @if ($notifications->hasMorePages())
-                    <a href="{{ $notifications->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $notifications->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

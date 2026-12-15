@@ -2,7 +2,7 @@
 
 <div class="space-y-6">
     {{-- Photo --}}
-    <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section">
         <div x-data="{ preview: '{{ $driver?->photo_url }}' }">
             <x-admin.input-label value="{{ __('Driver Photo') }}" />
             <div class="flex items-center gap-4">
@@ -26,7 +26,7 @@
     </div>
 
     {{-- Personal Information --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Personal Information') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -51,14 +51,14 @@
             <div class="sm:col-span-2">
                 <x-admin.input-label for="address" value="{{ __('Address') }}" />
                 <textarea id="address" name="address" rows="2"
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('address', $driver?->address) }}</textarea>
+                    class="la-input">{{ old('address', $driver?->address) }}</textarea>
                 <x-admin.input-error :messages="$errors->get('address')" />
             </div>
         </div>
     </div>
 
     {{-- Documents --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Documents') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -83,14 +83,14 @@
     </div>
 
     {{-- Assignment & Commission --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Assignment & Commission') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
                 <x-admin.input-label for="vehicle_id" value="{{ __('Assigned Vehicle') }}" />
                 <select id="vehicle_id" name="vehicle_id"
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     <option value="">{{ __('Unassigned') }}</option>
                     @foreach ($vehicles as $v)
                         <option value="{{ $v->id }}" @selected(old('vehicle_id', $driver?->vehicle_id) == $v->id)>{{ $v->name }} ({{ $v->plate_number ?? __('no plate') }})</option>
@@ -108,7 +108,7 @@
     </div>
 
     {{-- Login Access --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Login Access') }}</h3>
         <p class="text-xs text-luxury-muted">
             {{ $driver?->password

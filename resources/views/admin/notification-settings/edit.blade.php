@@ -17,7 +17,7 @@
 
 <x-admin.layouts.app :title="__('Notification Preferences')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Notification Preferences') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Notification Preferences') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Choose which channels deliver each booking event, and control browser push notifications across Admin, Customers, and Drivers.') }}</p>
     </div>
 
@@ -114,7 +114,7 @@
         <div class="flex flex-wrap items-center justify-end gap-3 border-t border-luxury-border pt-5">
             {{-- Belongs to #push-test-form below (a sibling, not nested — two
                  <form> elements can't nest in valid HTML) via the form="" attribute. --}}
-            <button type="submit" form="push-test-form" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+            <button type="submit" form="push-test-form" class="la-btn la-btn--secondary">
                 {{ __('Send Test Notification') }}
             </button>
             <x-admin.button type="submit" variant="primary">{{ __('Save Notification Settings') }}</x-admin.button>
@@ -129,7 +129,7 @@
         @csrf
         @method('PUT')
 
-        <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+        <div class="la-card overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-start text-sm">
                     <thead>
@@ -173,8 +173,8 @@
             </div>
         </div>
 
-        <div class="mt-6 flex items-center justify-end gap-3">
-            <a href="{{ route('admin.notifications.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+        <div class="la-formfoot">
+            <a href="{{ route('admin.notifications.index') }}" class="la-btn la-btn--secondary">
                 {{ __('Cancel') }}
             </a>
             <x-admin.button type="submit" variant="primary">{{ __('Save Preferences') }}</x-admin.button>

@@ -1,6 +1,6 @@
 @php $route = $route ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div>
         <x-admin.input-label for="route_type_id" :value="__('Route Type')" />
         <select id="route_type_id" name="route_type_id" required
@@ -39,7 +39,7 @@
         <div>
             <x-admin.input-label for="distance_unit" :value="__('Unit')" />
             <select id="distance_unit" name="distance_unit"
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 <option value="km" @selected(old('distance_unit', $route?->distance_unit ?? 'km') === 'km')>{{ __('Kilometers (km)') }}</option>
                 <option value="mi" @selected(old('distance_unit', $route?->distance_unit ?? 'km') === 'mi')>{{ __('Miles (mi)') }}</option>
             </select>

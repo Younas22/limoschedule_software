@@ -1,13 +1,13 @@
 <x-admin.layouts.app :title="__('Vehicles')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Vehicles') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Vehicles') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage your fleet — pricing, features, and photos.') }}</p>
         </div>
 
         <div class="flex items-center gap-2">
             @permission('vehicles.view')
-                <a href="{{ route('admin.vehicles.categories.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                <a href="{{ route('admin.vehicles.categories.index') }}" class="la-btn la-btn--secondary">
                     {{ __('Categories') }}
                 </a>
             @endpermission
@@ -91,7 +91,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 @permission('vehicles.edit')
-                                    <a href="{{ route('admin.vehicles.edit', $vehicle) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                    <a href="{{ route('admin.vehicles.edit', $vehicle) }}" class="la-btn la-btn--secondary la-btn--xs">
                                         {{ __('Edit') }}
                                     </a>
                                 @endpermission
@@ -99,7 +99,7 @@
                                     <form method="POST" action="{{ route('admin.vehicles.destroy', $vehicle) }}" onsubmit="return confirm('{{ __('Delete this vehicle?') }}');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                        <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                             {{ __('Delete') }}
                                         </button>
                                     </form>

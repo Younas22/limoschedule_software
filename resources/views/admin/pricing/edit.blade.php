@@ -7,7 +7,7 @@
 
 <x-admin.layouts.app :title="$title">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ $title }}</h2>
+        <h2 class="la-pagehead__title">{{ $title }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">
             @if ($isGlobal)
                 {{ __("Applied to any fleet category that doesn't have its own custom pricing.") }}
@@ -23,7 +23,7 @@
 
         <div class="space-y-6">
             {{-- Base Pricing --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Base Pricing') }}</h3>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div>
@@ -84,7 +84,7 @@
             </div>
 
             {{-- Waiting Charges --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Waiting Charges') }}</h3>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
@@ -101,7 +101,7 @@
             </div>
 
             {{-- Night Charges --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Night Charges') }}</h3>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div>
@@ -123,7 +123,7 @@
             </div>
 
             {{-- Weekend Charges --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Weekend Charges') }}</h3>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
@@ -138,7 +138,7 @@
                             @foreach (\App\Models\PricingRule::WEEKDAYS as $day)
                                 <label class="flex items-center gap-1.5 text-xs text-luxury-muted">
                                     <input type="checkbox" name="weekend_days[]" value="{{ $day }}" @checked(in_array($day, $weekendDays, true))
-                                        class="h-4 w-4 rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-1 focus:ring-luxury-gold">
+                                        class="la-check">
                                     {{ substr($day, 0, 3) }}
                                 </label>
                             @endforeach
@@ -149,7 +149,7 @@
             </div>
 
             {{-- Included Allowances & Minimum Fare --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Included Allowances & Minimum Fare') }}</h3>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div>
@@ -185,7 +185,7 @@
             </div>
 
             {{-- Pickup Approach Distance --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <div>
                     <h3 class="text-sm font-semibold text-luxury-white">{{ __('Pickup Approach Distance') }}</h3>
                     <p class="mt-1 text-xs text-luxury-muted">{{ __("Charge for the driver's run to the pickup point. For short rides it is measured from the nearest online driver's live location; for longer rides (or when no driver is online) from your office. The first free km are on the driver; every km beyond that is added to the fare. Example: free 5 km, pickup 10 km away → 5 km charged. Set the rate to 0 to turn this off.") }}</p>
@@ -213,7 +213,7 @@
             </div>
 
             {{-- Surcharges & Fees --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Surcharges & Fees') }}</h3>
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div>
@@ -236,15 +236,15 @@
                 @unless ($isGlobal)
                     <label class="flex items-center gap-2 text-sm text-luxury-muted">
                         <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $rule->is_active ?? true))
-                            class="h-4 w-4 rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-1 focus:ring-luxury-gold">
+                            class="la-check">
                         {{ __('Use this custom pricing for :category (uncheck to fall back to the global default)', ['category' => $category->name]) }}
                     </label>
                 @endunless
             </div>
         </div>
 
-        <div class="mt-6 flex items-center justify-end gap-3">
-            <a href="{{ route('admin.pricing.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+        <div class="la-formfoot">
+            <a href="{{ route('admin.pricing.index') }}" class="la-btn la-btn--secondary">
                 {{ __('Cancel') }}
             </a>
             <x-admin.button type="submit" variant="primary">{{ __('Save Pricing') }}</x-admin.button>

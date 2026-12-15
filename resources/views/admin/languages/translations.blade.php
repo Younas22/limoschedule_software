@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="__('Translate — :name', ['name' => $language->name])">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Translation Editor') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Translation Editor') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">
                 {{ __('Editing') }} <span class="text-luxury-white">{{ $language->name }}</span> ({{ $language->native_name }}) &mdash;
                 {{ __('changes apply across the panel immediately after saving.') }}
@@ -36,7 +36,7 @@
             @method('PUT')
         </form>
 
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Existing Strings') }}</h3>
                 <div class="flex flex-wrap items-center gap-2">
@@ -119,10 +119,10 @@
             </div>
         </div>
 
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Add New String') }}</h3>
-                <button type="button" @click="addRow()" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                <button type="button" @click="addRow()" class="la-btn la-btn--secondary la-btn--xs">
                     {{ __('+ Add Row') }}
                 </button>
             </div>
@@ -135,10 +135,10 @@
                 <template x-for="(row, index) in rows" :key="row.id">
                     <div class="grid grid-cols-1 gap-2 rounded-lg border border-luxury-border/60 p-3 sm:grid-cols-[1fr_1fr_auto] sm:gap-3">
                         <input type="text" form="translationForm" :name="'new_translations['+index+'][key]'" x-model="row.key" placeholder="{{ __('Source key (English text)') }}"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <input type="text" form="translationForm" :name="'new_translations['+index+'][value]'" x-model="row.value" placeholder="{{ __('Translation') }}"
                             dir="{{ $language->direction }}"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <button type="button" @click="removeRow(index)" class="rounded-lg border border-red-500/30 px-3 py-2 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
                             {{ __('Remove') }}
                         </button>

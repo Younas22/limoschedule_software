@@ -1,18 +1,18 @@
 <x-admin.layouts.app :title="__('System Tools')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('System Tools') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('System Tools') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Maintenance, caching, backups, and diagnostics for this installation.') }}</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             @permission('system.view')
-                <a href="{{ route('admin.system-tools.activity-logs') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                <a href="{{ route('admin.system-tools.activity-logs') }}" class="la-btn la-btn--secondary">
                     {{ __('Activity Logs') }}
                 </a>
-                <a href="{{ route('admin.system-tools.error-logs') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                <a href="{{ route('admin.system-tools.error-logs') }}" class="la-btn la-btn--secondary">
                     {{ __('Error Logs') }}
                 </a>
-                <a href="{{ route('admin.system-tools.env.edit') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                <a href="{{ route('admin.system-tools.env.edit') }}" class="la-btn la-btn--secondary">
                     {{ __('Environment (.env)') }}
                 </a>
             @endpermission
@@ -37,7 +37,7 @@
 
     {{-- System Health --}}
     <div class="mb-6 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-        <h3 class="mb-4 text-sm font-semibold text-luxury-white">{{ __('System Health') }}</h3>
+        <h3 class="la-card__title mb-4">{{ __('System Health') }}</h3>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($checks as $check)
                 <div class="flex items-start gap-3 rounded-xl border border-luxury-border/60 bg-luxury-graphite/40 p-4">
@@ -74,7 +74,7 @@
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {{-- Maintenance Mode --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Maintenance Mode') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Take the public site offline while you make changes. The admin panel stays accessible.') }}</p>
 
@@ -89,7 +89,7 @@
         </div>
 
         {{-- Cache --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Cache') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Clear cached config, routes, views, or application data.') }}</p>
 
@@ -109,7 +109,7 @@
         </div>
 
         {{-- Queue Status --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Queue Status') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Driver:') }} <span class="font-medium text-luxury-white">{{ ucfirst($queue['driver']) }}</span></p>
 
@@ -118,7 +118,7 @@
             @else
                 <div class="mt-4 grid grid-cols-2 gap-3">
                     <div class="rounded-xl border border-luxury-border/60 bg-luxury-graphite/40 p-4 text-center">
-                        <p class="text-2xl font-semibold text-luxury-white">{{ number_format($queue['pending']) }}</p>
+                        <p class="la-pagehead__title">{{ number_format($queue['pending']) }}</p>
                         <p class="text-xs text-luxury-muted">{{ __('Pending Jobs') }}</p>
                     </div>
                     <div class="rounded-xl border border-luxury-border/60 bg-luxury-graphite/40 p-4 text-center">
@@ -267,7 +267,7 @@
         </div>
 
         {{-- Deployment --}}
-        <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+        <div class="la-card la-section">
             <h3 class="text-sm font-semibold text-luxury-white">{{ __('Deployment') }}</h3>
             <p class="mt-1 text-xs text-luxury-muted">{{ __('Run pending migrations or pull the latest Composer dependencies.') }}</p>
 

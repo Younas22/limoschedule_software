@@ -23,14 +23,14 @@
     })">
 
     {{-- Booking Details --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Booking Details') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <div>
                 <x-admin.input-label for="customer_id" value="{{ __('Customer') }}" />
                 <select id="customer_id" name="customer_id" required
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     <option value="">{{ __('Select a customer') }}</option>
                     @foreach ($customers as $c)
                         <option value="{{ $c->id }}" @selected(old('customer_id', $booking?->customer_id) == $c->id)>{{ $c->name }} ({{ $c->email }})</option>
@@ -42,7 +42,7 @@
             <div>
                 <x-admin.input-label for="vehicle_id" value="{{ __('Vehicle') }}" />
                 <select id="vehicle_id" name="vehicle_id" x-model.number="vehicleId" required
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     <option value="">{{ __('Select a vehicle') }}</option>
                     @foreach ($vehicles as $v)
                         <option value="{{ $v->id }}">{{ $v->name }} &mdash; {{ $v->category?->name }}</option>
@@ -93,7 +93,7 @@
                     @endif
                 </div>
                 <select id="driver_id" name="driver_id"
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     <option value="">{{ __('Unassigned') }}</option>
                     @foreach ($drivers as $d)
                         <option value="{{ $d->id }}" @selected(old('driver_id', $booking?->driver_id) == $d->id)>{{ $d->name }} ({{ $d->status_label }})</option>
@@ -113,7 +113,7 @@
             <div>
                 <x-admin.input-label for="type" value="{{ __('Booking Type') }}" />
                 <select id="type" name="type" x-model="type" required
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     @foreach ($types as $value => $label)
                         <option value="{{ $value }}">{{ $label }}</option>
                     @endforeach
@@ -124,7 +124,7 @@
             <div>
                 <x-admin.input-label for="status" value="{{ __('Status') }}" />
                 <select id="status" name="status" required
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                    class="la-input">
                     @foreach ($statuses as $value => $label)
                         <option value="{{ $value }}" @selected(old('status', $booking?->status ?? 'pending') === $value)>{{ $label }}</option>
                     @endforeach
@@ -135,7 +135,7 @@
     </div>
 
     {{-- Trip Details --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Trip Details') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -213,7 +213,7 @@
     </div>
 
     {{-- Passenger Details --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Passenger Details') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -239,7 +239,7 @@
                 <label class="flex items-center gap-2 text-sm text-luxury-muted">
                     <input type="hidden" name="has_toll" value="0">
                     <input type="checkbox" id="has_toll" name="has_toll" value="1" x-model="hasToll"
-                        class="h-4 w-4 rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-1 focus:ring-luxury-gold">
+                        class="la-check">
                     {{ __('Trip includes toll roads') }}
                 </label>
             </div>
@@ -247,14 +247,14 @@
             <div class="sm:col-span-2">
                 <x-admin.input-label for="notes" value="{{ __('Notes') }}" />
                 <textarea id="notes" name="notes" rows="3" placeholder="{{ __('Special instructions, flight number, etc.') }}"
-                    class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('notes', $booking?->notes) }}</textarea>
+                    class="la-input">{{ old('notes', $booking?->notes) }}</textarea>
                 <x-admin.input-error :messages="$errors->get('notes')" />
             </div>
         </div>
     </div>
 
     {{-- Pricing --}}
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Pricing') }}</h3>
 
         <template x-if="activeRule()">

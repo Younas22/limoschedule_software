@@ -1,6 +1,6 @@
 <x-admin.layouts.app :title="__('Live Fleet')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Live Fleet') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Live Fleet') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Every driver, their online status, current job and availability.') }}</p>
     </div>
 
@@ -10,7 +10,7 @@
         <div class="flex items-center gap-3">
             <label for="fleet-category-filter" class="text-xs font-medium text-luxury-muted">{{ __('Vehicle Type') }}</label>
             <select id="fleet-category-filter" x-model="categoryFilter" @change="renderMap()"
-                class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                class="la-input la-input--sm !w-auto">
                 <option value="">{{ __('All Vehicle Types') }}</option>
                 <template x-for="category in categories()" :key="category">
                     <option :value="category" x-text="category"></option>
@@ -19,7 +19,7 @@
         </div>
 
         {{-- Desktop: full table --}}
-        <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+        <div class="la-card hidden overflow-hidden sm:block">
             <div class="overflow-x-auto">
                 <table class="w-full text-start text-sm">
                     <thead>
@@ -58,7 +58,7 @@
                             </tr>
                         </template>
                         <tr x-show="filteredRows().length === 0">
-                            <td colspan="9" class="px-6 py-10 text-center text-luxury-muted">{{ __('No drivers match this filter.') }}</td>
+                            <td colspan="9" class="la-empty">{{ __('No drivers match this filter.') }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -68,7 +68,7 @@
         {{-- Mobile: cards, same reactive data as the table above. --}}
         <div class="space-y-3 sm:hidden">
             <template x-for="row in filteredRows()" :key="row.id">
-                <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-4" :class="!row.online ? 'opacity-50' : ''">
+                <div class="la-card p-4" :class="!row.online ? 'opacity-50' : ''">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <p class="truncate text-sm font-medium text-luxury-white" x-text="row.name"></p>
@@ -109,7 +109,7 @@
                 </div>
             </template>
 
-            <div x-show="filteredRows().length === 0" class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div x-show="filteredRows().length === 0" class="la-card la-empty">
                 {{ __('No drivers match this filter.') }}
             </div>
         </div>

@@ -1,6 +1,6 @@
 <x-admin.layouts.app :title="__('Dynamic Pricing')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Dynamic Pricing Engine') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Dynamic Pricing Engine') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Control base fare, KM/hour rates, waiting, night, weekend, toll, airport and service charges per fleet category.') }}</p>
     </div>
 
@@ -32,7 +32,7 @@
 
     {{-- Per-category rules --}}
     {{-- Desktop: table --}}
-    <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+    <div class="la-card hidden overflow-hidden sm:block">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -65,7 +65,7 @@
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
                                     @permission('pricing.edit')
-                                        <a href="{{ route('admin.pricing.category.edit', $category) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.pricing.category.edit', $category) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ $rule ? __('Edit') : __('Set Custom Pricing') }}
                                         </a>
                                     @endpermission
@@ -73,7 +73,7 @@
                                         @permission('pricing.delete')
                                             <form method="POST" action="{{ route('admin.pricing.category.reset', $category) }}" onsubmit="return confirm('{{ __('Reset this category to the global default pricing?') }}');">
                                                 @csrf
-                                                <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                                <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                     {{ __('Reset to Default') }}
                                                 </button>
                                             </form>
@@ -84,7 +84,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-10 text-center text-luxury-muted">{{ __('No fleet categories found.') }}</td>
+                            <td colspan="7" class="la-empty">{{ __('No fleet categories found.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -96,7 +96,7 @@
     <div class="space-y-3 sm:hidden">
         @forelse ($categories as $category)
             @php $rule = $category->pricingRule; @endphp
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-4">
+            <div class="la-card p-4">
                 <div class="flex items-center justify-between gap-3">
                     <p class="truncate text-sm font-medium text-luxury-white">{{ $category->name }}</p>
                     @if ($rule?->is_active)
@@ -127,7 +127,7 @@
 
                 <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-luxury-border pt-3">
                     @permission('pricing.edit')
-                        <a href="{{ route('admin.pricing.category.edit', $category) }}" class="tap-scale rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                        <a href="{{ route('admin.pricing.category.edit', $category) }}" class="la-btn la-btn--secondary la-btn--xs">
                             {{ $rule ? __('Edit') : __('Set Custom Pricing') }}
                         </a>
                     @endpermission
@@ -135,7 +135,7 @@
                         @permission('pricing.delete')
                             <form method="POST" action="{{ route('admin.pricing.category.reset', $category) }}" onsubmit="return confirm('{{ __('Reset this category to the global default pricing?') }}');" class="ms-auto">
                                 @csrf
-                                <button type="submit" class="tap-scale rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                     {{ __('Reset to Default') }}
                                 </button>
                             </form>
@@ -144,7 +144,7 @@
                 </div>
             </div>
         @empty
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div class="la-card la-empty">
                 {{ __('No fleet categories found.') }}
             </div>
         @endforelse

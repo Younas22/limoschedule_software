@@ -1,11 +1,11 @@
 @php $review = $review ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
             <x-admin.input-label for="customer_id" value="{{ __('Customer') }}" />
             <select id="customer_id" name="customer_id" required
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 <option value="">{{ __('Select a customer') }}</option>
                 @foreach ($customers as $customer)
                     <option value="{{ $customer->id }}" @selected(old('customer_id', $review?->customer_id) == $customer->id)>{{ $customer->name }} ({{ $customer->email }})</option>
@@ -24,7 +24,7 @@
         <div>
             <x-admin.input-label for="driver_id" value="{{ __('Driver (optional)') }}" />
             <select id="driver_id" name="driver_id"
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 <option value="">{{ __('None') }}</option>
                 @foreach ($drivers as $driver)
                     <option value="{{ $driver->id }}" @selected(old('driver_id', $review?->driver_id) == $driver->id)>{{ $driver->name }}</option>
@@ -36,7 +36,7 @@
         <div>
             <x-admin.input-label for="vehicle_id" value="{{ __('Vehicle (optional)') }}" />
             <select id="vehicle_id" name="vehicle_id"
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 <option value="">{{ __('None') }}</option>
                 @foreach ($vehicles as $vehicle)
                     <option value="{{ $vehicle->id }}" @selected(old('vehicle_id', $review?->vehicle_id) == $vehicle->id)>{{ $vehicle->name }}</option>
@@ -48,7 +48,7 @@
         <div>
             <x-admin.input-label for="status" value="{{ __('Status') }}" />
             <select id="status" name="status" required
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 @foreach (\App\Models\Review::STATUSES as $value => $label)
                     <option value="{{ $value }}" @selected(old('status', $review?->status ?? 'approved') === $value)>{{ $label }}</option>
                 @endforeach
@@ -61,7 +61,7 @@
     <div>
         <x-admin.input-label for="comment" value="{{ __('Comment') }}" />
         <textarea id="comment" name="comment" rows="4" placeholder="{{ __('What did the customer say about their ride?') }}"
-            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('comment', $review?->comment) }}</textarea>
+            class="la-input">{{ old('comment', $review?->comment) }}</textarea>
         <x-admin.input-error :messages="$errors->get('comment')" />
     </div>
 </div>

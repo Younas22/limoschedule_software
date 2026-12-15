@@ -1,5 +1,5 @@
 <x-admin.layouts.app :title="$customer->name">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div class="flex items-center gap-4">
             <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-luxury-border bg-luxury-graphite">
                 @if ($customer->avatar_url)
@@ -10,7 +10,7 @@
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <h2 class="text-2xl font-semibold text-luxury-white">{{ $customer->name }}</h2>
+                    <h2 class="la-pagehead__title">{{ $customer->name }}</h2>
                     <x-admin.status-badge :active="$customer->status" />
                 </div>
                 <p class="text-sm text-luxury-muted">{{ $customer->email }} &middot; {{ $customer->phone ?? '—' }}</p>
@@ -63,7 +63,7 @@
         {{-- Main column --}}
         <div class="space-y-6 lg:col-span-2">
             {{-- Booking History --}}
-            <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+            <div class="la-card overflow-hidden">
                 <div class="border-b border-luxury-border px-6 py-4">
                     <h3 class="text-sm font-semibold text-luxury-white">{{ __('Booking History') }}</h3>
                 </div>
@@ -102,7 +102,7 @@
             </div>
 
             {{-- Reviews --}}
-            <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+            <div class="la-card overflow-hidden">
                 <div class="border-b border-luxury-border px-6 py-4">
                     <h3 class="text-sm font-semibold text-luxury-white">{{ __('Reviews') }}</h3>
                 </div>
@@ -132,7 +132,7 @@
         {{-- Sidebar column --}}
         <div class="space-y-6">
             {{-- Saved Addresses --}}
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-data="{ open: false }">
+            <div class="la-card la-section" x-data="{ open: false }">
                 <div class="mb-4 flex items-center justify-between">
                     <h3 class="text-sm font-semibold text-luxury-white">{{ __('Saved Addresses') }}</h3>
                     @permission('customers.edit')
@@ -146,9 +146,9 @@
                     <form method="POST" action="{{ route('admin.customers.addresses.store', $customer) }}" class="space-y-3">
                         @csrf
                         <input type="text" name="label" placeholder="{{ __('Label (e.g. Home)') }}" required
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <input type="text" name="address_line" placeholder="{{ __('Address') }}" required
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <select name="city_id" class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
                             <option value="">{{ __('No city') }}</option>
                             @foreach ($cities as $city)
@@ -196,7 +196,7 @@
             </div>
 
             {{-- Wallet --}}
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-data="{ open: false }">
+            <div class="la-card la-section" x-data="{ open: false }">
                 <div class="mb-4 flex items-center justify-between">
                     <div>
                         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Wallet') }}</h3>
@@ -217,9 +217,9 @@
                             <option value="debit">{{ __('Debit (deduct funds)') }}</option>
                         </select>
                         <input type="number" name="amount" step="0.01" min="0.01" placeholder="{{ __('Amount') }}" required
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <input type="text" name="reason" placeholder="{{ __('Reason (optional)') }}"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <x-admin.button type="submit" variant="primary" class="w-full !py-2 text-xs">{{ __('Update Wallet') }}</x-admin.button>
                     </form>
                     <x-admin.input-error :messages="$errors->get('amount')" class="mt-2" />
@@ -243,7 +243,7 @@
             </div>
 
             {{-- Loyalty --}}
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-data="{ open: false }">
+            <div class="la-card la-section" x-data="{ open: false }">
                 <div class="mb-4 flex items-center justify-between">
                     <div>
                         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Loyalty Points') }}</h3>
@@ -264,9 +264,9 @@
                             <option value="redeemed">{{ __('Redeem (deduct points)') }}</option>
                         </select>
                         <input type="number" name="points" min="1" placeholder="{{ __('Points') }}" required
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <input type="text" name="reason" placeholder="{{ __('Reason (optional)') }}"
-                            class="w-full rounded-lg border border-luxury-border bg-luxury-graphite px-3 py-2 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                            class="la-input la-input--sm">
                         <x-admin.button type="submit" variant="primary" class="w-full !py-2 text-xs">{{ __('Update Points') }}</x-admin.button>
                     </form>
                     <x-admin.input-error :messages="$errors->get('points')" class="mt-2" />

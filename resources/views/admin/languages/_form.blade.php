@@ -1,6 +1,6 @@
 @php $language = $language ?? null; @endphp
 
-<div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
             <x-admin.input-label for="name" value="{{ __('Language Name') }}" />
@@ -23,7 +23,7 @@
         <div>
             <x-admin.input-label for="direction" value="{{ __('Text Direction') }}" />
             <select id="direction" name="direction" required
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 <option value="ltr" @selected(old('direction', $language?->direction ?? 'ltr') === 'ltr')>{{ __('Left to Right (LTR)') }}</option>
                 <option value="rtl" @selected(old('direction', $language?->direction) === 'rtl')>{{ __('Right to Left (RTL)') }}</option>
             </select>

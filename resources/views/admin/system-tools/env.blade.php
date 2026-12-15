@@ -1,10 +1,10 @@
 <x-admin.layouts.app :title="__('Environment (.env)')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Environment (.env)') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Environment (.env)') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Direct access to the application\'s .env file — app key, database, mail, and API credentials all live here.') }}</p>
         </div>
-        <a href="{{ route('admin.system-tools.index') }}" class="text-sm text-luxury-muted hover:text-luxury-white">&larr; {{ __('Back to System Tools') }}</a>
+        <a href="{{ route('admin.system-tools.index') }}" class="la-btn la-btn--ghost">&larr; {{ __('Back to System Tools') }}</a>
     </div>
 
     <div class="mb-6 flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/5 p-4">
@@ -33,7 +33,7 @@
         @if (empty($backups))
             <p class="text-sm text-luxury-muted">{{ __('No backups yet — one is created automatically the first time you save.') }}</p>
         @else
-            <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+            <div class="la-card overflow-hidden">
                 <div class="divide-y divide-luxury-border/60">
                     @foreach ($backups as $backup)
                         <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
@@ -45,7 +45,7 @@
                                 <form method="POST" action="{{ route('admin.system-tools.env.backups.restore', $backup['filename']) }}"
                                     onsubmit="return confirm('{{ __('Overwrite the current .env with this backup? The current file will itself be backed up first.') }}');">
                                     @csrf
-                                    <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                    <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                         {{ __('Restore') }}
                                     </button>
                                 </form>

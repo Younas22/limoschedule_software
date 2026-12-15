@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="__('Route Types')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Route Types') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Route Types') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage the categories used to group Popular Routes (e.g. Airport, City, Intercity).') }}</p>
         </div>
 
@@ -17,7 +17,7 @@
         @endpermission
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -69,12 +69,12 @@
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
                                     @permission('routes.edit')
-                                        <a href="{{ route('admin.popular-routes.route-types.edit', $routeType) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.popular-routes.route-types.edit', $routeType) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Edit') }}
                                         </a>
                                         <form method="POST" action="{{ route('admin.popular-routes.route-types.toggle', $routeType) }}">
                                             @csrf
-                                            <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                            <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                                 {{ $routeType->is_active ? __('Disable') : __('Enable') }}
                                             </button>
                                         </form>
@@ -84,7 +84,7 @@
                                         <form method="POST" action="{{ route('admin.popular-routes.route-types.destroy', $routeType) }}" onsubmit="return confirm('{{ __('Delete this route type?') }}');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                 {{ __('Delete') }}
                                             </button>
                                         </form>
@@ -94,7 +94,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-10 text-center text-luxury-muted">{{ __('No route types added yet.') }}</td>
+                            <td colspan="5" class="la-empty">{{ __('No route types added yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -1,6 +1,6 @@
 @php $category = $category ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div>
         <x-admin.input-label for="name" value="{{ __('Category Name') }}" />
         <x-admin.text-input id="name" name="name" type="text" value="{{ old('name', $category?->name) }}" placeholder="{{ __('e.g. Travel Tips') }}" required autofocus />
@@ -10,7 +10,7 @@
     <div>
         <x-admin.input-label for="description" value="{{ __('Description') }}" />
         <textarea id="description" name="description" rows="3" placeholder="{{ __('Optional short description') }}"
-            class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('description', $category?->description) }}</textarea>
+            class="la-input">{{ old('description', $category?->description) }}</textarea>
         <x-admin.input-error :messages="$errors->get('description')" />
     </div>
 

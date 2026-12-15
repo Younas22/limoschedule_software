@@ -1,13 +1,13 @@
 <x-admin.layouts.app :title="__('Customers')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Customers') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Customers') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Manage customer profiles, wallets, loyalty, and bookings.') }}</p>
         </div>
 
         <div class="flex items-center gap-2">
             @permission('reviews.view')
-                <a href="{{ route('admin.reviews.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                <a href="{{ route('admin.reviews.index') }}" class="la-btn la-btn--secondary">
                     {{ __('Reviews') }}
                 </a>
             @endpermission
@@ -26,7 +26,7 @@
     </div>
 
     {{-- Desktop: table --}}
-    <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+    <div class="la-card hidden overflow-hidden sm:block">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -66,12 +66,12 @@
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
                                     @permission('customers.view')
-                                        <a href="{{ route('admin.customers.show', $customer) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.customers.show', $customer) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Profile') }}
                                         </a>
                                     @endpermission
                                     @permission('customers.edit')
-                                        <a href="{{ route('admin.customers.edit', $customer) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.customers.edit', $customer) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Edit') }}
                                         </a>
                                     @endpermission
@@ -79,7 +79,7 @@
                                         <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" onsubmit="return confirm('{{ __('Delete this customer?') }}');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                 {{ __('Delete') }}
                                             </button>
                                         </form>
@@ -89,7 +89,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-10 text-center text-luxury-muted">{{ __('No customers added yet.') }}</td>
+                            <td colspan="7" class="la-empty">{{ __('No customers added yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -100,7 +100,7 @@
     {{-- Mobile: cards --}}
     <div class="space-y-3 sm:hidden">
         @forelse ($customers as $customer)
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-4">
+            <div class="la-card p-4">
                 <a href="{{ route('admin.customers.show', $customer) }}" class="flex items-center gap-3">
                     <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-luxury-border bg-luxury-graphite">
                         @if ($customer->avatar_url)
@@ -133,12 +133,12 @@
 
                 <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-luxury-border pt-3">
                     @permission('customers.view')
-                        <a href="{{ route('admin.customers.show', $customer) }}" class="tap-scale rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                        <a href="{{ route('admin.customers.show', $customer) }}" class="la-btn la-btn--secondary la-btn--xs">
                             {{ __('Profile') }}
                         </a>
                     @endpermission
                     @permission('customers.edit')
-                        <a href="{{ route('admin.customers.edit', $customer) }}" class="tap-scale rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                        <a href="{{ route('admin.customers.edit', $customer) }}" class="la-btn la-btn--secondary la-btn--xs">
                             {{ __('Edit') }}
                         </a>
                     @endpermission
@@ -146,7 +146,7 @@
                         <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" onsubmit="return confirm('{{ __('Delete this customer?') }}');" class="ms-auto">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="tap-scale rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                 {{ __('Delete') }}
                             </button>
                         </form>
@@ -154,7 +154,7 @@
                 </div>
             </div>
         @empty
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div class="la-card la-empty">
                 {{ __('No customers added yet.') }}
             </div>
         @endforelse

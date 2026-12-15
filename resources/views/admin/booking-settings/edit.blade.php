@@ -1,6 +1,6 @@
 <x-admin.layouts.app :title="__('Booking Settings')">
     <div class="mb-6">
-        <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Booking Settings') }}</h2>
+        <h2 class="la-pagehead__title">{{ __('Booking Settings') }}</h2>
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Control how and where bookings can be created, and automate confirmation and driver assignment.') }}</p>
     </div>
 
@@ -9,7 +9,7 @@
         @method('PUT')
 
         <div class="space-y-6">
-            <div class="space-y-4 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6"
+            <div class="la-card la-section space-y-4"
                 x-data="{
                     manualBooking: {{ old('manual_booking_enabled', $settings->manual_booking_enabled) ? 'true' : 'false' }},
                     websiteBooking: {{ old('website_booking_enabled', $settings->website_booking_enabled) ? 'true' : 'false' }},
@@ -46,7 +46,7 @@
                     description="{{ __("Show a microphone button on the booking widget. Voice input is not wired up yet — this only controls the button's visibility.") }}" />
             </div>
 
-            <div class="space-y-4 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-4">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Automation') }}</h3>
 
                 <x-admin.toggle
@@ -63,7 +63,7 @@
             </div>
 
             {{-- WhatsApp Booking --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6"
+            <div class="la-card la-section space-y-5"
                 x-data="whatsappSettings({{ \Illuminate\Support\Js::from(old('whatsapp_message_template', $settings->whatsapp_message_template ?: \App\Models\BookingSetting::DEFAULT_WHATSAPP_TEMPLATE)) }})">
                 <div>
                     <h3 class="text-sm font-semibold text-luxury-white">{{ __('WhatsApp Booking') }}</h3>
@@ -106,7 +106,7 @@
             </div>
         </div>
 
-        <div class="mt-6 flex items-center justify-end gap-3">
+        <div class="la-formfoot">
             <x-admin.button type="submit" variant="primary">{{ __('Save Settings') }}</x-admin.button>
         </div>
     </form>

@@ -1,12 +1,12 @@
 <x-admin.layouts.app :title="__('Reviews')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Reviews') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Reviews') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Moderate customer, driver, and vehicle reviews before they appear as testimonials.') }}</p>
         </div>
 
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.customers.index') }}" class="rounded-lg border border-luxury-border px-4 py-2.5 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+            <a href="{{ route('admin.customers.index') }}" class="la-btn la-btn--secondary">
                 {{ __('Customers') }}
             </a>
             @permission('reviews.create')
@@ -25,7 +25,7 @@
     {{-- Filters --}}
     <form method="GET" class="mb-6 flex flex-wrap items-center gap-3">
         <select name="status" onchange="this.form.submit()"
-            class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+            class="la-input la-input--sm !w-auto">
             <option value="">{{ __('All Statuses') }}</option>
             @foreach (\App\Models\Review::STATUSES as $value => $label)
                 <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
@@ -33,14 +33,14 @@
         </select>
 
         <select name="type" onchange="this.form.submit()"
-            class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+            class="la-input la-input--sm !w-auto">
             <option value="">{{ __('All Reviews') }}</option>
             <option value="driver" @selected(request('type') === 'driver')>{{ __('Driver Reviews') }}</option>
             <option value="vehicle" @selected(request('type') === 'vehicle')>{{ __('Vehicle Reviews') }}</option>
         </select>
 
         <select name="rating" onchange="this.form.submit()"
-            class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+            class="la-input la-input--sm !w-auto">
             <option value="">{{ __('All Ratings') }}</option>
             @for ($i = 5; $i >= 1; $i--)
                 <option value="{{ $i }}" @selected((string) request('rating') === (string) $i)>{{ $i }} {{ $i > 1 ? __('Stars') : __('Star') }}</option>
@@ -52,7 +52,7 @@
         @endif
     </form>
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -96,7 +96,7 @@
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
                                     @permission('reviews.edit')
-                                        <a href="{{ route('admin.reviews.edit', $review) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.reviews.edit', $review) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Edit') }}
                                         </a>
                                         @if ($review->status !== 'approved')
@@ -118,7 +118,7 @@
                                         @if ($review->status === 'approved')
                                             <form method="POST" action="{{ route('admin.reviews.toggle-featured', $review) }}">
                                                 @csrf
-                                                <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                                <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                                     {{ $review->is_featured ? __('Unfeature') : __('Feature') }}
                                                 </button>
                                             </form>
@@ -128,7 +128,7 @@
                                         <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" onsubmit="return confirm('{{ __('Delete this review?') }}');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                 {{ __('Delete') }}
                                             </button>
                                         </form>
@@ -138,7 +138,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-luxury-muted">{{ __('No reviews found.') }}</td>
+                            <td colspan="6" class="la-empty">{{ __('No reviews found.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -150,17 +150,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($reviews->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $reviews->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $reviews->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $reviews->currentPage(), 'last' => $reviews->lastPage()]) }}</p>
             <div>
                 @if ($reviews->hasMorePages())
-                    <a href="{{ $reviews->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $reviews->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

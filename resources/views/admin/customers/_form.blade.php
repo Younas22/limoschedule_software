@@ -1,7 +1,7 @@
 @php $customer = $customer ?? null; @endphp
 
 <div class="space-y-6">
-    <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section">
         <div x-data="{ preview: '{{ $customer?->avatar_url }}' }">
             <x-admin.input-label value="{{ __('Avatar') }}" />
             <div class="flex items-center gap-4">
@@ -24,7 +24,7 @@
         </div>
     </div>
 
-    <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+    <div class="la-card la-section space-y-5">
         <h3 class="text-sm font-semibold text-luxury-white">{{ __('Customer Information') }}</h3>
 
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">

@@ -1,6 +1,6 @@
 @php $model = $model ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
             <x-admin.input-label for="name" value="{{ __('Country Name') }}" />

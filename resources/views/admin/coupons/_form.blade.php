@@ -1,6 +1,6 @@
 @php $coupon = $coupon ?? null; @endphp
 
-<div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+<div class="la-card la-section space-y-5">
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
             <x-admin.input-label for="code" value="{{ __('Coupon Code') }}" />
@@ -19,7 +19,7 @@
         <div>
             <x-admin.input-label for="discount_type" value="{{ __('Discount Type') }}" />
             <select id="discount_type" name="discount_type" required
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                class="la-input">
                 @foreach (\App\Models\Coupon::DISCOUNT_TYPES as $value => $label)
                     <option value="{{ $value }}" @selected(old('discount_type', $coupon?->discount_type ?? 'percentage') === $value)>{{ $label }}</option>
                 @endforeach
@@ -62,7 +62,7 @@
 
     <label class="flex items-center gap-2">
         <input type="hidden" name="is_active" value="0">
-        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $coupon?->is_active ?? true)) class="h-4 w-4 rounded border-luxury-border bg-luxury-charcoal text-luxury-gold focus:ring-1 focus:ring-luxury-gold">
+        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $coupon?->is_active ?? true)) class="la-check">
         <span class="text-sm text-luxury-white">{{ __('Active') }}</span>
     </label>
 </div>

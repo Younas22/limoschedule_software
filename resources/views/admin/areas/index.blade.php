@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="__('Service Areas')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Service Areas') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Service Areas') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('The towns and cities you serve, shown on the website.') }}</p>
         </div>
 
@@ -17,7 +17,7 @@
         @endpermission
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
+    <div class="la-card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -66,16 +66,16 @@
                             <td class="px-6 py-3"><x-admin.status-badge :active="$area->is_active" /></td>
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
-                                    <a href="{{ route('areas.show', $area) }}" target="_blank" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                    <a href="{{ route('areas.show', $area) }}" target="_blank" class="la-btn la-btn--secondary la-btn--xs">
                                         {{ __('View Page') }}
                                     </a>
                                     @permission('areas.edit')
-                                        <a href="{{ route('admin.areas.edit', $area) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.areas.edit', $area) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Edit') }}
                                         </a>
                                         <form method="POST" action="{{ route('admin.areas.toggle', $area) }}">
                                             @csrf
-                                            <button type="submit" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                            <button type="submit" class="la-btn la-btn--secondary la-btn--xs">
                                                 {{ $area->is_active ? __('Disable') : __('Enable') }}
                                             </button>
                                         </form>
@@ -85,7 +85,7 @@
                                         <form method="POST" action="{{ route('admin.areas.destroy', $area) }}" onsubmit="return confirm('{{ __('Delete this area?') }}');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                 {{ __('Delete') }}
                                             </button>
                                         </form>
@@ -95,7 +95,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-6 py-10 text-center text-luxury-muted">{{ __('No areas added yet.') }}</td>
+                            <td colspan="4" class="la-empty">{{ __('No areas added yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>

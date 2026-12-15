@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="__('Coupons')">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ __('Coupons') }}</h2>
+            <h2 class="la-pagehead__title">{{ __('Coupons') }}</h2>
             <p class="mt-1 text-sm text-luxury-muted">{{ __('Discount codes shown to customers on their dashboard.') }}</p>
         </div>
 
@@ -18,7 +18,7 @@
     </div>
 
     {{-- Desktop: table --}}
-    <div class="hidden overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal sm:block">
+    <div class="la-card hidden overflow-hidden sm:block">
         <div class="overflow-x-auto">
             <table class="w-full text-start text-sm">
                 <thead>
@@ -55,7 +55,7 @@
                             <td class="px-6 py-3">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
                                     @permission('coupons.edit')
-                                        <a href="{{ route('admin.coupons.edit', $coupon) }}" class="rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                        <a href="{{ route('admin.coupons.edit', $coupon) }}" class="la-btn la-btn--secondary la-btn--xs">
                                             {{ __('Edit') }}
                                         </a>
                                     @endpermission
@@ -63,7 +63,7 @@
                                         <form method="POST" action="{{ route('admin.coupons.destroy', $coupon) }}" onsubmit="return confirm('{{ __('Delete this coupon?') }}');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                                 {{ __('Delete') }}
                                             </button>
                                         </form>
@@ -73,7 +73,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-luxury-muted">{{ __('No coupons created yet.') }}</td>
+                            <td colspan="6" class="la-empty">{{ __('No coupons created yet.') }}</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -84,7 +84,7 @@
     {{-- Mobile: cards --}}
     <div class="space-y-3 sm:hidden">
         @forelse ($coupons as $coupon)
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-4">
+            <div class="la-card p-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
                         <p class="truncate text-sm font-medium text-luxury-white">{{ $coupon->code }}</p>
@@ -118,7 +118,7 @@
 
                 <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-luxury-border pt-3">
                     @permission('coupons.edit')
-                        <a href="{{ route('admin.coupons.edit', $coupon) }}" class="tap-scale rounded-lg border border-luxury-border px-3 py-1.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                        <a href="{{ route('admin.coupons.edit', $coupon) }}" class="la-btn la-btn--secondary la-btn--xs">
                             {{ __('Edit') }}
                         </a>
                     @endpermission
@@ -126,7 +126,7 @@
                         <form method="POST" action="{{ route('admin.coupons.destroy', $coupon) }}" onsubmit="return confirm('{{ __('Delete this coupon?') }}');" class="ms-auto">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="tap-scale rounded-lg border border-red-500/30 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10">
+                            <button type="submit" class="la-btn la-btn--danger la-btn--xs">
                                 {{ __('Delete') }}
                             </button>
                         </form>
@@ -134,7 +134,7 @@
                 </div>
             </div>
         @empty
-            <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-10 text-center text-sm text-luxury-muted">
+            <div class="la-card la-empty">
                 {{ __('No coupons created yet.') }}
             </div>
         @endforelse
@@ -144,17 +144,17 @@
         <div class="mt-6 flex items-center justify-between text-sm text-luxury-muted">
             <div>
                 @if ($coupons->onFirstPage())
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Previous') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Previous') }}</span>
                 @else
-                    <a href="{{ $coupons->previousPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Previous') }}</a>
+                    <a href="{{ $coupons->previousPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Previous') }}</a>
                 @endif
             </div>
             <p>{{ __('Page :current of :last', ['current' => $coupons->currentPage(), 'last' => $coupons->lastPage()]) }}</p>
             <div>
                 @if ($coupons->hasMorePages())
-                    <a href="{{ $coupons->nextPageUrl() }}" class="rounded-lg border border-luxury-border px-3 py-1.5 hover:border-luxury-gold/40 hover:text-luxury-gold">{{ __('Next') }}</a>
+                    <a href="{{ $coupons->nextPageUrl() }}" class="la-btn la-btn--secondary la-btn--sm">{{ __('Next') }}</a>
                 @else
-                    <span class="cursor-not-allowed rounded-lg border border-luxury-border px-3 py-1.5 opacity-40">{{ __('Next') }}</span>
+                    <span class="la-btn la-btn--secondary la-btn--sm cursor-not-allowed opacity-40">{{ __('Next') }}</span>
                 @endif
             </div>
         </div>

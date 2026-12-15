@@ -3,7 +3,7 @@
         <a href="{{ route('admin.support-tickets.index') }}" class="mb-2 inline-block text-sm text-luxury-muted hover:text-luxury-white">&larr; {{ __('Back to Support Tickets') }}</a>
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-2xl font-semibold text-luxury-white">{{ $ticket->subject }}</h2>
+                <h2 class="la-pagehead__title">{{ $ticket->subject }}</h2>
                 <p class="mt-1 text-sm text-luxury-muted">
                     {{ $ticket->ticket_number }} &middot; {{ $ticket->customer?->name }} ({{ $ticket->customer?->email }})
                     @if ($ticket->booking)
@@ -17,7 +17,7 @@
                     @csrf
                     @method('PUT')
                     <select name="status" onchange="this.form.submit()"
-                        class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                        class="la-input la-input--sm !w-auto">
                         @foreach (\App\Models\SupportTicket::STATUSES as $value => $label)
                             <option value="{{ $value }}" @selected($ticket->status === $value)>{{ $label }}</option>
                         @endforeach

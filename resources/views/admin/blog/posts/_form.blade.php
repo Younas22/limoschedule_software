@@ -17,11 +17,11 @@
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             {{-- Main content --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <div>
                     <x-admin.input-label for="title" value="{{ __('Title') }}" />
                     <input id="title" name="title" type="text" x-model="title" @input="if (!slugTouched) slug = slugify(title)" required autofocus
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                        class="la-input">
                     <x-admin.input-error :messages="$errors->get('title')" />
                 </div>
 
@@ -36,7 +36,7 @@
                 <div>
                     <x-admin.input-label for="excerpt" value="{{ __('Excerpt') }}" />
                     <textarea id="excerpt" name="excerpt" rows="2" placeholder="{{ __('Short summary shown in listings') }}"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('excerpt', $post?->excerpt) }}</textarea>
+                        class="la-input">{{ old('excerpt', $post?->excerpt) }}</textarea>
                     <x-admin.input-error :messages="$errors->get('excerpt')" />
                 </div>
 
@@ -48,7 +48,7 @@
             </div>
 
             {{-- SEO --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('SEO') }}</h3>
 
                 <div>
@@ -60,7 +60,7 @@
                 <div>
                     <x-admin.input-label for="meta_description" value="{{ __('Meta Description') }}" />
                     <textarea id="meta_description" name="meta_description" rows="2"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">{{ old('meta_description', $post?->meta_description) }}</textarea>
+                        class="la-input">{{ old('meta_description', $post?->meta_description) }}</textarea>
                     <x-admin.input-error :messages="$errors->get('meta_description')" />
                 </div>
 
@@ -96,13 +96,13 @@
 
         <div class="space-y-6">
             {{-- Publishing --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Publishing') }}</h3>
 
                 <div>
                     <x-admin.input-label for="status" value="{{ __('Status') }}" />
                     <select id="status" name="status" x-model="status" required
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                        class="la-input">
                         @foreach (\App\Models\BlogPost::STATUSES as $value => $label)
                             <option value="{{ $value }}">{{ $label }}</option>
                         @endforeach
@@ -114,7 +114,7 @@
                     <x-admin.input-label for="published_at" value="{{ __('Publish Date') }}" />
                     <input id="published_at" name="published_at" type="datetime-local"
                         value="{{ old('published_at', $post?->published_at?->format('Y-m-d\TH:i')) }}"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                        class="la-input">
                     <p class="mt-1 text-xs text-luxury-muted">{{ __('Leave blank to publish immediately.') }}</p>
                 </div>
 
@@ -126,11 +126,11 @@
             </div>
 
             {{-- Category & Tags --}}
-            <div class="space-y-5 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
+            <div class="la-card la-section space-y-5">
                 <div>
                     <x-admin.input-label for="blog_category_id" value="{{ __('Category') }}" />
                     <select id="blog_category_id" name="blog_category_id" required
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                        class="la-input">
                         <option value="">{{ __('Select a category') }}</option>
                         @foreach ($categories as $category)
                             <option value="{{ $category->id }}" @selected(old('blog_category_id', $post?->blog_category_id) == $category->id)>{{ $category->name }}</option>
@@ -143,7 +143,7 @@
                     <x-admin.input-label for="tags" value="{{ __('Tags') }}" />
                     <input id="tags" name="tags" type="text" list="existing-tags" placeholder="{{ __('e.g. travel, airport, luxury') }}"
                         value="{{ old('tags', $existingTags) }}"
-                        class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal px-4 py-3 text-sm text-luxury-white placeholder:text-luxury-muted focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold transition">
+                        class="la-input">
                     <datalist id="existing-tags">
                         @foreach ($tags as $tagName)
                             <option value="{{ $tagName }}"></option>
@@ -154,7 +154,7 @@
             </div>
 
             {{-- Featured Image --}}
-            <div class="space-y-4 rounded-2xl border border-luxury-border bg-luxury-charcoal p-6" x-data="{ preview: '{{ $post?->featured_image_url }}' }">
+            <div class="la-card la-section space-y-4" x-data="{ preview: '{{ $post?->featured_image_url }}' }">
                 <x-admin.input-label value="{{ __('Featured Image') }}" />
                 <div class="flex h-36 items-center justify-center overflow-hidden rounded-lg border border-luxury-border bg-luxury-graphite">
                     <template x-if="preview">

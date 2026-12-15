@@ -35,7 +35,7 @@ class DashboardController extends Controller
 
         $recentBookings = Booking::with(['customer', 'driver', 'vehicle'])
             ->latest()
-            ->take(5)
+            ->take(8)
             ->get();
 
         $onlineDrivers = Driver::where('is_online', true)->get();

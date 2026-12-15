@@ -1,6 +1,7 @@
 @php
     $isDashboard = request()->routeIs('admin.dashboard');
-    $canCreateBooking = \Illuminate\Support\Facades\Route::has('admin.bookings.create') && auth()->guard('admin')->user()?->hasPermission('bookings.create');
+    $canCreateBooking = \Illuminate\Support\Facades\Route::has('admin.bookings.create') && auth()->guard('admin')->user()?->hasPermission('bookings.create')
+        && booking_setting('manual_booking_enabled', true);
 @endphp
 
 <header class="la-topbar">

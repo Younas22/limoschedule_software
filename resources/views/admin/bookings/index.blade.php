@@ -102,12 +102,12 @@
                                     <td><input type="checkbox" value="{{ $booking->id }}" x-model.number="selected" class="la-check" aria-label="{{ __('Select') }}"></td>
                                 @endpermission
                                 <td>
-                                    <a href="{{ route('admin.bookings.show', $booking) }}" class="font-bold text-luxury-white hover:text-luxury-gold">{{ $booking->booking_number }}</a>
+                                    <a href="{{ route('admin.bookings.show', $booking) }}" class="whitespace-nowrap font-bold text-luxury-white hover:text-luxury-gold">{{ $booking->booking_number }}</a>
                                     <span class="block text-xs text-luxury-muted">{{ $booking->type_label }}</span>
                                 </td>
                                 <td>
-                                    <span class="block font-semibold text-luxury-white">{{ $booking->customer?->name ?? '—' }}</span>
-                                    <span class="block text-xs text-luxury-muted">{{ $booking->customer?->phone }}</span>
+                                    <span class="block whitespace-nowrap font-semibold text-luxury-white">{{ $booking->customer?->name ?? '—' }}</span>
+                                    <span class="block whitespace-nowrap text-xs text-luxury-muted">{{ $booking->customer?->phone }}</span>
                                 </td>
                                 <td class="max-w-[16rem]">
                                     <span class="block truncate text-luxury-white" title="{{ $booking->pickup_location }} → {{ $booking->dropoff_location }}">{{ $booking->pickup_location }} <span class="text-luxury-gold">&rarr;</span> {{ $booking->dropoff_location ?: '—' }}</span>
@@ -161,7 +161,7 @@
                                                 </form>
                                             @endif
                                         @endpermission
-                                        <a href="{{ route('booking.invoice', $booking->booking_number) }}" target="_blank" rel="noopener" class="la-act" title="{{ __('Invoice') }}" aria-label="{{ __('Invoice') }}"><x-icon name="document" class="h-4 w-4" /></a>
+                                        <a href="{{ route('booking.invoice', $booking->booking_number) }}" target="_blank" rel="noopener" class="la-act" title="{{ __('Invoice') }}" aria-label="{{ __('Invoice') }}"><x-icon name="download" class="h-4 w-4" /></a>
                                         @if ($waLink)
                                             <a href="{{ $waLink }}" target="_blank" rel="noopener" class="la-act la-act--green" title="{{ __('WhatsApp') }}" aria-label="{{ __('WhatsApp') }}"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.005c5.46 0 9.9-4.45 9.9-9.92 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.29.28-.13.55.17.28.74 1.22 1.6 1.98 1.1.97 2.02 1.28 2.31 1.42.29.14.46.12.63-.07.17-.19.72-.83.91-1.11.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg></a>
                                         @endif

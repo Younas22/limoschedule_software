@@ -1,7 +1,7 @@
 <x-admin.layouts.app :title="__('Dashboard')">
     @php
         $quickActions = [];
-        if (\Illuminate\Support\Facades\Route::has('admin.bookings.create') && auth()->guard('admin')->user()?->hasPermission('bookings.create')) {
+        if (\Illuminate\Support\Facades\Route::has('admin.bookings.create') && auth()->guard('admin')->user()?->hasPermission('bookings.create') && booking_setting('manual_booking_enabled', true)) {
             $quickActions[] = ['label' => __('New Booking'), 'route' => 'admin.bookings.create', 'icon' => 'calendar'];
         }
         if (auth()->guard('admin')->user()?->hasPermission('drivers.view')) {
@@ -42,12 +42,7 @@
             <h2 class="la-pagehead__title mt-1">{{ __('Welcome back, :name', ['name' => \Illuminate\Support\Str::before($adminUser->name, ' ')]) }} 👋</h2>
             <p class="la-pagehead__sub">{{ __("Here's what needs your attention today.") }}</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-            <a href="{{ route('admin.bookings.index') }}" class="la-btn la-btn--secondary">{{ __('All bookings') }}</a>
-            @if (\Illuminate\Support\Facades\Route::has('admin.bookings.create') && $adminUser?->hasPermission('bookings.create'))
-                <a href="{{ route('admin.bookings.create') }}" class="la-btn la-btn--primary"><x-icon name="plus" class="h-4 w-4" />{{ __('New booking') }}</a>
-            @endif
-        </div>
+        <a href="{{ route('admin.bookings.index') }}" class="la-btn la-btn--secondary">{{ __('All bookings') }}</a>
     </div>
 
     {{-- Today: the numbers that need action — each one opens the matching list. --}}
@@ -82,7 +77,7 @@
 
     <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         {{-- Recent bookings --}}
-        <div class="la-card xl:col-span-2">
+        <div class="la-card self-start xl:col-span-2">
             <div class="la-card__head">
                 <div>
                     <h3 class="la-card__title">{{ __('Recent bookings') }}</h3>

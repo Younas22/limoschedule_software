@@ -171,54 +171,39 @@
         </div>
     </section>
 @else
-    {{-- No image configured for this page's CTA — same card treatment
-         (border, decorative line, gold-highlighted final word) kept as a
-         single centered column, without the benefits/trust bar built for
-         the flagship version above. Not forced dark — without a photo
-         backdrop needing legibility treatment, it should still respect
-         the site's light/dark toggle like every other plain section. --}}
-    <section class="relative border-b border-luxury-border py-14 sm:py-20">
-        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div class="relative overflow-hidden rounded-3xl border border-luxury-gold/20 bg-luxury-charcoal/60 px-6 py-12 text-center sm:px-12 sm:py-16">
-                <div class="animate-fade-up mx-auto flex items-center justify-center gap-2.5" aria-hidden="true">
-                    <span class="h-px w-10 bg-luxury-gold/60"></span>
-                    <span class="h-1.5 w-1.5 rotate-45 bg-luxury-gold"></span>
-                    <span class="h-px w-10 bg-luxury-gold/60"></span>
-                </div>
-
+    {{-- No photo: a compact dark card with a gold glow (styles: .ls-cta-card). --}}
+    <section class="ls-section">
+        <div class="ls-container ls-container--narrow">
+            <div class="ls-cta-card theme-dark-scope">
                 @if ($section->eyebrow)
-                    <p class="animate-fade-up mt-4 inline-flex items-center gap-1.5 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 px-3 py-1 text-xs font-semibold text-luxury-gold">
-                        {{ __($section->eyebrow) }}
-                    </p>
+                    <p class="ls-eyebrow">{{ __($section->eyebrow) }}</p>
                 @endif
-
                 @if ($section->heading)
-                    <h2 class="animate-fade-up mt-5 text-3xl font-bold leading-tight tracking-tight text-luxury-white sm:text-4xl">
-                        {{ $headingLead }}{{ $headingLead ? ' ' : '' }}<span class="text-luxury-gold">{{ $headingLast }}</span>
+                    <h2 class="ls-cta-card__title {{ $section->eyebrow ? 'mt-4' : '' }}">
+                        {{ $headingLead }}{{ $headingLead ? ' ' : '' }}<span class="ls-accent">{{ $headingLast }}</span>
                     </h2>
                 @endif
-
                 @if ($section->subheading)
-                    <p class="animate-fade-up delay-1 mt-4 text-base text-luxury-muted sm:text-lg">
-                        {{ __($section->subheading) }}
-                    </p>
+                    <p class="ls-cta-card__text">{{ __($section->subheading) }}</p>
                 @endif
-
-                @if ($section->button_text && $section->button_url)
-                    <div class="animate-fade-up delay-2 mt-8">
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    @if ($section->button_text && $section->button_url)
                         <a href="{{ str_starts_with($section->button_url, 'http') ? $section->button_url : url($section->button_url) }}"
                             @if (str_starts_with($section->button_url, 'http')) target="_blank" rel="noopener" @endif
-                            class="group inline-flex items-center justify-center gap-2 rounded-lg bg-luxury-gold px-7 py-3.5 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light active:scale-[0.98]">
+                            class="ls-btn ls-btn--primary ls-btn--lg">
                             {{ __($section->button_text) }}
-                            <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                            <x-icon name="chevron-right" class="h-4 w-4 rtl:rotate-180" />
                         </a>
-                    </div>
-                @endif
-
+                    @endif
+                    @if (setting('phone'))
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('phone')) }}" class="ls-btn ls-btn--glass ls-btn--lg">
+                            <x-icon name="phone" class="h-4 w-4" />
+                            {{ setting('phone') }}
+                        </a>
+                    @endif
+                </div>
                 @if ($section->differentiator)
-                    <p class="animate-fade-up delay-3 mt-6 text-xs text-luxury-muted">
-                        {{ __($section->differentiator) }}
-                    </p>
+                    <p class="mt-6 text-xs text-luxury-muted">{{ __($section->differentiator) }}</p>
                 @endif
             </div>
         </div>

@@ -745,7 +745,7 @@ a.la-stat:hover {
 }
 
 @media (min-width: 768px) {
-    .la-quickgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .la-quickgrid { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 }
 
 .la-quickbtn {

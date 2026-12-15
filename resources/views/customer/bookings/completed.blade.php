@@ -12,13 +12,12 @@
 
     @include('customer.bookings.partials.tabs', ['active' => 'completed'])
 
-    <form method="GET" class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div class="relative flex-1 sm:max-w-sm">
-            <x-icon name="search" class="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-luxury-muted" />
-            <input type="search" name="search" value="{{ $search }}" placeholder="{{ __('Search by booking ID, pickup, or drop-off...') }}"
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal py-2.5 ps-11 pe-4 text-sm text-luxury-white placeholder:text-luxury-muted/70 focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+    <form method="GET" class="lc-filter">
+        <div class="lc-filter__search">
+            <x-icon name="search" class="h-4 w-4" />
+            <input type="search" name="search" value="{{ $search }}" placeholder="{{ __('Search by booking ID, pickup, or drop-off...') }}" class="la-input">
         </div>
-        <button type="submit" class="tap-scale inline-flex items-center justify-center gap-2 rounded-lg bg-luxury-gold px-4 py-2.5 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light">
+        <button type="submit" class="la-btn la-btn--primary">
             {{ __('Search') }}
         </button>
         @if ($search)
@@ -26,10 +25,10 @@
         @endif
     </form>
 
-    <div class="mx-auto max-w-2xl space-y-5">
+    <div class="grid gap-5 xl:grid-cols-2">
         @forelse ($bookings as $booking)
             <div class="la-card overflow-hidden">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-luxury-border bg-luxury-graphite/40 px-5 py-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-luxury-border bg-luxury-graphite/60 px-5 py-3">
                     <div class="flex items-center gap-2">
                         <x-customer.status-badge :status="$booking->status" />
                         <span class="text-xs text-luxury-muted">{{ $booking->booking_number }}</span>
@@ -53,7 +52,7 @@
 
                     {{-- Driver + Vehicle --}}
                     <div class="mt-5 grid grid-cols-1 gap-3 border-t border-luxury-border pt-5 sm:grid-cols-2">
-                        <div class="flex items-center gap-3 rounded-xl bg-luxury-graphite/40 p-3">
+                        <div class="flex items-center gap-3 rounded-xl bg-luxury-graphite/60 p-3">
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-luxury-border bg-luxury-graphite">
                                 @if ($booking->driver?->photo_url)
                                     <x-lazy-image :src="$booking->driver->photo_url" :alt="$booking->driver->name" />
@@ -71,7 +70,7 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-3 rounded-xl bg-luxury-graphite/40 p-3">
+                        <div class="flex items-center gap-3 rounded-xl bg-luxury-graphite/60 p-3">
                             <div class="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-luxury-border bg-luxury-graphite">
                                 @if ($booking->vehicle?->image_url)
                                     <x-lazy-image :src="$booking->vehicle->image_url" :alt="$booking->vehicle->name" />
@@ -98,13 +97,13 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <a href="{{ route('booking.invoice', $booking->booking_number) }}" target="_blank"
-                                class="tap-scale inline-flex items-center gap-1.5 rounded-lg border border-luxury-border px-3 py-2 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                class="la-btn la-btn--secondary la-btn--sm">
                                 <x-icon name="download" class="h-3.5 w-3.5" />
                                 {{ __('Invoice') }}
                             </a>
 
                             <a href="{{ route('pages.home', ['pickup' => $booking->pickup_location, 'dropoff' => $booking->dropoff_location, 'vehicle_category' => $booking->vehicle?->vehicle_category_id]).'#booking-widget' }}"
-                                class="tap-scale inline-flex items-center gap-1.5 rounded-lg border border-luxury-border px-3 py-2 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
+                                class="la-btn la-btn--secondary la-btn--sm">
                                 <x-icon name="car" class="h-3.5 w-3.5" />
                                 {{ __('Rebook') }}
                             </a>
@@ -116,7 +115,7 @@
                                 </span>
                             @else
                                 <a href="{{ route('customer.reviews.create', $booking) }}"
-                                    class="tap-scale inline-flex items-center gap-1.5 rounded-lg bg-luxury-gold px-3 py-2 text-xs font-semibold text-luxury-black transition hover:bg-luxury-gold-light">
+                                    class="la-btn la-btn--primary la-btn--sm">
                                     <x-icon name="star" class="h-3.5 w-3.5" />
                                     {{ __('Leave Review') }}
                                 </a>

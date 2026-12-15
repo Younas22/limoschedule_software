@@ -1,21 +1,26 @@
 <x-customer.layouts.app :title="$heading">
-    <div class="mb-6">
-        <h2 class="la-pagehead__title">{{ $heading }}</h2>
-        <p class="mt-1 text-sm text-luxury-muted">{{ __('View, search, and filter your ride history.') }}</p>
+    <div class="la-pagehead">
+        <div>
+            <h2 class="la-pagehead__title">{{ $heading }}</h2>
+            <p class="la-pagehead__sub">{{ __('View, search, and filter your ride history.') }}</p>
+        </div>
+        <a href="{{ route(\'customer.bookings.create\') }}" class="la-btn la-btn--primary">
+            <x-icon name="plus" class="h-4 w-4" />
+            {{ __(\'Book a Ride\') }}
+        </a>
     </div>
 
     @include('customer.bookings.partials.tabs', ['active' => 'all'])
 
-    <form method="GET" class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div class="relative flex-1 sm:max-w-sm">
-            <x-icon name="search" class="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-luxury-muted" />
-            <input type="search" name="search" value="{{ $search }}" placeholder="{{ __('Search by booking ID, pickup, or drop-off...') }}"
-                class="w-full rounded-lg border border-luxury-border bg-luxury-charcoal py-2.5 ps-11 pe-4 text-sm text-luxury-white placeholder:text-luxury-muted/70 focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+    <form method="GET" class="lc-filter">
+        <div class="lc-filter__search">
+            <x-icon name="search" class="h-4 w-4" />
+            <input type="search" name="search" value="{{ $search }}" placeholder="{{ __('Search by booking ID, pickup, or drop-off...') }}" class="la-input">
         </div>
 
         @if ($showStatusFilter)
             <select name="status" onchange="this.form.submit()"
-                class="rounded-lg border border-luxury-border bg-luxury-charcoal px-3 py-2.5 text-sm text-luxury-white focus:border-luxury-gold focus:outline-none focus:ring-1 focus:ring-luxury-gold">
+                class="la-input w-auto">
                 <option value="">{{ __('All Statuses') }}</option>
                 @foreach ($filterStatuses as $value => $label)
                     <option value="{{ $value }}" @selected($statusFilter === $value)>{{ __($label) }}</option>
@@ -23,7 +28,7 @@
             </select>
         @endif
 
-        <button type="submit" class="tap-scale inline-flex items-center justify-center gap-2 rounded-lg bg-luxury-gold px-4 py-2.5 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light">
+        <button type="submit" class="la-btn la-btn--primary">
             {{ __('Search') }}
         </button>
 
@@ -32,95 +37,44 @@
         @endif
     </form>
 
-    {{-- Desktop: table --}}
-    <div class="la-card hidden overflow-hidden sm:block">
-        <div class="overflow-x-auto">
-            <table class="w-full text-start text-sm">
-                <thead>
-                    <tr class="border-b border-luxury-border text-xs uppercase tracking-wider text-luxury-muted">
-                        <th class="px-6 py-3 font-medium">{{ __('Booking ID') }}</th>
-                        <th class="px-6 py-3 font-medium">{{ __('Pickup') }}</th>
-                        <th class="px-6 py-3 font-medium">{{ __('Drop-off') }}</th>
-                        <th class="px-6 py-3 font-medium">{{ __('Vehicle') }}</th>
-                        <th class="px-6 py-3 font-medium">{{ __('Driver') }}</th>
-                        <th class="px-6 py-3 font-medium">{{ __('Price') }}</th>
-                        <th class="px-6 py-3 font-medium">{{ __('Status') }}</th>
-                        <th class="px-6 py-3 font-medium">{{ __('Payment') }}</th>
-                        <th class="px-6 py-3 text-end font-medium">{{ __('Actions') }}</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-luxury-border/60">
-                    @forelse ($bookings as $booking)
-                        <tr class="hover:bg-luxury-graphite">
-                            <td class="px-6 py-3 font-medium text-luxury-white">{{ $booking->booking_number }}</td>
-                            <td class="max-w-[160px] px-6 py-3 text-luxury-muted">
-                                <p class="truncate">{{ $booking->pickup_location }}</p>
-                            </td>
-                            <td class="max-w-[160px] px-6 py-3 text-luxury-muted">
-                                <p class="truncate">{{ $booking->dropoff_location }}</p>
-                            </td>
-                            <td class="px-6 py-3 text-luxury-muted">{{ $booking->vehicle?->category?->name ?? $booking->vehicle?->name ?? '—' }}</td>
-                            <td class="px-6 py-3 text-luxury-muted">{{ $booking->driver?->name ?? '—' }}</td>
-                            <td class="px-6 py-3 text-luxury-muted">{{ currency($booking->fare_amount) }}</td>
-                            <td class="px-6 py-3"><x-customer.status-badge :status="$booking->status" /></td>
-                            <td class="px-6 py-3"><x-customer.payment-badge :status="$booking->payment_status" /></td>
-                            <td class="px-6 py-3">
-                                <div class="flex justify-end gap-2">
-                                    <a href="{{ route('customer.bookings.show', $booking) }}" class="la-btn la-btn--secondary la-btn--xs">
-                                        {{ __('View') }}
-                                    </a>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="9" class="la-empty">
-                                {{ ($search || $statusFilter) ? __('No bookings match your search.') : __('No bookings found.') }}
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    {{-- Mobile: stacked cards --}}
-    <div class="space-y-4 sm:hidden">
+    {{-- One card list for every screen size — styles: limo-admin.css (.lc-bcard) --}}
+    <div class="lc-bookings">
         @forelse ($bookings as $booking)
-            <a href="{{ route('customer.bookings.show', $booking) }}"
-                class="tap-scale block overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal">
-                <div class="flex items-center justify-between gap-2 border-b border-luxury-border bg-luxury-graphite/40 px-4 py-3">
-                    <span class="text-xs font-medium text-luxury-white">{{ $booking->booking_number }}</span>
-                    <x-customer.status-badge :status="$booking->status" />
+            <a href="{{ route('customer.bookings.show', $booking) }}" class="lc-bcard">
+                <div class="min-w-0">
+                    <div class="lc-bcard__top">
+                        <p class="lc-bcard__num">{{ $booking->booking_number }}</p>
+                        <x-customer.status-badge :status="$booking->status" />
+                    </div>
+                    <p class="lc-bcard__date mt-1">{{ $booking->pickup_datetime?->format('D, M d, Y · h:i A') }}</p>
                 </div>
 
-                <div class="space-y-3 p-4">
-                    <div class="flex items-start gap-3">
-                        <div class="mt-0.5 flex flex-col items-center">
-                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-luxury-gold"></span>
-                            <span class="my-1 h-6 w-px bg-luxury-border"></span>
-                            <x-icon name="map-pin" class="h-3 w-3 shrink-0 text-luxury-gold" />
-                        </div>
-                        <div class="min-w-0 flex-1 space-y-2">
-                            <p class="truncate text-sm font-medium text-luxury-white">{{ $booking->pickup_location }}</p>
-                            <p class="truncate text-sm font-medium text-luxury-white">{{ $booking->dropoff_location }}</p>
-                        </div>
-                    </div>
+                <div class="lc-ride__route min-w-0">
+                    <span class="lc-ride__dot"></span>
+                    <p class="lc-ride__place truncate text-sm">{{ $booking->pickup_location }}</p>
+                    <span class="lc-ride__line !h-3"></span>
+                    <span></span>
+                    <span class="lc-ride__dot lc-ride__dot--end"></span>
+                    <p class="lc-ride__place truncate text-sm">{{ $booking->dropoff_location }}</p>
+                </div>
 
-                    <div class="flex items-center justify-between gap-3 border-t border-luxury-border pt-3 text-xs text-luxury-muted">
-                        <span class="truncate">{{ $booking->vehicle?->category?->name ?? $booking->vehicle?->name ?? '—' }}</span>
-                        <span class="shrink-0 truncate">{{ $booking->driver?->name ?? __('No driver yet') }}</span>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3 border-t border-luxury-border pt-3">
-                        <span class="text-base font-semibold text-luxury-gold">{{ currency($booking->fare_amount) }}</span>
+                <div class="lc-bcard__foot">
+                    <div class="lc-bcard__info">
+                        <span><x-icon name="car" class="h-4 w-4 text-luxury-gold" />{{ $booking->vehicle?->category?->name ?? $booking->vehicle?->name ?? '—' }}</span>
+                        <span><x-icon name="user" class="h-4 w-4 text-luxury-gold" />{{ $booking->driver?->name ?? __('No driver yet') }}</span>
                         <x-customer.payment-badge :status="$booking->payment_status" />
                     </div>
+                    <span class="flex items-center gap-3">
+                        <span class="text-base font-extrabold text-luxury-white">{{ currency($booking->fare_amount) }}</span>
+                        <span class="la-btn la-btn--secondary la-btn--xs">{{ __('View') }}</span>
+                    </span>
                 </div>
             </a>
         @empty
-            <div class="la-card la-empty">
-                {{ ($search || $statusFilter) ? __('No bookings match your search.') : __('No bookings found.') }}
+            <div class="la-card lc-empty">
+                <span class="lc-empty__icon"><x-icon name="car" class="h-6 w-6" /></span>
+                <p class="text-sm text-luxury-muted">{{ ($search || $statusFilter) ? __('No bookings match your search.') : __('No bookings found.') }}</p>
+                <a href="{{ route('customer.bookings.create') }}" class="la-btn la-btn--primary la-btn--sm">{{ __('Book a Ride') }}</a>
             </div>
         @endforelse
     </div>

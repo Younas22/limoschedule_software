@@ -1,18 +1,18 @@
 {{-- Included with @include('customer.bookings.partials.tabs', ['active' => 'all']) — $active is one of: all, upcoming, completed, cancelled. --}}
 @php
     $tabs = [
-        'all' => ['label' => __('All'), 'route' => 'customer.bookings.index'],
-        'upcoming' => ['label' => __('Upcoming'), 'route' => 'customer.bookings.upcoming'],
-        'completed' => ['label' => __('Completed'), 'route' => 'customer.bookings.completed'],
-        'cancelled' => ['label' => __('Cancelled'), 'route' => 'customer.bookings.cancelled'],
+        'all' => ['label' => __('All'), 'route' => 'customer.bookings.index', 'icon' => 'car'],
+        'upcoming' => ['label' => __('Upcoming'), 'route' => 'customer.bookings.upcoming', 'icon' => 'clock'],
+        'completed' => ['label' => __('Completed'), 'route' => 'customer.bookings.completed', 'icon' => 'check-circle'],
+        'cancelled' => ['label' => __('Cancelled'), 'route' => 'customer.bookings.cancelled', 'icon' => 'close'],
     ];
 @endphp
 
-<div class="scrollbar-luxury mb-6 flex gap-1.5 overflow-x-auto rounded-xl border border-luxury-border bg-luxury-charcoal p-1.5">
+<nav class="la-tabs mb-5">
     @foreach ($tabs as $key => $tab)
-        <a href="{{ route($tab['route']) }}"
-            class="tap-scale flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-center text-xs font-semibold transition {{ $active === $key ? 'bg-luxury-gold text-luxury-black' : 'text-luxury-muted hover:text-luxury-white' }}">
+        <a href="{{ route($tab['route']) }}" class="la-tab {{ $active === $key ? 'is-active' : '' }}">
+            <x-icon name="{{ $tab['icon'] }}" class="h-4 w-4" />
             {{ $tab['label'] }}
         </a>
     @endforeach
-</div>
+</nav>

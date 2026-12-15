@@ -81,6 +81,7 @@
     background: #0a0a0b;
     border-inline-end: 1px solid #1f1f23;
     color: #f5f5f4;
+    overflow-x: hidden;
     transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -103,14 +104,18 @@
     border-bottom: 1px solid #1f1f23;
 }
 
+.la-brand { min-width: 0; }
+
 .la-brand img {
     height: 1.9rem;
     width: auto;
-    max-width: 11rem;
+    min-width: 0;
+    max-width: 10rem;
     object-fit: contain;
 }
 
 .la-brand__badge {
+    flex-shrink: 0;
     margin-inline-start: auto;
     padding: 0.2rem 0.5rem;
     border-radius: 999px;
@@ -1263,6 +1268,8 @@ a.la-row:hover { background: var(--la-surface-2); }
 }
 
 .lc-grid { display: grid; gap: 1.25rem; }
+
+.lc-grid > * { min-width: 0; }
 
 @media (min-width: 1024px) {
     .lc-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }

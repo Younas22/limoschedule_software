@@ -140,6 +140,7 @@ class BookingRequestController extends Controller
             'hours' => $data['hours'] ?? null,
             'distance_km' => $data['distance_km'] ?? null,
             'approach_distance_km' => $approachDistance->forBooking($vehicle, $data['pickup_lat'] ?? null, $data['pickup_lng'] ?? null, isset($data['distance_km']) ? (float) $data['distance_km'] : null),
+            'return_to_base_km' => $approachDistance->returnToBaseForBooking($vehicle, ...ApproachDistanceService::rideEndPoint($data)),
             'passengers' => $data['passengers'],
             'luggage' => $data['luggage'],
             'waiting_minutes' => 0,
@@ -150,7 +151,7 @@ class BookingRequestController extends Controller
         ];
 
         $bookingData = $bookingCreation->attachFareBreakdown($bookingData);
-        unset($bookingData['approach_distance_km']);
+        unset($bookingData['approach_distance_km'], $bookingData['return_to_base_km']);
         [$bookingData, $appliedCoupon] = $bookingCreation->applyCoupon($bookingData, $data['coupon_code'] ?? null);
         $bookingData = $bookingCreation->applyPolicies($bookingData);
 
@@ -277,7 +278,8 @@ class BookingRequestController extends Controller
             false,
             (int) ($data['passengers'] ?? 1),
             $returnDistanceKm,
-            $approachDistance->forQuote($vehicle, $data['pickup_lat'] ?? null, $data['pickup_lng'] ?? null, $distanceKm)
+            $approachDistance->forQuote($vehicle, $data['pickup_lat'] ?? null, $data['pickup_lng'] ?? null, $distanceKm),
+            $approachDistance->returnToBaseForQuote($vehicle, ...ApproachDistanceService::rideEndPoint($data))
         );
 
         try {

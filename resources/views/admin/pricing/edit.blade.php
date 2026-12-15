@@ -212,6 +212,31 @@
                 </div>
             </div>
 
+            {{-- Return to Base (driver's empty run home after the drop-off) --}}
+            <div class="la-card la-section space-y-5">
+                <div>
+                    <h3 class="text-sm font-semibold text-luxury-white">{{ __('Return to Base Distance') }}</h3>
+                    <p class="mt-1 text-xs text-luxury-muted">{{ __("Charge for the driver's empty drive back to your office after the drop-off. It is measured by road from the drop-off point (round trips: the final drop-off; hourly: the pickup) to the office address in Settings. Together with the Pickup Approach charge above, the customer pays for the full office → pickup → drop-off → office trip. Example: free 2 km, office 20 km from the drop-off → 18 km charged. Set the rate to 0 to turn this off.") }}</p>
+                </div>
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                    <div>
+                        <x-admin.input-label for="return_free_km" value="{{ __('Free Return KM') }}" />
+                        <x-admin.text-input id="return_free_km" name="return_free_km" type="number" step="0.01" min="0" value="{{ old('return_free_km', $rule->return_free_km ?? 0) }}" />
+                        <p class="mt-1 text-xs text-luxury-muted">{{ __('Km back to the office that are not charged.') }}</p>
+                        <x-admin.input-error :messages="$errors->get('return_free_km')" />
+                    </div>
+                    <div>
+                        <x-admin.input-label for="return_km_fare" value="{{ __('Return Charge per KM') }}" />
+                        <x-admin.text-input id="return_km_fare" name="return_km_fare" type="number" step="0.01" min="0" value="{{ old('return_km_fare', $rule->return_km_fare ?? 0) }}" />
+                        <p class="mt-1 text-xs text-luxury-muted">{{ __('Charged per km beyond the free return km. 0 = off.') }}</p>
+                        <x-admin.input-error :messages="$errors->get('return_km_fare')" />
+                    </div>
+                    <div class="la-alert la-alert--info !mb-0 self-start text-xs">
+                        {{ __('Distances are measured from the office address in Settings → General. Make sure it is filled in.') }}
+                    </div>
+                </div>
+            </div>
+
             {{-- Surcharges & Fees --}}
             <div class="la-card la-section space-y-5">
                 <h3 class="text-sm font-semibold text-luxury-white">{{ __('Surcharges & Fees') }}</h3>

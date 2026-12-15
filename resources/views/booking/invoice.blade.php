@@ -121,6 +121,7 @@
                 'service_fee' => 'Service Fee',
                 'extra_passenger_charge' => 'Extra Passenger Charge',
                 'approach_charge' => 'Pickup Distance Charge',
+                'return_charge' => 'Return to Base Charge',
             ] as $key => $label)
                 @continue(empty($breakdown[$key]))
                 <tr>

@@ -55,6 +55,78 @@ class ApproachDistanceService
         return $this->resolve($vehicle, (float) $pickupLat, (float) $pickupLng, $rideDistanceKm);
     }
 
+    /**
+     * How far the driver drives home to the office after the drop-off.
+     * Round trips end back at the pickup (or the return leg's drop-off),
+     * hourly rides with no drop-off end at the pickup.
+     */
+    public function returnToBaseForQuote(Vehicle $vehicle, mixed $endLat, mixed $endLng): ?float
+    {
+        if (! $this->returnApplies($vehicle, $endLat, $endLng)) {
+            return null;
+        }
+
+        $km = $this->officeToKm((float) $endLat, (float) $endLng);
+
+        Cache::put($this->returnLockKey($vehicle, (float) $endLat, (float) $endLng), $km, now()->addMinutes(self::QUOTE_LOCK_MINUTES));
+
+        return $km;
+    }
+
+    public function returnToBaseForBooking(Vehicle $vehicle, mixed $endLat, mixed $endLng): ?float
+    {
+        if (! $this->returnApplies($vehicle, $endLat, $endLng)) {
+            return null;
+        }
+
+        $key = $this->returnLockKey($vehicle, (float) $endLat, (float) $endLng);
+
+        return Cache::has($key) ? Cache::get($key) : $this->officeToKm((float) $endLat, (float) $endLng);
+    }
+
+    /**
+     * Where the ride finally ends, from the submitted booking/quote data.
+     *
+     * @return array{0: mixed, 1: mixed}
+     */
+    public static function rideEndPoint(array $data): array
+    {
+        $type = $data['type'] ?? 'one_way';
+
+        if ($type === 'round_trip') {
+            if (! empty($data['return_dropoff_lat']) && ! empty($data['return_dropoff_lng'])) {
+                return [$data['return_dropoff_lat'], $data['return_dropoff_lng']];
+            }
+
+            return [$data['pickup_lat'] ?? null, $data['pickup_lng'] ?? null];
+        }
+
+        if (! empty($data['dropoff_lat']) && ! empty($data['dropoff_lng'])) {
+            return [$data['dropoff_lat'], $data['dropoff_lng']];
+        }
+
+        return [$data['pickup_lat'] ?? null, $data['pickup_lng'] ?? null];
+    }
+
+    private function returnApplies(Vehicle $vehicle, mixed $endLat, mixed $endLng): bool
+    {
+        return $endLat !== null && $endLat !== ''
+            && $endLng !== null && $endLng !== ''
+            && PricingRule::resolveForVehicle($vehicle)->chargesReturnToBase();
+    }
+
+    private function officeToKm(float $lat, float $lng): ?float
+    {
+        $office = $this->officeLocation->coordinates();
+
+        return $office ? $this->drivingKm($lat, $lng, $office['lat'], $office['lng']) : null;
+    }
+
+    private function returnLockKey(Vehicle $vehicle, float $lat, float $lng): string
+    {
+        return sprintf('return-to-base.%s.%s.%s', $vehicle->vehicle_category_id ?? 'none', round($lat, 4), round($lng, 4));
+    }
+
     private function applies(Vehicle $vehicle, mixed $pickupLat, mixed $pickupLng): bool
     {
         return $pickupLat !== null

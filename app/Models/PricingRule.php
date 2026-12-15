@@ -41,6 +41,8 @@ class PricingRule extends Model
         'approach_free_km',
         'approach_km_fare',
         'approach_driver_max_km',
+        'return_free_km',
+        'return_km_fare',
         'is_active',
     ];
 
@@ -73,6 +75,8 @@ class PricingRule extends Model
             'approach_free_km' => 'decimal:2',
             'approach_km_fare' => 'decimal:2',
             'approach_driver_max_km' => 'decimal:2',
+            'return_free_km' => 'decimal:2',
+            'return_km_fare' => 'decimal:2',
             'is_active' => 'boolean',
         ];
     }
@@ -231,6 +235,28 @@ class PricingRule extends Model
         $chargeableKm = max($approachDistanceKm - (float) $this->approach_free_km, 0);
 
         return round($chargeableKm * (float) $this->approach_km_fare, 2);
+    }
+
+    /**
+     * Charge for the driver's empty run back to the office after the drop-off
+     * (the "dead" km home). The first return_free_km are absorbed by the
+     * driver; every km beyond that bills at return_km_fare. A zero rate turns
+     * the feature off.
+     */
+    public function returnToBaseCharge(?float $returnToBaseKm): float
+    {
+        if ($returnToBaseKm === null || ! $this->chargesReturnToBase()) {
+            return 0.0;
+        }
+
+        $chargeableKm = max($returnToBaseKm - (float) $this->return_free_km, 0);
+
+        return round($chargeableKm * (float) $this->return_km_fare, 2);
+    }
+
+    public function chargesReturnToBase(): bool
+    {
+        return (float) ($this->return_km_fare ?? 0) > 0;
     }
 
     public function isNight(Carbon $pickupDateTime): bool

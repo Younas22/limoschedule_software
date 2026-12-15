@@ -24,9 +24,10 @@ class BookingFareCalculator
         bool $hasToll = false,
         int $passengers = 1,
         ?float $returnDistanceKm = null,
-        ?float $approachDistanceKm = null
+        ?float $approachDistanceKm = null,
+        ?float $returnToBaseKm = null
     ): float {
-        return $this->breakdown($vehicle, $type, $distanceKm, $hours, $pickupDateTime, $waitingMinutes, $hasToll, $passengers, $returnDistanceKm, $approachDistanceKm)['total'];
+        return $this->breakdown($vehicle, $type, $distanceKm, $hours, $pickupDateTime, $waitingMinutes, $hasToll, $passengers, $returnDistanceKm, $approachDistanceKm, $returnToBaseKm)['total'];
     }
 
     /**
@@ -42,7 +43,8 @@ class BookingFareCalculator
         bool $hasToll = false,
         int $passengers = 1,
         ?float $returnDistanceKm = null,
-        ?float $approachDistanceKm = null
+        ?float $approachDistanceKm = null,
+        ?float $returnToBaseKm = null
     ): array {
         $rule = PricingRule::resolveForVehicle($vehicle);
         $distanceKm = $distanceKm ?? 0;
@@ -92,9 +94,13 @@ class BookingFareCalculator
         // round trip, and only for the km beyond the rule's free allowance.
         $approachCharge = $rule->approachCharge($approachDistanceKm);
 
+        // Driver's empty run from the drop-off back to the office — same
+        // idea as the approach charge, for the km home after the ride.
+        $returnCharge = $rule->returnToBaseCharge($returnToBaseKm);
+
         $total = round(
             $baseFare + $distanceFare + $hourFare + $waitingCharge
-            + $nightCharge + $weekendCharge + $tollCharge + $airportSurcharge + $serviceFee + $extraPassengerCharge + $approachCharge,
+            + $nightCharge + $weekendCharge + $tollCharge + $airportSurcharge + $serviceFee + $extraPassengerCharge + $approachCharge + $returnCharge,
             2
         );
 
@@ -114,6 +120,7 @@ class BookingFareCalculator
             'service_fee' => $serviceFee,
             'extra_passenger_charge' => $extraPassengerCharge,
             'approach_charge' => $approachCharge,
+            'return_charge' => $returnCharge,
             'total' => $total,
         ];
     }

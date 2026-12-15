@@ -1256,6 +1256,7 @@
                     service_fee: @json(__('Service Fee')),
                     extra_passenger_charge: @json(__('Extra Passenger Charge')),
                     approach_charge: @json(__('Pickup Distance Charge')),
+                    return_charge: @json(__('Return to Base Charge')),
                 };
 
                 return Object.keys(labels)

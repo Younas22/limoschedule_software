@@ -94,9 +94,13 @@ class PricingRuleController extends Controller
             'approach_free_km' => ['required', 'numeric', 'min:0'],
             'approach_km_fare' => ['required', 'numeric', 'min:0'],
             'approach_driver_max_km' => ['required', 'numeric', 'min:0'],
+            'return_free_km' => ['nullable', 'numeric', 'min:0'],
+            'return_km_fare' => ['nullable', 'numeric', 'min:0'],
         ]);
 
         $data['weekend_days'] = $data['weekend_days'] ?? [];
+        $data['return_free_km'] = $data['return_free_km'] ?? 0;
+        $data['return_km_fare'] = $data['return_km_fare'] ?? 0;
 
         return $data;
     }

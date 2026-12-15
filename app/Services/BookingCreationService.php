@@ -45,7 +45,8 @@ class BookingCreationService
             (bool) ($data['has_toll'] ?? false),
             (int) ($data['passengers'] ?? 1),
             isset($data['return_distance_km']) ? (float) $data['return_distance_km'] : null,
-            isset($data['approach_distance_km']) ? (float) $data['approach_distance_km'] : null
+            isset($data['approach_distance_km']) ? (float) $data['approach_distance_km'] : null,
+            isset($data['return_to_base_km']) ? (float) $data['return_to_base_km'] : null
         );
 
         $data['fare_amount'] = $data['fare_amount'] ?? $data['fare_breakdown']['total'];

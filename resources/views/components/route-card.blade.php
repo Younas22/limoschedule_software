@@ -40,62 +40,34 @@
      reference's white one. --}}
 <a href="{{ $bookHref }}"
     @if ($waDigits) target="_blank" rel="noopener" @else @click="window.dispatchEvent(new CustomEvent('select-route', { detail: { pickup: {{ \Illuminate\Support\Js::from($route->pickup) }}, dropoff: {{ \Illuminate\Support\Js::from($route->dropoff) }} } }))" @endif
-    {{ $attributes->merge(['class' => 'group block']) }}>
-    {{-- Optional — a route with no photo just shows a plain gradient tile
-         instead. The hover photo (if set) crossfades in on top of the main
-         one on hover — pure CSS, no JS — and only ever appears when a main
-         photo exists too (see the admin form's own note on this). --}}
-    <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-luxury-graphite">
-        @if ($route->image_url)
-            <img src="{{ $route->image_url }}" alt="{{ $route->pickup }} → {{ $route->dropoff }}"
-                class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 {{ $route->hover_image_url ? 'group-hover:opacity-0' : '' }}">
-            @if ($route->hover_image_url)
-                <img src="{{ $route->hover_image_url }}" alt="{{ $route->pickup }} → {{ $route->dropoff }}"
-                    class="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 group-hover:scale-105 group-hover:opacity-100">
-            @endif
-        @else
-            <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-luxury-graphite to-luxury-charcoal">
-                <x-icon name="map-pin" class="h-8 w-8 text-luxury-border" />
-            </div>
+    {{ $attributes->merge(['class' => 'ls-route group']) }}>
+    @if ($route->image_url)
+        <img src="{{ $route->image_url }}" alt="{{ $route->pickup }} → {{ $route->dropoff }}" loading="lazy"
+            class="{{ $route->hover_image_url ? 'group-hover:opacity-0' : '' }}">
+        @if ($route->hover_image_url)
+            <img src="{{ $route->hover_image_url }}" alt="" loading="lazy" class="opacity-0 group-hover:opacity-100">
         @endif
-    </div>
+    @endif
 
-    <div class="mt-3 flex items-end justify-between gap-3">
+    @if ($route->has_discount && $route->original_price > 0)
+        <span class="ls-route__discount">-{{ round((1 - $route->estimated_price / $route->original_price) * 100) }}%</span>
+    @endif
+
+    <div class="ls-route__body">
         <div class="min-w-0">
-            <p class="truncate text-base font-semibold text-luxury-white">
-                {{ $route->pickup }} <span class="text-luxury-muted">&rarr;</span> {{ $route->dropoff }}
-            </p>
-
-            @if ($route->distance)
-                <p class="mt-1 text-sm text-luxury-muted">
-                    {{ rtrim(rtrim(number_format((float) $route->distance, 1), '0'), '.') }} {{ $route->distance_unit }}
-                </p>
-            @endif
-
-            {{-- The original price's line-through and "From $X"'s underline
-                 live on separate sibling spans (not nested) — putting both
-                 decorations on one shared element meant only one of the two
-                 text-decoration-line values could ever win, so the
-                 strikethrough silently never rendered. --}}
-            @if ($route->estimated_price)
-                <p class="mt-1 text-sm font-semibold">
+            <p class="ls-route__path">{{ $route->pickup }} <span>&rarr;</span> {{ $route->dropoff }}</p>
+            <p class="ls-route__meta">
+                @if ($route->distance)
+                    <span>{{ rtrim(rtrim(number_format((float) $route->distance, 1), '0'), '.') }} {{ $route->distance_unit }}</span>
+                @endif
+                @if ($route->estimated_price)
                     @if ($route->has_discount)
-                        <span class="text-luxury-muted line-through">{{ currency($route->original_price) }}</span>
+                        <span class="ls-route__old">{{ currency($route->original_price) }}</span>
                     @endif
-                    <span class="text-luxury-gold underline decoration-luxury-gold/40 underline-offset-2 transition group-hover:decoration-luxury-gold">
-                        {{ __('From') }} {{ currency($route->estimated_price) }}
-                    </span>
-                </p>
-            @endif
+                    <span class="ls-route__price">{{ __('From') }} {{ currency($route->estimated_price) }}</span>
+                @endif
+            </p>
         </div>
-
-        {{-- Purely visual — the whole card above is already the clickable
-             link, so this doesn't need its own href/click handler. Small on
-             purpose (per the reference layout's minimal look) but still an
-             actual button shape, not just underlined text, so the CTA
-             stays unmistakable. --}}
-        <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-luxury-gold px-3 py-1.5 text-xs font-semibold text-luxury-black transition group-hover:bg-luxury-gold-light">
-            {{ __('Book') }}
-        </span>
+        <span class="ls-route__cta" aria-hidden="true"><x-icon name="chevron-right" class="h-4 w-4" /></span>
     </div>
 </a>

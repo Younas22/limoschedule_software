@@ -21,7 +21,7 @@
          already used for the footer's trust strip — see footer.blade.php).
          theme-dark-scope keeps the card always-dark regardless of the
          site's light/dark toggle, same reasoning as hero.blade.php. --}}
-    <section class="relative border-b border-luxury-border py-14 sm:py-20 lg:py-24">
+    <section class="ls-section relative">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="theme-dark-scope relative overflow-hidden rounded-3xl border border-luxury-gold/20 bg-luxury-black shadow-2xl shadow-black/50 sm:min-h-[560px] lg:min-h-[620px]">
                 {{-- Subtle gold arc behind the skyline — pure CSS, no extra image asset. --}}

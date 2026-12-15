@@ -85,7 +85,7 @@
     }
 @endphp
 
-<header class="sticky top-0 z-30 border-b border-luxury-border bg-luxury-charcoal/90 backdrop-blur">
+<header class="ls-header">
     {{-- Mobile-only utility strip: Book Now / Call / Price / custom links
          marked "Show on Mobile" (Admin → Pages → Home → Hero section) get
          their own thin row above the logo/search/hamburger row, instead of
@@ -94,14 +94,14 @@
          this same sticky header (not a separate, scrolls-away block) so the
          buttons stay reachable while scrolling, same as before. --}}
     @if ($navbarButtons->contains(fn ($button) => $button['show_mobile'] ?? true))
-        <div class="flex flex-wrap items-center justify-center gap-1.5 border-b border-luxury-border/60 px-3 py-1.5 sm:hidden">
+        <div class="ls-header__strip">
             @foreach ($navbarButtons as $button)
                 <x-hero-button :button="$button" size="nav" device-context="mobile" />
             @endforeach
         </div>
     @endif
 
-    <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+    <div class="ls-container ls-header__bar">
         {{-- Logo --}}
         <a href="{{ route('pages.home') }}" class="flex min-w-0 shrink items-center">
             @if (setting('logo_url'))
@@ -114,7 +114,7 @@
         </a>
 
         {{-- Desktop nav --}}
-        <nav class="hidden flex-1 items-center justify-center gap-8 lg:flex">
+        <nav class="ls-header__nav">
             @foreach (\App\Models\Page::PAGES as $slug => $label)
                 @continue(! isset($navPages[$slug]))
                 @continue(in_array($slug, \App\Models\Page::LEGAL_PAGES, true) || in_array($slug, \App\Models\Page::SERVICE_PAGES, true))
@@ -135,18 +135,18 @@
                         @mouseleave="closeTimer = setTimeout(() => open = false, 200)"
                         @nav-menu-open.window="if ($event.detail !== 'services') open = false">
                         <a href="{{ route('pages.show', $slug) }}"
-                            class="flex items-center gap-1 text-sm font-medium text-luxury-muted transition hover:text-luxury-gold {{ $currentSlug === $slug ? 'text-luxury-gold' : '' }}">
+                            class="ls-nav-link {{ $currentSlug === $slug ? 'is-active' : '' }}">
                             {{ __($label) }}
                             <x-icon name="chevron-down" class="h-3.5 w-3.5 transition" x-bind:class="{ 'rotate-180': open }" />
                         </a>
                         <div x-show="open" x-cloak x-transition.opacity.duration.150ms
                             class="absolute start-1/2 top-full z-40 w-[28rem] -translate-x-1/2">
-                            <div class="grid grid-cols-3 gap-2 rounded-b-xl border border-t-0 border-luxury-border bg-luxury-charcoal p-4 shadow-xl">
+                            <div class="ls-mega grid grid-cols-2 gap-1">
                                 @foreach ($navServiceLinks as $service)
                                     <a href="{{ route('pages.show', $service['slug']) }}"
-                                        class="flex flex-col items-center gap-2 rounded-lg px-2 py-3 text-center transition hover:bg-luxury-graphite">
-                                        <x-icon name="{{ $service['icon'] }}" class="h-5 w-5 text-luxury-gold" />
-                                        <span class="text-xs font-medium leading-tight text-luxury-white">{{ __($service['label']) }}</span>
+                                        class="ls-mega__item">
+                                        <span class="ls-mega__icon"><x-icon name="{{ $service['icon'] }}" class="h-4 w-4" /></span>
+                                        <span>{{ __($service['label']) }}</span>
                                     </a>
                                 @endforeach
                             </div>
@@ -160,16 +160,16 @@
                         @mouseleave="closeTimer = setTimeout(() => open = false, 200)"
                         @nav-menu-open.window="if ($event.detail !== 'areas') open = false">
                         <a href="{{ route('pages.show', $slug) }}"
-                            class="flex items-center gap-1 text-sm font-medium text-luxury-muted transition hover:text-luxury-gold {{ $currentSlug === $slug ? 'text-luxury-gold' : '' }}">
+                            class="ls-nav-link {{ $currentSlug === $slug ? 'is-active' : '' }}">
                             {{ __($label) }}
                             <x-icon name="chevron-down" class="h-3.5 w-3.5 transition" x-bind:class="{ 'rotate-180': open }" />
                         </a>
                         <div x-show="open" x-cloak x-transition.opacity.duration.150ms
                             class="absolute start-1/2 top-full z-40 w-[36rem] -translate-x-1/2">
-                            <div class="grid max-h-[60vh] grid-cols-4 gap-x-4 gap-y-1 overflow-y-auto rounded-b-xl border border-t-0 border-luxury-border bg-luxury-charcoal p-4 shadow-xl">
+                            <div class="ls-mega grid max-h-[60vh] grid-cols-3 gap-1 overflow-y-auto">
                                 @foreach ($navAreas as $area)
                                     <a href="{{ route('areas.show', $area) }}"
-                                        class="flex items-center gap-1.5 truncate rounded-lg px-2 py-2 text-sm text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white">
+                                        class="ls-mega__item !py-2 !font-medium">
                                         <x-icon name="map-pin" class="h-3.5 w-3.5 shrink-0 text-luxury-gold" />
                                         <span class="truncate">{{ $area->name }}</span>
                                     </a>
@@ -179,7 +179,7 @@
                     </div>
                 @else
                     <a href="{{ $slug === 'home' ? route('pages.home') : route('pages.show', $slug) }}"
-                        class="text-sm font-medium text-luxury-muted transition hover:text-luxury-gold {{ $currentSlug === $slug ? 'text-luxury-gold' : '' }}">
+                        class="ls-nav-link {{ $currentSlug === $slug ? 'is-active' : '' }}">
                         {{ __($label) }}
                     </a>
                 @endif
@@ -187,7 +187,7 @@
         </nav>
 
         {{-- Right actions --}}
-        <div class="ms-auto flex items-center gap-1.5 lg:ms-0">
+        <div class="ls-header__actions">
             {{-- Book Now / Call Now / phone number / Pricing / custom links —
                  managed at Admin → Pages → Home → Hero section, alongside
                  the hero's own copy of the same buttons. See $navbarButtons
@@ -204,7 +204,7 @@
 
             {{-- Search --}}
             <button type="button" @click="searchOpen = true" aria-label="{{ __('Search') }}"
-                class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white">
+                class="ls-icon-btn">
                 <x-icon name="search" class="h-5 w-5" />
             </button>
 
@@ -212,7 +212,7 @@
                  via ThemeController), independent of Admin Settings → Light
                  Mode, which only ever affects the admin/customer/driver panels. --}}
             <button type="button" @click="toggleTheme()" aria-label="{{ __('Toggle appearance') }}"
-                class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white">
+                class="ls-icon-btn">
                 <svg x-show="theme === 'dark'" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                 </svg>
@@ -225,14 +225,14 @@
             @if ($currentCurrency && $activeCurrencies->count() > 1)
                 <div x-data="{ open: false }" class="relative hidden sm:block">
                     <button type="button" @click="open = !open" @click.outside="open = false"
-                        class="flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white">
+                        class="ls-pill-btn">
                         <span class="fi fi-{{ $currentCurrency->flag_country_code }} rounded-sm"></span>
                         <span class="font-semibold">{{ $currentCurrency->symbol }}</span>
                         <span>{{ $currentCurrency->code }}</span>
                         <x-icon name="chevron-down" class="h-3.5 w-3.5" />
                     </button>
                     <div x-show="open" x-cloak x-transition
-                        class="absolute end-0 z-40 mt-2 w-52 overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl">
+                        class="ls-dropdown">
                         @foreach ($activeCurrencies as $currencyOption)
                             <form method="POST" action="{{ route('currency.switch', $currencyOption->code) }}">
                                 @csrf
@@ -253,7 +253,7 @@
             @if ($currentLanguage && $activeLanguages->count() > 1)
                 <div x-data="{ open: false }" class="relative hidden sm:block">
                     <button type="button" @click="open = !open" @click.outside="open = false"
-                        class="flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white">
+                        class="ls-pill-btn">
                         <div class="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded border border-luxury-border bg-luxury-graphite text-[9px] font-semibold uppercase">
                             @if ($currentLanguage->flag_url)
                                 <img src="{{ $currentLanguage->flag_url }}" alt="{{ $currentLanguage->name }}" class="h-full w-full object-cover">
@@ -266,7 +266,7 @@
                         <x-icon name="chevron-down" class="h-3.5 w-3.5" />
                     </button>
                     <div x-show="open" x-cloak x-transition
-                        class="absolute end-0 z-40 mt-2 w-52 overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl">
+                        class="ls-dropdown">
                         @foreach ($activeLanguages as $language)
                             <form method="POST" action="{{ route('locale.switch', $language->code) }}">
                                 @csrf
@@ -294,15 +294,15 @@
                 @if ($publicNavAccount)
                     <div x-data="{ open: false }" class="relative">
                         <button @click="open = !open" @click.outside="open = false"
-                            class="tap-scale flex items-center gap-2 rounded-lg border border-luxury-border py-1.5 ps-1.5 pe-3 transition hover:border-luxury-gold/40">
+                            class="ls-account-btn">
                             <img src="{{ $publicNavAccount['avatar'] }}" alt="{{ $publicNavAccount['name'] }}"
-                                class="h-7 w-7 rounded-md object-cover" onerror="this.src='https://ui-avatars.com/api/?background=c9a24b&color=0a0a0a&name={{ urlencode($publicNavAccount['name']) }}'">
-                            <span class="text-sm font-medium text-luxury-white">{{ $publicNavAccount['name'] }}</span>
+                                onerror="this.src='https://ui-avatars.com/api/?background=c9a24b&color=0a0a0a&name={{ urlencode($publicNavAccount['name']) }}'">
+                            <span class="max-w-[9rem] truncate">{{ $publicNavAccount['name'] }}</span>
                             <x-icon name="chevron-down" class="h-4 w-4 text-luxury-muted" />
                         </button>
 
                         <div x-show="open" x-cloak x-transition
-                            class="absolute end-0 z-40 mt-2 w-56 overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl">
+                            class="ls-dropdown">
                             <div class="border-b border-luxury-border px-4 py-3">
                                 <p class="text-sm font-semibold text-luxury-white">{{ $publicNavAccount['name'] }}</p>
                                 <p class="mt-0.5 truncate text-xs text-luxury-muted">{{ $publicNavAccount['email'] }}</p>
@@ -331,7 +331,7 @@
                     </div>
                 @else
                     @if (\Illuminate\Support\Facades\Route::has('login'))
-                        <a href="{{ route('login') }}" class="rounded-lg px-3.5 py-2 text-sm font-medium text-luxury-muted transition hover:text-luxury-white">
+                        <a href="{{ route('login') }}" class="ls-btn ls-btn--ghost ls-btn--sm">
                             {{ __('Login') }}
                         </a>
                     @else
@@ -341,7 +341,7 @@
                     @endif
 
                     @if (\Illuminate\Support\Facades\Route::has('customer.register'))
-                        <a href="{{ route('customer.register') }}" class="rounded-lg bg-luxury-gold px-4 py-2 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light">
+                        <a href="{{ route('customer.register') }}" class="ls-btn ls-btn--primary ls-btn--sm">
                             {{ __('Register') }}
                         </a>
                     @else
@@ -354,7 +354,7 @@
 
             {{-- Hamburger (mobile) --}}
             <button type="button" @click="sidebarOpen = true" aria-label="{{ __('Menu') }}"
-                class="flex h-10 w-10 items-center justify-center rounded-lg text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white lg:hidden">
+                class="ls-icon-btn lg:hidden">
                 <x-icon name="menu" class="h-5 w-5" />
             </button>
         </div>

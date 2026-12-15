@@ -10,17 +10,17 @@
         ->values();
 @endphp
 
-<div {{ $attributes->merge(['class' => 'flex h-full overflow-hidden rounded-2xl border border-luxury-border bg-luxury-charcoal transition hover:border-luxury-gold/40 '.($wide ? 'flex-col sm:flex-row' : 'flex-col')]) }}
+<div {{ $attributes->merge(['class' => 'ls-vcard'.($wide ? ' ls-vcard--wide' : '')]) }}
     x-data="{ images: {{ \Illuminate\Support\Js::from($galleryImages) }}, activeImage: 0, lightboxOpen: false, lightboxIndex: 0 }">
     {{-- Image — theme-dark-scope covers this whole block (the photo itself,
          its overlaid badges, and the thumbnail strip's "+N" overlay) so
          they stay legible against the images regardless of theme or panel.
          See app.css. --}}
-    <div class="theme-dark-scope {{ $wide ? 'flex flex-col sm:w-2/5' : '' }}">
-        <div class="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-luxury-graphite">
+    <div class="ls-vcard__media-wrap theme-dark-scope {{ $wide ? 'flex flex-col' : '' }}">
+        <div class="ls-vcard__media">
             <template x-if="images.length">
                 <img :src="images[activeImage]" alt="{{ $vehicle->name }}" loading="lazy"
-                    class="h-full w-full object-cover"
+                    class=""
                     :class="images.length > 1 ? 'cursor-pointer' : ''"
                     @click="if (images.length > 1) { lightboxIndex = activeImage; lightboxOpen = true; }">
             </template>
@@ -31,12 +31,12 @@
             </template>
 
             @if ($vehicle->category)
-                <span class="absolute start-3 top-3 rounded-full bg-luxury-black/70 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wide text-luxury-gold backdrop-blur">
+                <span class="ls-vcard__tag">
                     {{ $vehicle->category->name }}
                 </span>
             @endif
 
-            <div class="absolute end-3 top-3 flex flex-col items-end gap-2">
+            <div class="absolute end-3 top-3 z-[1] flex flex-col items-end gap-2">
                 @auth('customer')
                     @php $isFavorited = auth('customer')->user()->hasFavorited($vehicle); @endphp
                     <form method="POST" action="{{ route('customer.favorites.toggle', $vehicle) }}">
@@ -49,7 +49,7 @@
                 @endauth
 
                 @if ($vehicle->average_rating)
-                    <span class="flex items-center gap-1 rounded-full bg-luxury-black/70 px-2.5 py-1 text-[11px] font-medium text-luxury-white backdrop-blur">
+                    <span class="ls-vcard__badge">
                         <x-icon name="star" class="h-3 w-3 text-luxury-gold" />
                         {{ $vehicle->average_rating }}
                     </span>
@@ -59,7 +59,7 @@
             {{-- Photo count badge — click opens the lightbox. --}}
             <template x-if="images.length > 1">
                 <button type="button" @click="lightboxIndex = activeImage; lightboxOpen = true"
-                    class="absolute bottom-3 end-3 flex cursor-pointer items-center gap-1 rounded-full bg-luxury-black/70 px-2.5 py-1 text-[11px] font-medium text-luxury-white backdrop-blur transition hover:text-luxury-gold">
+                    class="ls-vcard__badge absolute bottom-3 end-3 z-[1] cursor-pointer">
                     <x-icon name="eye" class="h-3 w-3" />
                     <span x-text="images.length"></span>
                 </button>
@@ -122,36 +122,28 @@
     </template>
 
     {{-- Body --}}
-    <div class="flex flex-1 flex-col p-5 {{ $wide ? 'sm:justify-center sm:p-8' : '' }}">
-        <p class="font-semibold text-luxury-white">{{ $vehicle->name }}</p>
-        <p class="text-xs text-luxury-muted">{{ $vehicle->brand }} {{ $vehicle->model }} &middot; {{ $vehicle->year }}</p>
+    <div class="ls-vcard__body">
+        <p class="ls-vcard__name">{{ $vehicle->name }}</p>
+        <p class="ls-vcard__meta">{{ trim($vehicle->brand.' '.$vehicle->model) }}@if ($vehicle->year) &middot; {{ $vehicle->year }}@endif</p>
 
-        {{-- Seats / Luggage --}}
-        <div class="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-luxury-muted">
-            <div class="flex items-center justify-center gap-1.5 rounded-lg bg-luxury-graphite py-2">
-                <x-icon name="users" class="h-3.5 w-3.5" />
-                <span class="font-semibold text-luxury-white">{{ $vehicle->seats }}</span> {{ __('Seats') }}
-            </div>
-            <div class="flex items-center justify-center gap-1.5 rounded-lg bg-luxury-graphite py-2">
-                <x-icon name="briefcase" class="h-3.5 w-3.5" />
-                <span class="font-semibold text-luxury-white">{{ $vehicle->luggage }}</span> {{ __('Bags') }}
-            </div>
+        <div class="ls-vcard__specs">
+            <span class="ls-spec"><x-icon name="users" class="h-4 w-4 text-luxury-gold" /><strong>{{ $vehicle->seats }}</strong> {{ __('Seats') }}</span>
+            <span class="ls-spec"><x-icon name="briefcase" class="h-4 w-4 text-luxury-gold" /><strong>{{ $vehicle->luggage }}</strong> {{ __('Bags') }}</span>
         </div>
 
-        {{-- Features --}}
         @if (! empty($vehicle->feature_list))
-            <div class="mt-3 flex flex-wrap gap-1.5">
-                @foreach ($vehicle->feature_list as $feature)
-                    <span class="rounded-full bg-luxury-graphite px-2.5 py-1 text-[11px] text-luxury-muted">{{ $feature }}</span>
+            <div class="ls-vcard__features">
+                @foreach (array_slice($vehicle->feature_list, 0, 4) as $feature)
+                    <span>{{ $feature }}</span>
                 @endforeach
             </div>
         @endif
 
         {{-- Pricing --}}
-        <div class="mt-4 flex items-center justify-between border-t border-luxury-border pt-4">
+        <div class="ls-vcard__foot">
             <div>
-                <p class="text-[11px] uppercase tracking-wide text-luxury-muted">{{ __('Starting from') }}</p>
-                <p class="text-lg font-semibold text-luxury-gold">{{ currency($pricingRule->base_fare) }}</p>
+                <p class="ls-vcard__price-label">{{ __('Starting from') }}</p>
+                <p class="ls-vcard__price">{{ currency($pricingRule->base_fare) }}</p>
             </div>
 
             @if ($whatsappEnabled)
@@ -164,7 +156,7 @@
                     $waDigits = preg_replace('/\D/', '', $bookingSettings->whatsapp_number);
                 @endphp
                 <a href="https://wa.me/{{ $waDigits }}?text={{ urlencode($waMessage) }}" target="_blank" rel="noopener"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-luxury-gold px-4 py-2.5 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light active:scale-[0.98]">
+                    class="ls-btn ls-btn--primary ls-btn--sm">
                     <x-icon name="chat" class="h-4 w-4" />
                     {{ __('Book') }}
                 </a>
@@ -173,7 +165,7 @@
                      and pre-selects this vehicle's category via a shared browser event. --}}
                 <a href="#booking-widget"
                     @click="window.dispatchEvent(new CustomEvent('select-vehicle-category', { detail: '{{ $vehicle->vehicle_category_id }}' }))"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-luxury-gold px-4 py-2.5 text-sm font-semibold text-luxury-black transition hover:bg-luxury-gold-light active:scale-[0.98]">
+                    class="ls-btn ls-btn--primary ls-btn--sm">
                     <x-icon name="calendar" class="h-4 w-4" />
                     {{ __('Book') }}
                 </a>

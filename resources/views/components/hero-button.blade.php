@@ -63,18 +63,19 @@
     // min-width keeps ordinary 1-2 word labels the same size regardless of
     // each other; only a genuinely long label (like a raw phone number)
     // grows past it, without shrinking its neighbors.
+    // Visual styles live in resources/css/limo-theme.css (.ls-hero-btn*).
     $sizeClass = match ($size) {
-        'nav' => 'h-10 shrink-0 gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-sm font-medium sm:px-3',
-        'compact' => 'min-w-[8rem] gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-xs font-semibold sm:min-w-[9.5rem] sm:px-6 sm:py-3 sm:text-sm',
-        default => 'min-w-[9.5rem] gap-1.5 whitespace-nowrap rounded-lg px-4 py-3 text-xs font-semibold sm:min-w-[11rem] sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm',
+        'nav' => 'ls-hero-btn ls-hero-btn--nav',
+        'compact' => 'ls-hero-btn ls-hero-btn--compact',
+        default => 'ls-hero-btn ls-hero-btn--full',
     };
 
     $colorClass = match (true) {
-        $size === 'nav' && $isPrimary => 'bg-luxury-gold text-luxury-black transition hover:bg-luxury-gold-light active:scale-[0.98]',
-        $size === 'nav' && $kind === 'price' => 'border border-luxury-gold/40 text-luxury-gold transition hover:bg-luxury-gold/10',
-        $size === 'nav' => 'text-luxury-muted transition hover:bg-luxury-graphite hover:text-luxury-white',
-        $isPrimary => 'bg-luxury-gold text-luxury-black transition hover:bg-luxury-gold-light active:scale-[0.98]',
-        default => 'border border-luxury-white/30 bg-white/5 text-luxury-white backdrop-blur transition hover:border-luxury-white/60 hover:bg-white/10',
+        $size === 'nav' && $isPrimary => 'ls-hero-btn--primary',
+        $size === 'nav' && $kind === 'price' => 'ls-hero-btn--nav-outline',
+        $size === 'nav' => 'ls-hero-btn--nav-plain',
+        $isPrimary, $kind === 'price' => 'ls-hero-btn--primary',
+        default => 'ls-hero-btn--secondary',
     };
 
     $classes = $visibilityClass.' items-center justify-center '.$sizeClass.' '.$colorClass;

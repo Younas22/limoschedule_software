@@ -31,48 +31,73 @@
         ->map(fn ($slug) => ['slug' => $slug, 'label' => \App\Models\Page::PAGES[$slug]]);
 @endphp
 
-<footer class="border-t border-luxury-border bg-luxury-charcoal pb-20 lg:pb-0">
-    <div class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+{{-- Always-dark footer (theme-dark-scope) — styles in resources/css/limo-theme.css (.ls-footer*). --}}
+<footer class="ls-footer theme-dark-scope">
+    <div class="ls-container">
+        {{-- Quick booking call-to-action strip --}}
+        <div class="ls-footer__cta">
+            <div>
+                <p class="ls-footer__cta-title">{{ __('Ready when you are.') }} <span class="ls-accent">{{ __('Book a ride in 60 seconds.') }}</span></p>
+                <p class="mt-1 text-sm">{{ __('Fixed prices, professional chauffeurs and 24/7 support.') }}</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+                <a href="{{ route('pages.home') }}#booking-widget" class="ls-btn ls-btn--primary">
+                    <x-icon name="calendar" class="h-4 w-4" />
+                    {{ __('Book Now') }}
+                </a>
+                @if (setting('phone'))
+                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('phone')) }}" class="ls-btn ls-btn--outline">
+                        <x-icon name="phone" class="h-4 w-4" />
+                        {{ setting('phone') }}
+                    </a>
+                @endif
+            </div>
+        </div>
+
+        <div class="ls-footer__grid">
+            {{-- Brand --}}
+            <div class="ls-footer__brand">
+                <a href="{{ route('pages.home') }}" class="inline-block">
+                    @if (setting('logo_url'))
+                        <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}">
+                    @else
+                        <span class="text-xl font-extrabold text-luxury-white">{{ setting('company_name', config('app.name')) }}</span>
+                    @endif
+                </a>
+                <p class="ls-footer__about">{{ setting('tagline') ?: __('Premium chauffeur and limousine service — airport transfers, corporate travel and special events.') }}</p>
+
+                @if (array_filter($socialLinks))
+                    <div class="ls-socials">
+                        @foreach ($socialLinks as $platform => $url)
+                            @continue(! $url)
+                            <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($platform) }}">
+                                <x-social-icon :name="$platform" class="h-4 w-4" />
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
             {{-- Quick links --}}
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-luxury-white">{{ __('Quick Links') }}</p>
-                <span class="mt-2 block h-0.5 w-8 rounded-full bg-luxury-gold"></span>
-                <ul class="mt-4 space-y-2.5">
+                <p class="ls-footer__title">{{ __('Quick Links') }}</p>
+                <ul class="ls-footer__links">
                     @foreach (\App\Models\Page::PAGES as $slug => $label)
                         @continue(! isset($navPages[$slug]))
                         @continue(in_array($slug, \App\Models\Page::LEGAL_PAGES, true) || in_array($slug, \App\Models\Page::SERVICE_PAGES, true))
-                        <li>
-                            <a href="{{ $slug === 'home' ? route('pages.home') : route('pages.show', $slug) }}"
-                                class="group flex items-center gap-1.5 text-sm text-luxury-muted transition hover:text-luxury-gold">
-                                <x-icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-luxury-gold/60 transition-transform duration-200 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-                                <span>{{ __($label) }}</span>
-                            </a>
-                        </li>
+                        <li><a href="{{ $slug === 'home' ? route('pages.home') : route('pages.show', $slug) }}">{{ __($label) }}</a></li>
                     @endforeach
-                    <li>
-                        <a href="{{ route('blog.index') }}" class="group flex items-center gap-1.5 text-sm text-luxury-muted transition hover:text-luxury-gold">
-                            <x-icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-luxury-gold/60 transition-transform duration-200 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-                            <span>{{ __('Blog') }}</span>
-                        </a>
-                    </li>
+                    <li><a href="{{ route('blog.index') }}">{{ __('Blog') }}</a></li>
                 </ul>
             </div>
 
-            {{-- Services — mirrors the header's Services mega-menu list --}}
+            {{-- Services --}}
             @if ($footerServiceLinks->isNotEmpty())
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-luxury-white">{{ __('Services') }}</p>
-                    <span class="mt-2 block h-0.5 w-8 rounded-full bg-luxury-gold"></span>
-                    <ul class="mt-4 space-y-2.5">
+                    <p class="ls-footer__title">{{ __('Services') }}</p>
+                    <ul class="ls-footer__links">
                         @foreach ($footerServiceLinks as $service)
-                            <li>
-                                <a href="{{ route('pages.show', $service['slug']) }}"
-                                    class="group flex items-center gap-1.5 text-sm text-luxury-muted transition hover:text-luxury-gold">
-                                    <x-icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-luxury-gold/60 transition-transform duration-200 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-                                    <span>{{ __($service['label']) }}</span>
-                                </a>
-                            </li>
+                            <li><a href="{{ route('pages.show', $service['slug']) }}">{{ __($service['label']) }}</a></li>
                         @endforeach
                     </ul>
                 </div>
@@ -80,142 +105,70 @@
 
             {{-- Legal --}}
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-luxury-white">{{ __('Legal') }}</p>
-                <span class="mt-2 block h-0.5 w-8 rounded-full bg-luxury-gold"></span>
-                <ul class="mt-4 space-y-2.5">
+                <p class="ls-footer__title">{{ __('Legal') }}</p>
+                <ul class="ls-footer__links">
                     @foreach (\App\Models\Page::LEGAL_PAGES as $slug)
                         @continue(! isset($navPages[$slug]))
-                        <li>
-                            <a href="{{ route('pages.show', $slug) }}" class="group flex items-center gap-1.5 text-sm text-luxury-muted transition hover:text-luxury-gold">
-                                <x-icon name="chevron-right" class="h-3.5 w-3.5 shrink-0 text-luxury-gold/60 transition-transform duration-200 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-                                <span>{{ __(\App\Models\Page::PAGES[$slug]) }}</span>
-                            </a>
-                        </li>
+                        <li><a href="{{ route('pages.show', $slug) }}">{{ __(\App\Models\Page::PAGES[$slug]) }}</a></li>
                     @endforeach
                 </ul>
             </div>
 
             {{-- Contact --}}
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-luxury-white">{{ __('Contact') }}</p>
-                <span class="mt-2 block h-0.5 w-8 rounded-full bg-luxury-gold"></span>
-                <ul class="mt-4 space-y-3">
+                <p class="ls-footer__title">{{ __('Contact') }}</p>
+                <div class="ls-footer__contact">
                     @if (setting('address'))
-                        <li>
-                            @if (setting('google_maps_embed_url'))
-                                <a href="{{ setting('google_maps_embed_url') }}" target="_blank" rel="noopener" class="group flex items-start gap-3">
-                            @else
-                                <div class="flex items-start gap-3">
-                            @endif
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-luxury-border bg-luxury-graphite/60 text-luxury-muted transition group-hover:border-luxury-gold/40 group-hover:text-luxury-gold">
-                                    <x-icon name="map-pin" class="h-4 w-4" />
-                                </span>
-                                <span class="pt-2 text-sm leading-snug text-luxury-muted transition group-hover:text-luxury-gold">{{ setting('address') }}</span>
-                            @if (setting('google_maps_embed_url'))
-                                </a>
-                            @else
-                                </div>
-                            @endif
-                        </li>
+                        @if (setting('google_maps_embed_url'))
+                            <a href="{{ setting('google_maps_embed_url') }}" target="_blank" rel="noopener">
+                        @else
+                            <div>
+                        @endif
+                            <span class="ls-footer__contact-icon"><x-icon name="map-pin" class="h-4 w-4" /></span>
+                            <span class="pt-2">{{ setting('address') }}</span>
+                        @if (setting('google_maps_embed_url'))
+                            </a>
+                        @else
+                            </div>
+                        @endif
                     @endif
                     @if (setting('phone'))
-                        <li>
-                            <a href="tel:{{ setting('phone') }}" class="group flex items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-luxury-border bg-luxury-graphite/60 text-luxury-muted transition group-hover:border-luxury-gold/40 group-hover:text-luxury-gold">
-                                    <x-icon name="phone" class="h-4 w-4" />
-                                </span>
-                                <span class="min-w-0 truncate text-sm text-luxury-muted transition group-hover:text-luxury-gold">{{ setting('phone') }}</span>
-                            </a>
-                        </li>
+                        <a href="tel:{{ setting('phone') }}">
+                            <span class="ls-footer__contact-icon"><x-icon name="phone" class="h-4 w-4" /></span>
+                            <span class="min-w-0 truncate pt-2">{{ setting('phone') }}</span>
+                        </a>
                     @endif
                     @if (setting('whatsapp'))
-                        <li>
-                            <a href="https://wa.me/{{ preg_replace('/\D+/', '', setting('whatsapp')) }}?text={{ rawurlencode(__("Hi! I'd like to inquire about booking a ride.")) }}" target="_blank" rel="noopener" class="group flex items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-luxury-border bg-luxury-graphite/60 text-[#25D366] transition group-hover:border-[#25D366]/50 group-hover:bg-[#25D366]/10">
-                                    <x-whatsapp-icon class="h-4 w-4" />
-                                </span>
-                                <span class="min-w-0 truncate text-sm text-luxury-muted transition group-hover:text-luxury-white">{{ setting('whatsapp') }}</span>
-                            </a>
-                        </li>
+                        <a href="https://wa.me/{{ preg_replace('/\D+/', '', setting('whatsapp')) }}?text={{ rawurlencode(__("Hi! I'd like to inquire about booking a ride.")) }}" target="_blank" rel="noopener">
+                            <span class="ls-footer__contact-icon ls-footer__contact-icon--wa"><x-whatsapp-icon class="h-4 w-4" /></span>
+                            <span class="min-w-0 truncate pt-2">{{ setting('whatsapp') }}</span>
+                        </a>
                     @endif
                     @if (setting('email'))
-                        <li>
-                            <a href="mailto:{{ setting('email') }}" class="group flex items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-luxury-border bg-luxury-graphite/60 text-luxury-muted transition group-hover:border-luxury-gold/40 group-hover:text-luxury-gold">
-                                    <x-icon name="mail" class="h-4 w-4" />
-                                </span>
-                                {{-- The Contact column now spans 2 grid tracks (see the
-                                     wrapper above) specifically so this fits on one line;
-                                     truncate is just a safety net for an unusually long address. --}}
-                                <span class="min-w-0 truncate text-sm text-luxury-muted transition group-hover:text-luxury-gold">{{ setting('email') }}</span>
-                            </a>
-                        </li>
+                        <a href="mailto:{{ setting('email') }}">
+                            <span class="ls-footer__contact-icon"><x-icon name="mail" class="h-4 w-4" /></span>
+                            <span class="min-w-0 truncate pt-2">{{ setting('email') }}</span>
+                        </a>
                     @endif
-                </ul>
-            </div>
-        </div>
-
-        {{-- Social links — moved out of the (now removed) brand column into
-             their own centered row, so they still appear once, just lower
-             on the page. --}}
-        @if (array_filter($socialLinks))
-            <div class="mt-10 flex items-center justify-center gap-3 border-t border-luxury-border pt-8">
-                @foreach ($socialLinks as $platform => $url)
-                    @continue(! $url)
-                    <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($platform) }}"
-                        class="flex h-10 w-10 items-center justify-center rounded-lg border border-luxury-border bg-luxury-graphite/60 text-luxury-muted transition hover:border-luxury-gold/40 hover:bg-luxury-gold/10 hover:text-luxury-gold">
-                        <x-social-icon :name="$platform" class="h-4 w-4" />
-                    </a>
-                @endforeach
-            </div>
-        @endif
-
-        {{-- Trust strip — fixed, brief-specified copy rather than admin
-             content: there is no existing "footer trust badges" data
-             source, and the PageSection "Trust Badges" type built for
-             homepage use doesn't fit a global, every-page component. --}}
-        <div class="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-luxury-border bg-luxury-border sm:grid-cols-2 lg:grid-cols-4">
-            @foreach ([
-                ['icon' => 'shield', 'title' => __('Safe & Reliable'), 'body' => __('Your safety is our top priority.')],
-                ['icon' => 'clock', 'title' => __('On-Time Service'), 'body' => __('Punctual pickups and timely arrivals.')],
-                ['icon' => 'users', 'title' => __('Professional Drivers'), 'body' => __('Experienced and courteous drivers.')],
-                ['icon' => 'chat', 'title' => __('24/7 Support'), 'body' => __("We're here whenever you need us.")],
-            ] as $trust)
-                <div class="flex items-start gap-3 bg-luxury-graphite/60 p-5">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-luxury-gold/10 text-luxury-gold">
-                        <x-icon :name="$trust['icon']" class="h-5 w-5" />
-                    </span>
-                    <div class="min-w-0">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-luxury-white">{{ $trust['title'] }}</p>
-                        <p class="mt-1 text-xs leading-snug text-luxury-muted">{{ $trust['body'] }}</p>
-                    </div>
                 </div>
-            @endforeach
+            </div>
         </div>
 
-        {{-- Bottom bar --}}
-        <div class="mt-10 grid grid-cols-1 items-center gap-4 border-t border-luxury-border py-6 sm:grid-cols-3">
-            <p class="text-center text-xs text-luxury-muted sm:text-start">
-                &copy; {{ now()->year }} {{ setting('company_name', config('app.name')) }}. {{ __('All rights reserved.') }}
-            </p>
-
-            <p class="text-center text-xs text-luxury-muted">
-                {{ __('Powered by') }} <a href="https://limoschedule.com/" target="_blank" rel="noopener" class="font-semibold text-luxury-gold transition hover:text-luxury-gold-light">LimoSchedule</a>
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:justify-end">
+        <div class="ls-footer__bottom">
+            <p>&copy; {{ now()->year }} {{ setting('company_name', config('app.name')) }}. {{ __('All rights reserved.') }}</p>
+            <p>{{ __('Powered by') }} <a href="https://limoschedule.com/" target="_blank" rel="noopener">LimoSchedule</a></p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
                 @if ($currentCurrency && $activeCurrencies->count() > 1)
                     <div x-data="{ open: false }" class="relative">
-                        <button type="button" @click="open = !open" @click.outside="open = false"
-                            class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-luxury-border px-3 py-2 text-xs text-luxury-muted">
+                        <button type="button" @click="open = !open" @click.outside="open = false" class="ls-footer__switch">
                             <span class="fi fi-{{ $currentCurrency->flag_country_code }} rounded-sm"></span>
                             <span class="font-semibold">{{ $currentCurrency->symbol }}</span> {{ $currentCurrency->code }}
                         </button>
-                        <div x-show="open" x-cloak x-transition class="absolute end-0 bottom-full z-40 mb-2 w-44 overflow-hidden rounded-xl border border-luxury-border bg-luxury-graphite shadow-xl">
+                        <div x-show="open" x-cloak x-transition class="ls-dropdown bottom-full mb-2 !mt-0 !w-44">
                             @foreach ($activeCurrencies as $currencyOption)
                                 <form method="POST" action="{{ route('currency.switch', $currencyOption->code) }}">
                                     @csrf
-                                    <button type="submit" class="flex w-full cursor-pointer items-center gap-2 px-3.5 py-2.5 text-start text-xs {{ $currencyOption->code === $currentCurrency->code ? 'text-luxury-gold' : 'text-luxury-muted' }}">
+                                    <button type="submit" class="flex w-full items-center gap-2 px-3.5 py-2.5 text-start text-xs hover:bg-luxury-graphite {{ $currencyOption->code === $currentCurrency->code ? 'text-luxury-gold' : 'text-luxury-muted' }}">
                                         <span class="fi fi-{{ $currencyOption->flag_country_code }} shrink-0 rounded-sm"></span>
                                         {{ $currencyOption->symbol }} {{ $currencyOption->code }}
                                     </button>
@@ -227,8 +180,7 @@
 
                 @if ($currentLanguage && $activeLanguages->count() > 1)
                     <div x-data="{ open: false }" class="relative">
-                        <button type="button" @click="open = !open" @click.outside="open = false"
-                            class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-luxury-border px-3 py-2 text-xs text-luxury-muted">
+                        <button type="button" @click="open = !open" @click.outside="open = false" class="ls-footer__switch">
                             @if ($currentLanguage->flag_url)
                                 <img src="{{ $currentLanguage->flag_url }}" alt="" class="h-3.5 w-3.5 shrink-0 rounded-sm object-cover">
                             @elseif ($currentLanguage->flag_country_code)
@@ -236,11 +188,11 @@
                             @endif
                             {{ $currentLanguage->native_name }}
                         </button>
-                        <div x-show="open" x-cloak x-transition class="absolute end-0 bottom-full z-40 mb-2 w-44 overflow-hidden rounded-xl border border-luxury-border bg-luxury-graphite shadow-xl">
+                        <div x-show="open" x-cloak x-transition class="ls-dropdown bottom-full mb-2 !mt-0 !w-44">
                             @foreach ($activeLanguages as $language)
                                 <form method="POST" action="{{ route('locale.switch', $language->code) }}">
                                     @csrf
-                                    <button type="submit" class="flex w-full cursor-pointer items-center gap-2 px-3.5 py-2.5 text-start text-xs {{ $language->code === $currentLanguage->code ? 'text-luxury-gold' : 'text-luxury-muted' }}">
+                                    <button type="submit" class="flex w-full items-center gap-2 px-3.5 py-2.5 text-start text-xs hover:bg-luxury-graphite {{ $language->code === $currentLanguage->code ? 'text-luxury-gold' : 'text-luxury-muted' }}">
                                         @if ($language->flag_url)
                                             <img src="{{ $language->flag_url }}" alt="" class="h-3.5 w-3.5 shrink-0 rounded-sm object-cover">
                                         @elseif ($language->flag_country_code)

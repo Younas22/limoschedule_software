@@ -2,7 +2,7 @@
 
 <section class="ls-section">
     <div class="ls-container">
-        <x-section-head :eyebrow="__('Why us')" :heading="$section->heading" :subheading="$section->subheading" />
+        <x-section-head :eyebrow="$section->eyebrow ?: (str_contains(strtolower((string) $section->heading), 'service') ? __('What we offer') : __('Why us'))" :heading="$section->heading" :subheading="$section->subheading" />
 
         <div class="ls-section-body ls-grid-3" x-data="{ armed: false, visible: false }" x-init="armed = true" x-intersect.once="visible = true">
             @foreach ($section->items as $item)

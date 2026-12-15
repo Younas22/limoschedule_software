@@ -4,9 +4,9 @@
             <h2 class="la-pagehead__title">{{ __('Cancelled Trips') }}</h2>
             <p class="la-pagehead__sub">{{ __('Cancellation reasons and refund status for your cancelled rides.') }}</p>
         </div>
-        <a href="{{ route(\'customer.bookings.create\') }}" class="la-btn la-btn--primary">
+        <a href="{{ route('customer.bookings.create') }}" class="la-btn la-btn--primary">
             <x-icon name="plus" class="h-4 w-4" />
-            {{ __(\'Book a Ride\') }}
+            {{ __('Book a Ride') }}
         </a>
     </div>
 

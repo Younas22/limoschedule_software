@@ -4,9 +4,9 @@
             <h2 class="la-pagehead__title">{{ __('Upcoming Trips') }}</h2>
             <p class="la-pagehead__sub">{{ __('Your scheduled rides, driver, and vehicle details.') }}</p>
         </div>
-        <a href="{{ route(\'customer.bookings.create\') }}" class="la-btn la-btn--primary">
+        <a href="{{ route('customer.bookings.create') }}" class="la-btn la-btn--primary">
             <x-icon name="plus" class="h-4 w-4" />
-            {{ __(\'Book a Ride\') }}
+            {{ __('Book a Ride') }}
         </a>
     </div>
 

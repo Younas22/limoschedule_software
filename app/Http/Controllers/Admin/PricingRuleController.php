@@ -99,8 +99,14 @@ class PricingRuleController extends Controller
         ]);
 
         $data['weekend_days'] = $data['weekend_days'] ?? [];
-        $data['return_free_km'] = $data['return_free_km'] ?? 0;
-        $data['return_km_fare'] = $data['return_km_fare'] ?? 0;
+        // Until the migration has run on this server, skip the new columns so
+        // saving the rest of the pricing form keeps working.
+        if (\Illuminate\Support\Facades\Schema::hasColumn('pricing_rules', 'return_km_fare')) {
+            $data['return_free_km'] = $data['return_free_km'] ?? 0;
+            $data['return_km_fare'] = $data['return_km_fare'] ?? 0;
+        } else {
+            unset($data['return_free_km'], $data['return_km_fare']);
+        }
 
         return $data;
     }

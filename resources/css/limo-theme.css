@@ -385,7 +385,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: color-mix(in srgb, var(--color-luxury-charcoal) 84%, transparent);
+    background: color-mix(in srgb, var(--color-luxury-charcoal) 94%, transparent);
     backdrop-filter: saturate(1.6) blur(18px);
     -webkit-backdrop-filter: saturate(1.6) blur(18px);
     border-bottom: 1px solid color-mix(in srgb, var(--color-luxury-border) 70%, transparent);
@@ -881,7 +881,14 @@ body {
     .ls-hero__trust-item strong { font-size: 1.6rem; }
 }
 
-.ls-hero__trust-item span {
+.ls-hero__trust-item strong .ls-accent {
+    display: inline;
+    margin-inline-start: 0.15rem;
+    font-size: 0.8em;
+    color: var(--color-luxury-gold);
+}
+
+.ls-hero__trust-item > span {
     display: block;
     margin-top: 0.15rem;
     font-size: 0.75rem;
@@ -1016,9 +1023,9 @@ body {
 
 .ls-trip-tab {
     flex: 1 1 auto;
-    padding: 0.55rem 0.85rem;
+    padding: 0.55rem 0.6rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--color-luxury-muted);
     white-space: nowrap;
@@ -1177,7 +1184,7 @@ body {
     gap: 0.85rem;
 }
 
-@container (min-width: 520px) {
+@container (min-width: 400px) {
     .ls-booking__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

@@ -105,7 +105,11 @@
         {{-- Logo --}}
         <a href="{{ route('pages.home') }}" class="flex min-w-0 shrink items-center">
             @if (setting('logo_url'))
-                <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}" class="h-7 w-auto max-w-[150px] object-contain sm:h-9 sm:max-w-[220px]">
+                {{-- Light-background variant (Settings → Dark Logo) swaps in when the visitor picks light mode. --}}
+                <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}" class="{{ setting('logo_dark_url') ? 'ls-logo-on-dark' : '' }} h-7 w-auto max-w-[150px] object-contain sm:h-9 sm:max-w-[220px]">
+                @if (setting('logo_dark_url'))
+                    <img src="{{ setting('logo_dark_url') }}" alt="{{ setting('company_name') }}" class="ls-logo-on-light h-7 w-auto max-w-[150px] object-contain sm:h-9 sm:max-w-[220px]">
+                @endif
             @else
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-luxury-gold text-sm font-bold text-luxury-black">
                     {{ strtoupper(substr(setting('company_name', 'Limo Schedule'), 0, 1)) }}

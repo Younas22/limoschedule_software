@@ -2837,3 +2837,10 @@ a.ls-info-card:hover { border-color: var(--color-luxury-gold); }
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--color-luxury-gold) 50%, transparent) transparent;
 }
+
+/* Header logo: light-mode variant (uses Settings → Dark Logo when uploaded) */
+.ls-logo-on-light { display: none; }
+
+:root[data-theme='light'] .ls-header .ls-logo-on-light { display: block; }
+
+:root[data-theme='light'] .ls-header .ls-logo-on-dark { display: none; }

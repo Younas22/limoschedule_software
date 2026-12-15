@@ -1076,3 +1076,96 @@ a.la-row:hover { background: var(--la-surface-2); }
     background: var(--la-surface);
     box-shadow: var(--la-shadow-lg);
 }
+
+@media (max-width: 639px) {
+    .la-stat { flex-direction: column-reverse; gap: 0.6rem; padding: 1rem; }
+    .la-stat__icon { width: 2.1rem; height: 2.1rem; }
+    .la-stat__value { font-size: 1.45rem; }
+    .la-pagehead__title { font-size: 1.35rem; }
+}
+
+/* Booking lifecycle stepper */
+.la-steps {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.la-steps__item {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 5.5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+}
+
+.la-steps__item::before {
+    content: '';
+    position: absolute;
+    top: 0.9rem;
+    inset-inline-end: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--la-line);
+}
+
+.la-steps__item:first-child::before { display: none; }
+
+.la-steps__item.is-done::before,
+.la-steps__item.is-current::before { background: var(--color-luxury-gold); }
+
+.la-steps__dot {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 999px;
+    border: 2px solid var(--la-line);
+    background: var(--la-surface);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--color-luxury-muted);
+}
+
+.la-steps__item.is-done .la-steps__dot { border-color: var(--color-luxury-gold); background: var(--color-luxury-gold); color: var(--color-luxury-black); }
+
+.la-steps__item.is-current .la-steps__dot { border-color: var(--color-luxury-gold); color: var(--color-luxury-gold); box-shadow: 0 0 0 4px var(--la-gold-ring); }
+
+.la-steps__label { font-size: 0.75rem; font-weight: 700; color: var(--color-luxury-muted); }
+
+.la-steps__item.is-current .la-steps__label { color: var(--color-luxury-white); }
+
+/* Route (pickup → drop-off) */
+.la-route { position: relative; display: grid; gap: 1rem; }
+
+.la-route::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.45rem;
+    top: 0.9rem;
+    bottom: 0.9rem;
+    border-inline-start: 2px dashed var(--la-line);
+}
+
+.la-route__stop { position: relative; display: flex; gap: 0.9rem; }
+
+.la-route__dot {
+    position: relative;
+    z-index: 1;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 3px solid var(--color-luxury-gold);
+    background: var(--la-surface);
+}
+
+.la-route__dot--end { border-color: var(--color-luxury-white); border-radius: 0.25rem; }

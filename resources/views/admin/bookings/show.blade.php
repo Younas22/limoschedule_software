@@ -1,45 +1,80 @@
 <x-admin.layouts.app :title="__('Booking :number', ['number' => $booking->booking_number])">
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    @php
+        $flow = ['pending', 'confirmed', 'assigned', 'in_progress', 'completed'];
+        $flowIndex = array_search($booking->status, $flow, true);
+    @endphp
+
+    <div class="la-pagehead">
         <div>
-            <h2 class="text-2xl font-semibold text-luxury-white">{{ $booking->booking_number }}</h2>
-            <p class="mt-1 text-sm text-luxury-muted">{{ __('Booked on :date', ['date' => $booking->created_at->format('M d, Y H:i')]) }}</p>
+            <a href="{{ route('admin.bookings.index') }}" class="la-link inline-flex items-center gap-1"><x-icon name="chevron-left" class="h-3.5 w-3.5 rtl:rotate-180" />{{ __('All bookings') }}</a>
+            <h2 class="la-pagehead__title mt-2 flex flex-wrap items-center gap-3">
+                {{ $booking->booking_number }}
+                <x-admin.booking-status :status="$booking->status" />
+            </h2>
+            <p class="la-pagehead__sub">{{ $booking->type_label }} &middot; {{ __('Booked on :date', ['date' => $booking->created_at->format('M d, Y H:i')]) }}</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('booking.invoice', $booking->booking_number) }}" target="_blank" rel="noopener"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-luxury-border px-3 py-2 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
-                <x-icon name="eye" class="h-4 w-4" />
-                {{ __('View Invoice') }}
+            <a href="{{ route('booking.invoice', $booking->booking_number) }}" target="_blank" rel="noopener" class="la-btn la-btn--secondary">
+                <x-icon name="eye" class="h-4 w-4" />{{ __('View Invoice') }}
             </a>
-            <a href="{{ route('booking.invoice.download', $booking->booking_number) }}"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-luxury-border px-3 py-2 text-sm font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-gold">
-                <x-icon name="download" class="h-4 w-4" />
-                {{ __('Download PDF') }}
+            <a href="{{ route('booking.invoice.download', $booking->booking_number) }}" class="la-btn la-btn--secondary">
+                <x-icon name="download" class="h-4 w-4" />{{ __('PDF') }}
             </a>
             @permission('bookings.edit')
-                <a href="{{ route('admin.bookings.edit', $booking) }}">
-                    <x-admin.button type="button" variant="primary">{{ __('Edit Booking') }}</x-admin.button>
-                </a>
+                <a href="{{ route('admin.bookings.edit', $booking) }}" class="la-btn la-btn--primary"><x-icon name="pencil" class="h-4 w-4" />{{ __('Edit Booking') }}</a>
             @endpermission
-            <a href="{{ route('admin.bookings.index') }}" class="text-sm text-luxury-muted hover:text-luxury-white">&larr; {{ __('Back') }}</a>
         </div>
+    </div>
+
+    {{-- Progress: where this ride is in its lifecycle, with a one-click status change. --}}
+    <div class="la-card mb-6 p-4 sm:p-5">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center">
+            <ol class="la-steps flex-1">
+                @foreach ($flow as $i => $step)
+                    <li class="la-steps__item {{ $booking->status === 'cancelled' ? '' : ($flowIndex !== false && $i < $flowIndex ? 'is-done' : ($i === $flowIndex ? 'is-current' : '')) }}">
+                        <span class="la-steps__dot">{{ $i + 1 }}</span>
+                        <span class="la-steps__label">{{ __(\App\Models\Booking::STATUSES[$step]) }}</span>
+                    </li>
+                @endforeach
+            </ol>
+            @permission('bookings.edit')
+                <form method="POST" action="{{ route('admin.bookings.status', $booking) }}" class="flex items-center gap-2">
+                    @csrf
+                    <label for="quick-status" class="text-xs font-bold text-luxury-muted">{{ __('Change status') }}</label>
+                    <select id="quick-status" name="status" onchange="this.form.submit()" class="la-input !min-h-0 !w-auto !py-2">
+                        @foreach (\App\Models\Booking::STATUSES as $value => $label)
+                            <option value="{{ $value }}" @selected($booking->status === $value)>{{ __($label) }}</option>
+                        @endforeach
+                    </select>
+                </form>
+            @endpermission
+        </div>
+        @if ($booking->status === 'cancelled')
+            <p class="mt-3 text-sm font-semibold text-red-500">{{ __('This booking was cancelled.') }}</p>
+        @endif
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             <div class="rounded-2xl border border-luxury-border bg-luxury-charcoal p-6">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <span class="rounded-full px-2.5 py-1 text-xs font-medium capitalize
-                        {{ match ($booking->status) {
-                            'completed' => 'bg-emerald-500/10 text-emerald-400',
-                            'cancelled' => 'bg-red-500/10 text-red-400',
-                            'assigned' => 'bg-luxury-gold/10 text-luxury-gold',
-                            'in_progress' => 'bg-blue-500/10 text-blue-400',
-                            'confirmed' => 'bg-luxury-secondary/10 text-luxury-secondary',
-                            default => 'bg-luxury-slate text-luxury-muted',
-                        } }}">
-                        {{ $booking->status_label }}
-                    </span>
-                    <span class="text-xs text-luxury-muted">{{ $booking->type_label }}</span>
+                {{-- Route --}}
+                <div class="la-route">
+                    <div class="la-route__stop">
+                        <span class="la-route__dot"></span>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wide text-luxury-muted">{{ __('Pickup') }} &middot; {{ $booking->pickup_datetime->format('M d, Y — h:i A') }}</p>
+                            <p class="mt-0.5 text-sm font-bold text-luxury-white">{{ $booking->pickup_location }}</p>
+                        </div>
+                    </div>
+                    @if ($booking->dropoff_location)
+                        <div class="la-route__stop">
+                            <span class="la-route__dot la-route__dot--end"></span>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wide text-luxury-muted">{{ __('Drop-off') }}</p>
+                                <p class="mt-0.5 text-sm font-bold text-luxury-white">{{ $booking->dropoff_location }}</p>
+                            </div>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="mt-5 grid grid-cols-1 gap-4 border-t border-luxury-border pt-5 sm:grid-cols-2">

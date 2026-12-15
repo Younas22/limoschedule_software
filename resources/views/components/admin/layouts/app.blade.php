@@ -24,40 +24,35 @@
 
     @stack('styles')
 </head>
-<body class="min-h-screen bg-luxury-charcoal font-sans text-luxury-white antialiased">
-    <div x-data="{ sidebarOpen: false }" class="flex min-h-screen">
+<body class="min-h-screen font-sans antialiased">
+    {{-- Admin shell — styles in resources/css/limo-admin.css (.la-*). --}}
+    <div x-data="{ sidebarOpen: false }" class="la-app la-shell">
 
         {{-- Mobile overlay --}}
-        <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
-             class="fixed inset-0 z-30 bg-black/70 lg:hidden" x-transition.opacity></div>
+        <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="la-overlay" x-transition.opacity></div>
 
-        {{-- Sidebar --}}
-        <aside
-            :class="sidebarOpen ? 'translate-x-0' : '{{ $direction === 'rtl' ? 'translate-x-full' : '-translate-x-full' }} lg:translate-x-0'"
-            class="fixed inset-y-0 start-0 z-40 flex w-64 flex-col border-e border-luxury-border bg-luxury-charcoal transition-transform duration-300 ease-in-out lg:static lg:translate-x-0">
+        {{-- Sidebar (always dark) --}}
+        <aside :class="sidebarOpen ? 'translate-x-0' : '{{ $direction === 'rtl' ? 'translate-x-full' : '-translate-x-full' }}'"
+            class="la-sidebar theme-dark-scope" @keydown.escape.window="sidebarOpen = false">
             @include('admin.partials.sidebar')
         </aside>
 
-        {{-- Main column. min-w-0 matters here: a flex item's default
-             min-width is "auto" (its content's min-content size), not 0 —
-             without this, any page that ever renders a sufficiently wide
-             piece of content deep inside (e.g. one long, unbroken string
-             with no natural wrap point) forces this WHOLE column past its
-             own share of the flex row, overflowing the page horizontally
-             instead of just scrolling locally wherever that content lives. --}}
-        <div class="flex min-h-screen min-w-0 flex-1 flex-col">
+        {{-- Main column (min-w-0 keeps wide content from overflowing the page). --}}
+        <div class="la-main">
             @include('admin.partials.topbar')
 
-            <main class="flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-6">
+            <main class="la-content">
                 @if (session('status'))
-                    <div class="mb-6 rounded-lg border border-luxury-gold/30 bg-luxury-gold/10 px-4 py-3 text-sm text-luxury-gold">
-                        {{ session('status') }}
+                    <div class="la-alert la-alert--success" role="status">
+                        <x-icon name="check-circle" class="h-5 w-5 shrink-0" />
+                        <span>{{ session('status') }}</span>
                     </div>
                 @endif
 
                 @if (session('error'))
-                    <div class="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
-                        {{ session('error') }}
+                    <div class="la-alert la-alert--error" role="alert">
+                        <x-icon name="close" class="h-5 w-5 shrink-0" />
+                        <span>{{ session('error') }}</span>
                     </div>
                 @endif
 
@@ -67,7 +62,7 @@
             @include('admin.partials.footer')
         </div>
 
-        {{-- Sticky bottom navigation (mobile/tablet) --}}
+        {{-- Bottom navigation (mobile/tablet) --}}
         @include('admin.partials.bottom-nav')
     </div>
 

@@ -81,12 +81,14 @@ class SchemaBuilder
                 continue;
             }
 
-            $specs[] = [
-                '@type' => 'OpeningHoursSpecification',
-                'dayOfWeek' => 'https://schema.org/'.$days[$day],
-                'opens' => $hours['open'],
-                'closes' => $hours['close'],
-            ];
+            foreach ($hours['slots'] as $slot) {
+                $specs[] = [
+                    '@type' => 'OpeningHoursSpecification',
+                    'dayOfWeek' => 'https://schema.org/'.$days[$day],
+                    'opens' => $slot['open'],
+                    'closes' => $slot['close'],
+                ];
+            }
         }
 
         return $specs;

@@ -13,7 +13,9 @@
     RewriteRule ^(.*)$ public/$1 [L]
 
     # Everything else goes through the front controller at the project
-    # root (index.php, next to this file).
+    # root (index.php, next to this file), which boots Laravel with a
+    # corrected SCRIPT_NAME so the app is reachable without "/public/" in
+    # the URL — see index.php for why that correction is necessary.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^ index.php [L]

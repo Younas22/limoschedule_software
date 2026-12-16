@@ -39,4 +39,14 @@ return [
         'key' => env('GOOGLE_MAPS_API_KEY'),
     ],
 
+    // Flight tracking for airport pickups (https://aerodatabox.com).
+    // provider: rapidapi | apimarket | direct. "direct" uses base_url and
+    // auth_header as given, for AeroDataBox's own subscriptions.
+    'aerodatabox' => [
+        'key' => env('AERODATABOX_API_KEY'),
+        'provider' => env('AERODATABOX_PROVIDER', 'rapidapi'),
+        'base_url' => env('AERODATABOX_BASE_URL'),
+        'auth_header' => env('AERODATABOX_AUTH_HEADER'),
+    ],
+
 ];

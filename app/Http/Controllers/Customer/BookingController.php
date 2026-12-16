@@ -133,6 +133,8 @@ class BookingController extends Controller
 
         $booking->load(['vehicle.category', 'driver', 'review']);
 
+        app(\App\Services\FlightTrackingService::class)->refreshIfStale($booking);
+
         $dispatch = in_array($booking->status, ['confirmed', 'assigned'], true)
             ? $dispatchService->dispatchInfoFor($booking)
             : null;

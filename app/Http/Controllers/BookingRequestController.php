@@ -9,6 +9,7 @@ use App\Models\Driver;
 use App\Models\QuoteRequest;
 use App\Models\Vehicle;
 use App\Services\ApproachDistanceService;
+use App\Services\FlightTrackingService;
 use App\Services\BookingCreationService;
 use App\Services\BookingFareCalculator;
 use App\Services\GoogleMapsService;
@@ -82,6 +83,7 @@ class BookingRequestController extends Controller
             'passengers' => ['required', 'integer', 'min:1', 'max:20'],
             'luggage' => ['required', 'integer', 'min:0', 'max:20'],
             'coupon_code' => ['nullable', 'string', 'max:50'],
+            'flight_number' => ['nullable', 'string', 'max:12'],
         ]);
 
         $vehicle = Vehicle::where('vehicle_category_id', $data['vehicle_category_id'])
@@ -146,6 +148,7 @@ class BookingRequestController extends Controller
             'waiting_minutes' => 0,
             'has_toll' => false,
             'notes' => null,
+            'flight_number' => FlightTrackingService::normalizeNumber($data['flight_number'] ?? null),
             'status' => 'pending',
             'payment_status' => 'pending',
         ];

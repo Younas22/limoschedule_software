@@ -58,8 +58,108 @@
         </div>
     </div>
 
+    {{-- Flight tracking (AeroDataBox) --}}
+    <div class="mt-6 max-w-2xl" x-data="flightKeyForm('{{ route('admin.integrations.aerodatabox.test') }}', @js($flightProvider))">
+        <form method="POST" action="{{ route('admin.integrations.aerodatabox.update') }}" class="la-card la-section space-y-5">
+            @csrf
+            @method('PUT')
+            <div class="flex items-center justify-between gap-3">
+                <h3 class="text-sm font-semibold text-luxury-white">{{ __('Flight Tracking — AeroDataBox') }}</h3>
+                @if ($flightKeySet)
+                    <span class="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400">{{ __('Configured') }}</span>
+                @else
+                    <span class="rounded-full bg-luxury-slate px-2.5 py-1 text-[11px] font-medium text-luxury-muted">{{ __('Not set') }}</span>
+                @endif
+            </div>
+            <p class="text-xs text-luxury-muted">
+                {{ __('Live arrival status for airport pickups: delays, landing time, terminal, gate and baggage belt. It shows on the booking page for admins, the driver and the customer. The free AeroDataBox plan is enough to start — each flight is checked at most about once an hour, and only close to the pickup.') }}
+            </p>
+            <p class="text-xs text-luxury-muted">
+                <a href="https://aerodatabox.com/pricing" target="_blank" rel="noopener noreferrer" class="text-luxury-gold underline hover:no-underline">{{ __('Get a free AeroDataBox key') }}</a>
+                — {{ __('copy the API key from the marketplace you subscribed through.') }}
+            </p>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <x-admin.input-label for="aerodatabox_provider" value="{{ __('Subscribed through') }}" />
+                    <select id="aerodatabox_provider" name="aerodatabox_provider" x-model="provider" class="la-input">
+                        <option value="rapidapi">RapidAPI</option>
+                        <option value="apimarket">API.Market</option>
+                        <option value="direct">{{ __('AeroDataBox direct') }}</option>
+                    </select>
+                </div>
+                <div>
+                    <x-admin.input-label for="aerodatabox_api_key" value="{{ __('API Key') }}" />
+                    <x-admin.text-input id="aerodatabox_api_key" name="aerodatabox_api_key" type="password" x-model="key" autocomplete="off"
+                        placeholder="{{ $flightKeyMasked ?: __('Paste your key') }}" />
+                    <p class="mt-1 text-xs text-luxury-muted">{{ __('Leave blank to keep the saved key.') }}</p>
+                </div>
+            </div>
+
+            <div x-show="provider === 'direct'" x-cloak class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <x-admin.input-label for="aerodatabox_base_url" value="{{ __('API base URL') }}" />
+                    <x-admin.text-input id="aerodatabox_base_url" name="aerodatabox_base_url" type="url" value="{{ old('aerodatabox_base_url', $flightBaseUrl) }}" placeholder="https://…" />
+                </div>
+                <div>
+                    <x-admin.input-label for="aerodatabox_auth_header" value="{{ __('Key header name') }}" />
+                    <x-admin.text-input id="aerodatabox_auth_header" name="aerodatabox_auth_header" type="text" value="{{ old('aerodatabox_auth_header', $flightAuthHeader) }}" placeholder="x-api-key" />
+                </div>
+                <p class="text-xs text-luxury-muted sm:col-span-2">{{ __('Copy both from your AeroDataBox dashboard.') }}</p>
+            </div>
+
+            @foreach (['aerodatabox_api_key', 'aerodatabox_provider', 'aerodatabox_base_url', 'aerodatabox_auth_header'] as $field)
+                <x-admin.input-error :messages="$errors->get($field)" />
+            @endforeach
+
+            <template x-if="result">
+                <p class="text-xs" :class="result.ok ? 'text-emerald-400' : 'text-red-400'" x-text="result.message"></p>
+            </template>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <x-admin.button type="button" variant="secondary" @click="test()" x-bind:disabled="testing">
+                    <span x-show="!testing">{{ __('Test Connection') }}</span>
+                    <span x-show="testing" x-cloak>{{ __('Testing…') }}</span>
+                </x-admin.button>
+                <x-admin.button type="submit" variant="primary">{{ __('Save') }}</x-admin.button>
+            </div>
+        </form>
+    </div>
+
     @push('scripts')
         <script>
+            function flightKeyForm(testUrl, provider) {
+                return {
+                    key: '',
+                    provider: provider || 'rapidapi',
+                    testing: false,
+                    result: null,
+
+                    async test() {
+                        this.testing = true;
+                        this.result = null;
+
+                        try {
+                            const response = await fetch(testUrl, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json',
+                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                                },
+                                body: JSON.stringify({ key: this.key, provider: this.provider }),
+                            });
+
+                            this.result = await response.json();
+                        } catch (e) {
+                            this.result = { ok: false, message: @js(__('Test request failed. Please check your connection and try again.')) };
+                        } finally {
+                            this.testing = false;
+                        }
+                    },
+                };
+            }
+
             function googleMapsKeyForm(maskedKey, testUrl) {
                 return {
                     key: '',

@@ -23,6 +23,7 @@ use App\Notifications\PaymentSuccessfulNotification;
 use App\Services\AdminBookingNotifier;
 use App\Services\BookingCreationService;
 use App\Services\DriverDispatchService;
+use App\Services\FlightTrackingService;
 use App\Services\PushNotificationService;
 use App\Services\WhatsAppBookingLinkGenerator;
 use Illuminate\Http\JsonResponse;
@@ -61,15 +62,29 @@ class BookingController extends Controller
         return view('admin.bookings.index', compact('bookings', 'whatsapp', 'statusCounts'));
     }
 
-    public function show(Booking $booking, DriverDispatchService $dispatchService): View
+    public function show(Booking $booking, DriverDispatchService $dispatchService, FlightTrackingService $flights): View
     {
         $booking->load(['customer', 'driver', 'vehicle.category', 'coupon']);
+
+        $flights->refreshIfStale($booking);
 
         $dispatch = ($booking->driver && in_array($booking->status, ['confirmed', 'assigned', 'in_progress'], true))
             ? $dispatchService->dispatchInfoFor($booking)
             : null;
 
         return view('admin.bookings.show', compact('booking', 'dispatch'));
+    }
+
+    /** Re-checks the flight with AeroDataBox right now (skips the cache). */
+    public function refreshFlight(Booking $booking, FlightTrackingService $flights): RedirectResponse
+    {
+        if (! $flights->isConfigured()) {
+            return back()->with('error', 'Add your AeroDataBox API key in Integrations to track flights.');
+        }
+
+        $info = $flights->refresh($booking, force: true);
+
+        return back()->with($info ? 'status' : 'error', $info ? 'Flight status updated.' : 'AeroDataBox has no data for this flight on the pickup date.');
     }
 
     public function create(): View|RedirectResponse
@@ -415,6 +430,7 @@ class BookingController extends Controller
             'luggage' => ['required', 'integer', 'min:0', 'max:60'],
             'waiting_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
             'notes' => ['nullable', 'string', 'max:2000'],
+            'flight_number' => ['nullable', 'string', 'max:12'],
             'fare_amount' => ['required', 'numeric', 'min:0'],
         ]);
 
@@ -432,6 +448,8 @@ class BookingController extends Controller
             : null;
 
         $data['stops'] = collect($data['stops'] ?? [])->filter(fn ($stop) => filled($stop))->values()->all();
+
+        $data['flight_number'] = FlightTrackingService::normalizeNumber($data['flight_number'] ?? null);
 
         unset($data['pickup_date'], $data['pickup_time'], $data['return_date'], $data['return_time']);
 

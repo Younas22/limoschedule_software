@@ -56,6 +56,8 @@
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
+            <x-flight-status :booking="$booking" refreshable />
+
             <div class="la-card la-section">
                 {{-- Route --}}
                 <div class="la-route">

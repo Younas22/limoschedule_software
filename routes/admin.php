@@ -163,6 +163,7 @@ Route::middleware('admin.auth:admin')->group(function () use ($locationResource)
         Route::get('create', [BookingController::class, 'create'])->name('create')->middleware('permission:bookings.create');
         Route::post('/', [BookingController::class, 'store'])->name('store')->middleware('permission:bookings.create');
         Route::get('{booking}', [BookingController::class, 'show'])->name('show')->middleware('permission:bookings.view');
+        Route::post('{booking}/flight-refresh', [BookingController::class, 'refreshFlight'])->name('flight-refresh')->middleware('permission:bookings.view');
         Route::get('{booking}/edit', [BookingController::class, 'edit'])->name('edit')->middleware('permission:bookings.edit');
         Route::put('{booking}', [BookingController::class, 'update'])->name('update')->middleware('permission:bookings.edit');
         Route::delete('{booking}', [BookingController::class, 'destroy'])->name('destroy')->middleware('permission:bookings.delete');
@@ -215,6 +216,8 @@ Route::middleware('admin.auth:admin')->group(function () use ($locationResource)
 
     Route::prefix('integrations')->name('integrations.')->group(function () {
         Route::get('/', [IntegrationController::class, 'edit'])->name('edit')->middleware('permission:system.edit');
+        Route::post('aerodatabox/test', [IntegrationController::class, 'testAeroDataBox'])->name('aerodatabox.test')->middleware('permission:system.edit');
+        Route::put('aerodatabox', [IntegrationController::class, 'updateAeroDataBox'])->name('aerodatabox.update')->middleware('permission:system.delete');
         Route::post('google-maps/test', [IntegrationController::class, 'testGoogleMaps'])->name('google-maps.test')->middleware('permission:system.edit');
         Route::put('google-maps', [IntegrationController::class, 'updateGoogleMaps'])->name('google-maps.update')->middleware('permission:system.delete');
     });

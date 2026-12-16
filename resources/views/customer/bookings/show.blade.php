@@ -61,6 +61,8 @@
         </div>
 
         <div class="space-y-4">
+            <x-flight-status :booking="$booking" />
+
             @if ($dispatch)
                 <x-dispatch-card :booking="$booking" :dispatch="$dispatch" :poll-url="route('customer.bookings.dispatch', $booking)" />
             @endif

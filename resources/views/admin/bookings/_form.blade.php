@@ -244,9 +244,17 @@
                 </label>
             </div>
 
+            <div>
+                <x-admin.input-label for="flight_number" value="{{ __('Flight Number') }}" />
+                <x-admin.text-input id="flight_number" name="flight_number" type="text" maxlength="12" autocomplete="off"
+                    value="{{ old('flight_number', $booking?->flight_number) }}" placeholder="{{ __('e.g. EK202') }}" class="uppercase" />
+                <p class="mt-1 text-xs text-luxury-muted">{{ __('For airport pickups — the arrival is tracked live with AeroDataBox.') }}</p>
+                <x-admin.input-error :messages="$errors->get('flight_number')" />
+            </div>
+
             <div class="sm:col-span-2">
                 <x-admin.input-label for="notes" value="{{ __('Notes') }}" />
-                <textarea id="notes" name="notes" rows="3" placeholder="{{ __('Special instructions, flight number, etc.') }}"
+                <textarea id="notes" name="notes" rows="3" placeholder="{{ __('Special instructions, meet & greet sign, etc.') }}"
                     class="la-input">{{ old('notes', $booking?->notes) }}</textarea>
                 <x-admin.input-error :messages="$errors->get('notes')" />
             </div>

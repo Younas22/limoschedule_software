@@ -34,6 +34,8 @@ class BookingController extends Controller
 
         $booking->load(['vehicle.category', 'customer', 'review']);
 
+        app(\App\Services\FlightTrackingService::class)->refreshIfStale($booking);
+
         return view('driver.bookings.show', compact('booking'));
     }
 }

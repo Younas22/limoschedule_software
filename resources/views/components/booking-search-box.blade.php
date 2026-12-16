@@ -120,6 +120,7 @@
             name: {{ \Illuminate\Support\Js::from(old('name')) }},
             email: {{ \Illuminate\Support\Js::from(old('email')) }},
             phone: {{ \Illuminate\Support\Js::from(old('phone')) }},
+            flightNumber: {{ \Illuminate\Support\Js::from(old('flight_number')) }},
         },
     })"
     {{ $attributes->merge(['class' => 'ls-booking '.$class]) }}>
@@ -578,6 +579,18 @@
                     <input type="hidden" name="phone" :value="phoneNumber ? (dialCode + ' ' + phoneNumber) : ''">
                 </div>
             @endauth
+
+            {{-- Flight number — only for airport pickups; tracked live with AeroDataBox --}}
+            <div x-show="needsFlight()" x-cloak class="ls-span-all">
+                <label for="flight_number" class="ls-label">
+                    <x-icon name="plane" class="h-3 w-3" />
+                    {{ __('Flight Number') }} <span class="text-luxury-muted/60">({{ __('optional') }})</span>
+                </label>
+                <input type="text" id="flight_number" name="flight_number" x-model="flightNumber" maxlength="12" autocomplete="off"
+                    placeholder="{{ __('e.g. EK202') }}" class="ls-input uppercase" :disabled="! needsFlight()">
+                <p class="ls-flight-hint">{{ __('We track your flight, so your chauffeur waits even if it lands late.') }}</p>
+                <p class="mt-1 text-xs text-red-500 empty:hidden">{{ $errors->first('flight_number') }}</p>
+            </div>
         </div>
 
         {{-- Hidden fields populated by Google Places / the live quote --}}
@@ -818,6 +831,7 @@
             dialCode: config.defaultDialCode || '+1',
             dialSearch: '',
             phoneNumber: config.initial.phone || '',
+            flightNumber: config.initial.flightNumber || '',
             today: config.defaultDate,
 
             // UI state for the custom dropdowns.
@@ -1106,6 +1120,13 @@
 
             currentCategory() {
                 return this.categories.find((category) => category.id == this.vehicleCategory) || null;
+            },
+
+            // Show the flight number field for airport transfers, or when the
+            // pickup looks like an airport (Google names them "... Airport").
+            needsFlight() {
+                return this.type === 'airport_transfer'
+                    || /airport|aeropuerto|aéroport|flughafen|luchthaven|terminal|مطار/i.test(this.pickup || '');
             },
 
             dialCountry() {

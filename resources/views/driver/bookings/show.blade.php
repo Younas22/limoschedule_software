@@ -92,6 +92,8 @@
             </div>
 
             <div class="space-y-4">
+                <x-flight-status :booking="$booking" />
+
                 <div class="la-card la-section">
                     <div class="flex items-center gap-3">
                         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-luxury-gold/10 text-luxury-gold">

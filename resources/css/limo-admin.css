@@ -1401,3 +1401,66 @@ a.la-row:hover { background: var(--la-surface-2); }
 
 .la-password input::-ms-reveal,
 .la-password input::-ms-clear { display: none; }
+
+/* ------------------------------------------------------------------ */
+/* Flight status card (x-flight-status) — lf-*                         */
+/* ------------------------------------------------------------------ */
+
+.lf__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 0.8rem;
+    background: var(--la-gold-soft); color: var(--color-luxury-gold);
+}
+
+.lf__status {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.75rem;
+    border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    background: rgb(148 163 184 / 0.14); color: #cbd5e1;
+}
+
+.lf__pulse { width: 0.45rem; height: 0.45rem; border-radius: 999px; background: currentColor; }
+
+.lf__status--green { background: rgb(16 185 129 / 0.14); color: #34d399; }
+.lf__status--blue { background: rgb(59 130 246 / 0.14); color: #60a5fa; }
+.lf__status--blue .lf__pulse { animation: lf-pulse 1.6s ease-in-out infinite; }
+.lf__status--amber { background: rgb(245 158 11 / 0.14); color: #fbbf24; }
+.lf__status--red { background: rgb(239 68 68 / 0.14); color: #f87171; }
+
+:root[data-theme='light'] .lf__status { color: #475569; }
+:root[data-theme='light'] .lf__status--green { color: #047857; }
+:root[data-theme='light'] .lf__status--blue { color: #1d4ed8; }
+:root[data-theme='light'] .lf__status--amber { color: #b45309; }
+:root[data-theme='light'] .lf__status--red { color: #b91c1c; }
+
+@keyframes lf-pulse { 50% { opacity: 0.3; } }
+
+.lf__route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; }
+
+.lf__code { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--color-luxury-white); }
+
+.lf__city { margin-top: 0.3rem; font-size: 0.75rem; color: var(--color-luxury-muted); }
+
+.lf__path { display: flex; align-items: center; gap: 0.5rem; color: var(--color-luxury-gold); }
+
+.lf__path span { flex: 1; height: 0; border-top: 2px dashed var(--la-line); }
+
+.lf__path svg { rotate: 45deg; }
+
+[dir='rtl'] .lf__path svg { rotate: -135deg; }
+
+.lf__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.65rem; margin: 0; }
+
+.lf__grid > div { padding: 0.7rem 0.85rem; border-radius: 0.85rem; border: 1px solid var(--la-line); background: var(--la-surface-2); }
+
+.lf__grid dt { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-luxury-muted); }
+
+.lf__grid dd { margin: 0.25rem 0 0; font-size: 0.95rem; font-weight: 800; color: var(--color-luxury-white); }
+
+.lf__grid dd small { font-size: 0.7rem; font-weight: 600; color: var(--color-luxury-muted); }
+
+.lf__grid dd.text-luxury-gold { color: var(--color-luxury-gold); }
+
+.lf__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--la-line); font-size: 0.75rem; color: var(--color-luxury-muted); }
+
+/* Flight number field in the public booking card */
+.ls-flight-hint { margin-top: 0.3rem; font-size: 0.7rem; color: var(--color-luxury-muted); }

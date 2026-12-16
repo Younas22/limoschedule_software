@@ -98,6 +98,9 @@ class Booking extends Model
         'waiting_minutes',
         'has_toll',
         'notes',
+        'flight_number',
+        'flight_info',
+        'flight_checked_at',
         'fare_amount',
         'discount_amount',
         'fare_breakdown',
@@ -122,6 +125,8 @@ class Booking extends Model
     {
         return [
             'pickup_datetime' => 'datetime',
+            'flight_info' => 'array',
+            'flight_checked_at' => 'datetime',
             'return_datetime' => 'datetime',
             'fare_amount' => 'decimal:2',
             'discount_amount' => 'decimal:2',

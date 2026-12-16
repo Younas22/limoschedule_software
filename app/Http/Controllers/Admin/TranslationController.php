@@ -65,13 +65,61 @@ class TranslationController extends Controller
             }
         }
 
+        // Fill empty strings from the translations bundled with the
+        // software (database/translations/{code}.json). Strings an admin has
+        // already translated are never overwritten.
+        $imported = $this->importBundled();
+
         $groups->refresh();
 
         return redirect()
             ->route('admin.languages.translations.edit', $language)
-            ->with('status', $added
+            ->with('status', ($imported ? "{$imported} bundled translations imported. " : '').($added
                 ? "Pages rescanned — {$added} new strings found and added."
-                : 'Pages rescanned — tabs are up to date.');
+                : 'Pages rescanned — tabs are up to date.'));
+    }
+
+    private function importBundled(): int
+    {
+        $imported = 0;
+
+        foreach (Language::all() as $lang) {
+            $path = database_path("translations/{$lang->code}.json");
+
+            if (! is_file($path)) {
+                continue;
+            }
+
+            $bundled = json_decode((string) file_get_contents($path), true);
+
+            if (! is_array($bundled)) {
+                continue;
+            }
+
+            $current = Translation::where('language_id', $lang->id)->where('group', '*')->pluck('value', 'key');
+            $rows = [];
+
+            foreach ($bundled as $key => $value) {
+                if (! is_string($key) || ! is_string($value) || $value === '' || mb_strlen($key) > 255) {
+                    continue;
+                }
+
+                if (! $current->has($key)) {
+                    $rows[] = ['language_id' => $lang->id, 'group' => '*', 'key' => $key, 'value' => $value, 'created_at' => now(), 'updated_at' => now()];
+                } elseif (trim((string) $current[$key]) === '') {
+                    Translation::where('language_id', $lang->id)->where('group', '*')->where('key', $key)->update(['value' => $value]);
+                    $imported++;
+                }
+            }
+
+            foreach (array_chunk($rows, 500) as $chunk) {
+                $imported += Translation::insertOrIgnore($chunk);
+            }
+
+            \Illuminate\Support\Facades\Cache::forget("translations.{$lang->code}.*");
+        }
+
+        return $imported;
     }
 
     public function update(Request $request, Language $language): RedirectResponse

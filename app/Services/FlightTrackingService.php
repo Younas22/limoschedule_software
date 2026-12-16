@@ -20,6 +20,9 @@ class FlightTrackingService
     /** How long one API answer is reused for the same flight and day. */
     private const CACHE_MINUTES = 30;
 
+    /** After a failed call, wait this long before trying the API again. */
+    private const ERROR_CACHE_MINUTES = 10;
+
     /** A booking's stored status is refreshed after this many minutes. */
     private const STALE_MINUTES = 60;
 
@@ -92,39 +95,61 @@ class FlightTrackingService
             Cache::forget($cacheKey);
         }
 
-        return Cache::remember($cacheKey, now()->addMinutes(self::CACHE_MINUTES), function () use ($number, $date, $pickup) {
-            $flights = $this->request("/flights/number/{$number}/{$date}", [
-                'withAircraftImage' => 'false',
-                'withLocation' => 'false',
-            ]);
+        // The cache holds the flight, 'none' (no such flight that day) or
+        // 'error' (API unreachable) — so a slow or failing API isn't called
+        // again on every page view.
+        $cached = Cache::get($cacheKey);
 
-            if (! is_array($flights) || $flights === []) {
-                return null;
-            }
+        if (is_array($cached)) {
+            return $cached;
+        }
 
-            // A flight number can have several legs a day — take the one
-            // landing closest to the booked pickup time.
-            $best = collect($flights)
-                ->filter(fn ($f) => is_array($f))
-                ->sortBy(function ($f) use ($pickup) {
-                    $arrival = $this->time($f['arrival'] ?? [], 'scheduled');
+        if ($cached === 'none' || $cached === 'error') {
+            return null;
+        }
 
-                    return $arrival ? abs($arrival->diffInMinutes($pickup, false)) : PHP_INT_MAX;
-                })
-                ->first();
+        $flights = $this->request("/flights/number/{$number}/{$date}", [
+            'withAircraftImage' => 'false',
+            'withLocation' => 'false',
+        ]);
 
-            return $best ? $this->normalize($best) : null;
-        });
+        if ($flights === null) {
+            Cache::put($cacheKey, 'error', now()->addMinutes(self::ERROR_CACHE_MINUTES));
+
+            return null;
+        }
+
+        // A flight number can have several legs a day — take the one
+        // landing closest to the booked pickup time.
+        $best = collect(is_array($flights) ? $flights : [])
+            ->filter(fn ($f) => is_array($f))
+            ->sortBy(function ($f) use ($pickup) {
+                $arrival = $this->time($f['arrival'] ?? [], 'scheduled');
+
+                return $arrival ? abs($arrival->diffInMinutes($pickup, false)) : PHP_INT_MAX;
+            })
+            ->first();
+
+        $info = $best ? $this->normalize($best) : null;
+
+        Cache::put($cacheKey, $info ?? 'none', now()->addMinutes(self::CACHE_MINUTES));
+
+        return $info;
     }
 
     /** Quick key check for the Integrations page. */
     public function test(string $key, string $provider): array
     {
         try {
-            $response = $this->client($key, $provider)
+            $response = $this->client($key, $provider, timeout: 20)
+                ->retry(2, 500, throw: false)
                 ->get($this->baseUrl($provider).'/flights/number/BA117/'.now()->format('Y-m-d'));
         } catch (Throwable $e) {
-            return ['ok' => false, 'message' => 'Could not reach AeroDataBox: '.$e->getMessage()];
+            $timedOut = str_contains($e->getMessage(), 'cURL error 28');
+
+            return ['ok' => false, 'message' => $timedOut
+                ? 'AeroDataBox did not answer in time. Please press Test again — the first call can be slow. If it keeps failing, your hosting may be blocking outgoing connections to '.parse_url($this->baseUrl($provider), PHP_URL_HOST).'.'
+                : 'Could not reach AeroDataBox: '.$e->getMessage()];
         }
 
         if (in_array($response->status(), [200, 204], true)) {
@@ -168,7 +193,7 @@ class FlightTrackingService
         return $response->json();
     }
 
-    private function client(string $key, string $provider)
+    private function client(string $key, string $provider, int $timeout = 12)
     {
         $headers = match ($provider) {
             'apimarket' => ['x-api-market-key' => $key],
@@ -176,7 +201,13 @@ class FlightTrackingService
             default => ['X-RapidAPI-Key' => $key, 'X-RapidAPI-Host' => 'aerodatabox.p.rapidapi.com'],
         };
 
-        return Http::withHeaders($headers)->acceptJson()->timeout(6)->connectTimeout(4);
+        // IPv4 only: on many shared hosts an IPv6 route exists in DNS but not
+        // on the network, and the request then hangs until it times out.
+        return Http::withHeaders($headers)
+            ->acceptJson()
+            ->withOptions(['force_ip_resolve' => 'v4'])
+            ->timeout($timeout)
+            ->connectTimeout(6);
     }
 
     private function baseUrl(string $provider): string

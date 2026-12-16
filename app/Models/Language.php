@@ -61,6 +61,10 @@ class Language extends Model
         'es' => 'ES', 'it' => 'IT', 'pt' => 'PT', 'ru' => 'RU', 'zh' => 'CN',
         'ja' => 'JP', 'ko' => 'KR', 'hi' => 'IN', 'tr' => 'TR', 'nl' => 'NL',
         'pl' => 'PL', 'sv' => 'SE', 'fa' => 'IR', 'he' => 'IL', 'id' => 'ID',
+        'bn' => 'BD', 'ms' => 'MY', 'th' => 'TH', 'vi' => 'VN', 'el' => 'GR',
+        'ro' => 'RO', 'cs' => 'CZ', 'hu' => 'HU', 'uk' => 'UA', 'da' => 'DK',
+        'fi' => 'FI', 'no' => 'NO', 'nb' => 'NO', 'pa' => 'PK', 'ps' => 'AF',
+        'sw' => 'KE', 'tl' => 'PH', 'bg' => 'BG', 'hr' => 'HR', 'sk' => 'SK',
     ];
 
     /**

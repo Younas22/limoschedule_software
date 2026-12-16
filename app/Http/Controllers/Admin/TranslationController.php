@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Language;
 use App\Models\Translation;
 use App\Services\TranslationGroupResolver;
+use App\Services\TranslationKeyScanner;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -29,13 +30,48 @@ class TranslationController extends Controller
      * new __() strings are added, since the grouping is cached forever
      * otherwise.
      */
-    public function rescan(Language $language, TranslationGroupResolver $groups): RedirectResponse
+    public function rescan(Language $language, TranslationGroupResolver $groups, TranslationKeyScanner $scanner): RedirectResponse
     {
+        // Add strings used in the code that no language has yet, to the
+        // default language with the English text as its value — that makes
+        // them show up (empty) in every other language's editor.
+        $default = Language::where('is_default', true)->first() ?? Language::where('code', 'en')->first();
+        $added = 0;
+
+        if ($default) {
+            $known = Translation::knownKeys()->flip();
+
+            $missing = collect($scanner->keys())
+                ->reject(fn ($key) => $known->has($key) || mb_strlen($key) > 255)
+                ->values();
+
+            foreach ($missing->chunk(500) as $chunk) {
+                $now = now();
+
+                Translation::insert($chunk->map(fn ($key) => [
+                    'language_id' => $default->id,
+                    'group' => '*',
+                    'key' => $key,
+                    'value' => $key,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ])->all());
+            }
+
+            $added = $missing->count();
+
+            if ($added) {
+                \Illuminate\Support\Facades\Cache::forget("translations.{$default->code}.*");
+            }
+        }
+
         $groups->refresh();
 
         return redirect()
             ->route('admin.languages.translations.edit', $language)
-            ->with('status', 'Pages rescanned — tabs are up to date.');
+            ->with('status', $added
+                ? "Pages rescanned — {$added} new strings found and added."
+                : 'Pages rescanned — tabs are up to date.');
     }
 
     public function update(Request $request, Language $language): RedirectResponse

@@ -40,8 +40,9 @@ return [
     ],
 
     // Flight tracking for airport pickups (https://aerodatabox.com).
-    // provider: rapidapi | apimarket | direct. "direct" uses base_url and
-    // auth_header as given, for AeroDataBox's own subscriptions.
+    // provider: rapidapi | apimarket | direct (a key from aerodatabox.com
+    // itself: gateway https://api.aerodatabox.com, header X-Api-Key).
+    // base_url / auth_header only override the direct gateway if it moves.
     'aerodatabox' => [
         'key' => env('AERODATABOX_API_KEY'),
         'provider' => env('AERODATABOX_PROVIDER', 'rapidapi'),

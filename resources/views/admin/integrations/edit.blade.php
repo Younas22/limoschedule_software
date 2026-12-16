@@ -76,7 +76,7 @@
             </p>
             <p class="text-xs text-luxury-muted">
                 <a href="https://aerodatabox.com/pricing" target="_blank" rel="noopener noreferrer" class="text-luxury-gold underline hover:no-underline">{{ __('Get a free AeroDataBox key') }}</a>
-                — {{ __('copy the API key from the marketplace you subscribed through.') }}
+                — {{ __('RapidAPI has a free BASIC plan; a key from aerodatabox.com itself needs a plan (from $19/month) or ADS-B credits.') }}
             </p>
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -85,7 +85,7 @@
                     <select id="aerodatabox_provider" name="aerodatabox_provider" x-model="provider" class="la-input">
                         <option value="rapidapi">RapidAPI</option>
                         <option value="apimarket">API.Market</option>
-                        <option value="direct">{{ __('AeroDataBox direct') }}</option>
+                        <option value="direct">{{ __('AeroDataBox.com (direct)') }}</option>
                     </select>
                 </div>
                 <div>
@@ -99,13 +99,13 @@
             <div x-show="provider === 'direct'" x-cloak class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <x-admin.input-label for="aerodatabox_base_url" value="{{ __('API base URL') }}" />
-                    <x-admin.text-input id="aerodatabox_base_url" name="aerodatabox_base_url" type="url" value="{{ old('aerodatabox_base_url', $flightBaseUrl) }}" placeholder="https://…" />
+                    <x-admin.text-input id="aerodatabox_base_url" name="aerodatabox_base_url" type="url" value="{{ old('aerodatabox_base_url', $flightBaseUrl) }}" placeholder="https://api.aerodatabox.com" />
                 </div>
                 <div>
                     <x-admin.input-label for="aerodatabox_auth_header" value="{{ __('Key header name') }}" />
-                    <x-admin.text-input id="aerodatabox_auth_header" name="aerodatabox_auth_header" type="text" value="{{ old('aerodatabox_auth_header', $flightAuthHeader) }}" placeholder="x-api-key" />
+                    <x-admin.text-input id="aerodatabox_auth_header" name="aerodatabox_auth_header" type="text" value="{{ old('aerodatabox_auth_header', $flightAuthHeader) }}" placeholder="X-Api-Key" />
                 </div>
-                <p class="text-xs text-luxury-muted sm:col-span-2">{{ __('Copy both from your AeroDataBox dashboard.') }}</p>
+                <p class="text-xs text-luxury-muted sm:col-span-2">{{ __('Leave both blank — the standard AeroDataBox gateway is used. Only fill them in if AeroDataBox tells you to use a different one.') }}</p>
             </div>
 
             @foreach (['aerodatabox_api_key', 'aerodatabox_provider', 'aerodatabox_base_url', 'aerodatabox_auth_header'] as $field)

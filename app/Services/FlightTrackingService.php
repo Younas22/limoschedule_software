@@ -171,8 +171,8 @@ class FlightTrackingService
     private function client(string $key, string $provider)
     {
         $headers = match ($provider) {
-            'apimarket' => ['x-magicapi-key' => $key],
-            'direct' => [(config('services.aerodatabox.auth_header') ?: 'x-api-key') => $key],
+            'apimarket' => ['x-api-market-key' => $key],
+            'direct' => [(config('services.aerodatabox.auth_header') ?: 'X-Api-Key') => $key],
             default => ['X-RapidAPI-Key' => $key, 'X-RapidAPI-Host' => 'aerodatabox.p.rapidapi.com'],
         };
 
@@ -183,7 +183,7 @@ class FlightTrackingService
     {
         return rtrim(match ($provider) {
             'apimarket' => 'https://prod.api.market/api/v1/aedbx/aerodatabox',
-            'direct' => (string) (config('services.aerodatabox.base_url') ?: 'https://aerodatabox.p.rapidapi.com'),
+            'direct' => (string) (config('services.aerodatabox.base_url') ?: 'https://api.aerodatabox.com'),
             default => 'https://aerodatabox.p.rapidapi.com',
         }, '/');
     }

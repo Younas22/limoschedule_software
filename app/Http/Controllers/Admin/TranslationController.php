@@ -48,7 +48,7 @@ class TranslationController extends Controller
             foreach ($missing->chunk(500) as $chunk) {
                 $now = now();
 
-                Translation::insert($chunk->map(fn ($key) => [
+                Translation::insertOrIgnore($chunk->map(fn ($key) => [
                     'language_id' => $default->id,
                     'group' => '*',
                     'key' => $key,

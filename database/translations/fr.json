@@ -216,6 +216,7 @@
 "Book Now, Call Now / your phone number, Pricing, and any custom links — for both the top navbar and the homepage hero — are managed together in one place:": "Réserver, Appeler / votre numéro, Tarifs et les liens personnalisés — pour la barre de navigation et le hero d'accueil — se gèrent ensemble au même endroit :",
 "Book Now, Call Now, your phone number, the Pricing modal, or any custom link — choose which show, and whether each shows on desktop, mobile, or both. (Only the home page's hero also feeds the top navbar.)": "Réserver, Appeler, votre numéro, la fenêtre des tarifs ou tout lien personnalisé : choisissez ceux qui s'affichent et sur ordinateur, mobile ou les deux. (Seul le hero de la page d'accueil alimente aussi la barre de navigation.)",
 "Book Now, Call Now, your phone number, the Pricing modal, or any custom link — managed here for both this hero AND the site's top navbar. Each button gets its own Desktop/Mobile toggle for each location.": "Réserver, Appeler, votre numéro, la fenêtre des tarifs ou tout lien personnalisé — gérés ici pour ce hero ET la barre de navigation du site. Chaque bouton a son propre interrupteur Ordinateur/Mobile pour chaque emplacement.",
+"Book Ride & Fare Estimate": "Réserver une course et estimer le tarif",
 "Book a Ride": "Réserver une course",
 "Book a ride": "Réserver une course",
 "Book a ride in 60 seconds.": "Réservez une course en 60 secondes.",
@@ -1927,5 +1928,6 @@
 "to confirm": "pour confirmer",
 "views": "vues",
 "wrapping up ride": "fin de course en cours",
-"•••••••••••••••• (unchanged)": "•••••••••••••••• (inchangé)"
+"•••••••••••••••• (unchanged)": "•••••••••••••••• (inchangé)",
+"…": "…"
 }

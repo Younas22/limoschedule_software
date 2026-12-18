@@ -3,7 +3,7 @@
 <div class="la-card la-section space-y-5">
     <div>
         <x-admin.input-label for="name" :value="__('Area Name')" />
-        <x-admin.text-input id="name" name="name" type="text" value="{{ old('name', $area?->name) }}" :placeholder="__('e.g. Hasselt')" required autofocus />
+        <x-admin.text-input id="name" name="name" type="text" value="{{ old('name', $area?->name) }}" :placeholder="__('e.g. Brooklyn')" required autofocus />
         <x-admin.input-error :messages="$errors->get('name')" />
     </div>
 
@@ -18,7 +18,7 @@
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
             <x-admin.input-label for="meta_title" :value="__('SEO Title (optional)')" />
-            <x-admin.text-input id="meta_title" name="meta_title" type="text" value="{{ old('meta_title', $area?->meta_title) }}" :placeholder="__('Taxi Service in :area', ['area' => $area?->name ?: 'Hasselt'])" />
+            <x-admin.text-input id="meta_title" name="meta_title" type="text" value="{{ old('meta_title', $area?->meta_title) }}" :placeholder="__('Taxi Service in :area', ['area' => $area?->name ?: 'Brooklyn'])" />
             <p class="mt-1.5 text-xs text-luxury-muted">{{ __('Leave blank to use the default heading for this area.') }}</p>
             <x-admin.input-error :messages="$errors->get('meta_title')" />
         </div>

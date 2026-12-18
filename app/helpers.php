@@ -94,8 +94,8 @@ if (! function_exists('seo_title')) {
      * (Setting::seo_title_template, e.g. "{page_title} | {business_name}"),
      * guarding against the business name being appended twice when the page
      * title already contains it (e.g. an admin-written title of "Airport
-     * Transfer | Qasim Taxi" would otherwise become "... | Qasim Taxi —
-     * Qasim Taxi").
+     * Transfer | LimoSchedule" would otherwise become "... | LimoSchedule —
+     * LimoSchedule").
      */
     function seo_title(string $pageTitle): string
     {

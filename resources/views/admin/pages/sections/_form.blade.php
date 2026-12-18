@@ -61,7 +61,7 @@
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2" x-show="type === 'hero' || type === 'cta'" x-cloak>
             <div>
                 <x-admin.input-label for="eyebrow" value="{{ __('Eyebrow (optional)') }}" />
-                <x-admin.text-input id="eyebrow" name="eyebrow" type="text" :placeholder="__('e.g. 🏷️ Start from $2, or Bilzen & surrounding area')" value="{{ old('eyebrow', $section?->eyebrow) }}" />
+                <x-admin.text-input id="eyebrow" name="eyebrow" type="text" :placeholder="__('e.g. 🏷️ Start from $2, or Brooklyn & surrounding area')" value="{{ old('eyebrow', $section?->eyebrow) }}" />
                 <p class="mt-1 text-xs text-luxury-muted">{{ __('A short badge shown above the headline — a starting price, a location, or any short claim. Emoji work fine here.') }}</p>
                 <x-admin.input-error :messages="$errors->get('eyebrow')" />
             </div>

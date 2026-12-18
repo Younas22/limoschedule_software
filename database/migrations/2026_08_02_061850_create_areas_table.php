@@ -24,11 +24,8 @@ return new class extends Migration
         });
 
         $names = [
-            'Bilzen', 'Diepenbeek', 'Hoeselt', 'Riemst', 'Lanaken', 'Zutendaal',
-            'Genk', 'Hasselt', 'Tongeren', 'Kortessem', 'Beverst', 'Munsterbilzen',
-            'Eigenbilzen', 'Mopertingen', 'Waltwilder', 'Martenslinde', 'Rosmeer',
-            'Spouwen', 'Grote-Spouwen', 'Kleine-Spouwen', 'Hees', 'Vlijtingen',
-            'Kanne', 'Membruggen', 'Herderen', 'Millen', 'Maastricht',
+            'Manhattan', 'Brooklyn', 'Queens', 'The Bronx', 'Staten Island', 'Long Island',
+            'Midtown Manhattan', 'Times Square', 'Wall Street',
         ];
 
         $now = now();

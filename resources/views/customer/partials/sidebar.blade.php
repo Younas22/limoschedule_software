@@ -125,29 +125,7 @@
     </button>
 
     <div class="grid grid-cols-2 gap-2">
-        @if ($currentLanguage && $activeLanguages->count() > 1)
-            <div x-data="{ open: false }" class="relative">
-                <button type="button" @click="open = !open" @click.outside="open = false"
-                    class="tap-scale flex h-10 w-full items-center gap-1.5 rounded-lg border border-luxury-border px-2.5 text-xs font-medium text-luxury-muted transition hover:border-luxury-gold/40 hover:text-luxury-white">
-                    @if ($currentLanguage->flag_country_code)
-                        <span class="fi fi-{{ $currentLanguage->flag_country_code }} shrink-0 rounded-sm"></span>
-                    @endif
-                    <span class="min-w-0 flex-1 truncate text-start">{{ $currentLanguage->native_name ?: $currentLanguage->name }}</span>
-                    <x-icon name="chevron-down" class="h-3.5 w-3.5 shrink-0" />
-                </button>
-                <div x-show="open" x-cloak x-transition class="absolute start-0 bottom-full z-30 mb-2 w-full overflow-hidden rounded-xl border border-luxury-border bg-luxury-charcoal shadow-xl">
-                    @foreach ($activeLanguages as $language)
-                        <button type="button" @click="open = false; setLocale('{{ $language->code }}')"
-                            class="flex w-full items-center gap-2 px-3 py-2.5 text-start text-xs {{ $language->code === $currentLanguage->code ? 'text-luxury-gold' : 'text-luxury-muted hover:bg-luxury-graphite hover:text-luxury-white' }}">
-                            @if ($language->flag_country_code)
-                                <span class="fi fi-{{ $language->flag_country_code }} shrink-0 rounded-sm"></span>
-                            @endif
-                            {{ $language->native_name ?: $language->name }}
-                        </button>
-                    @endforeach
-                </div>
-            </div>
-        @endif
+        <x-language-switcher variant="panel" action="js" drop="up" />
 
         @if ($currentCurrency && $activeCurrencies->count() > 1)
             <div x-data="{ open: false }" class="relative">

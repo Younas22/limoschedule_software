@@ -254,44 +254,7 @@
             @endif
 
             {{-- Language switcher --}}
-            @if ($currentLanguage && $activeLanguages->count() > 1)
-                <div x-data="{ open: false }" class="relative hidden sm:block">
-                    <button type="button" @click="open = !open" @click.outside="open = false"
-                        class="ls-pill-btn">
-                        <div class="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded border border-luxury-border bg-luxury-graphite text-[9px] font-semibold uppercase">
-                            @if ($currentLanguage->flag_url)
-                                <img src="{{ $currentLanguage->flag_url }}" alt="{{ $currentLanguage->name }}" class="h-full w-full object-cover">
-                            @elseif ($currentLanguage->flag_country_code)
-                                <span class="fi fi-{{ $currentLanguage->flag_country_code }}"></span>
-                            @else
-                                {{ $currentLanguage->code }}
-                            @endif
-                        </div>
-                        <x-icon name="chevron-down" class="h-3.5 w-3.5" />
-                    </button>
-                    <div x-show="open" x-cloak x-transition
-                        class="ls-dropdown">
-                        @foreach ($activeLanguages as $language)
-                            <form method="POST" action="{{ route('locale.switch', $language->code) }}">
-                                @csrf
-                                <button type="submit"
-                                    class="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-start text-sm transition hover:bg-luxury-graphite {{ $language->code === $currentLanguage->code ? 'text-luxury-gold' : 'text-luxury-muted' }}">
-                                    <div class="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded border border-luxury-border bg-luxury-graphite text-[9px] font-semibold uppercase">
-                                        @if ($language->flag_url)
-                                            <img src="{{ $language->flag_url }}" alt="{{ $language->name }}" class="h-full w-full object-cover">
-                                        @elseif ($language->flag_country_code)
-                                            <span class="fi fi-{{ $language->flag_country_code }}"></span>
-                                        @else
-                                            {{ $language->code }}
-                                        @endif
-                                    </div>
-                                    <span>{{ $language->native_name }}</span>
-                                </button>
-                            </form>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
+            <x-language-switcher variant="pill" class="hidden sm:inline-block" />
 
             {{-- Auth --}}
             <div class="hidden items-center gap-2 sm:flex">

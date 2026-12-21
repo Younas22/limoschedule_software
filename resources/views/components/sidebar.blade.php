@@ -138,35 +138,7 @@
                 </div>
             @endif
 
-            @if ($currentLanguage && $activeLanguages->count() > 1)
-                <div x-data="{ open: false }" class="relative">
-                    <button type="button" @click="open = !open" @click.outside="open = false"
-                        class="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-luxury-border px-3 py-3 text-sm text-luxury-muted active:bg-luxury-graphite">
-                        @if ($currentLanguage->flag_url)
-                            <img src="{{ $currentLanguage->flag_url }}" alt="" class="h-3.5 w-3.5 shrink-0 rounded-sm object-cover">
-                        @elseif ($currentLanguage->flag_country_code)
-                            <span class="fi fi-{{ $currentLanguage->flag_country_code }}"></span>
-                        @endif
-                        {{ $currentLanguage->code }}
-                        <x-icon name="chevron-down" class="h-3.5 w-3.5" />
-                    </button>
-                    <div x-show="open" x-cloak x-transition class="absolute start-0 bottom-full z-40 mb-2 max-h-64 w-56 overflow-y-auto rounded-xl border border-luxury-border bg-luxury-graphite shadow-xl">
-                        @foreach ($activeLanguages as $language)
-                            <form method="POST" action="{{ route('locale.switch', $language->code) }}">
-                                @csrf
-                                <button type="submit" class="flex w-full cursor-pointer items-center gap-2.5 px-4 py-3 text-start text-sm {{ $language->code === $currentLanguage->code ? 'text-luxury-gold' : 'text-luxury-muted' }}">
-                                    @if ($language->flag_url)
-                                        <img src="{{ $language->flag_url }}" alt="" class="h-3.5 w-3.5 shrink-0 rounded-sm object-cover">
-                                    @elseif ($language->flag_country_code)
-                                        <span class="fi fi-{{ $language->flag_country_code }}"></span>
-                                    @endif
-                                    {{ $language->native_name }}
-                                </button>
-                            </form>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
+            <x-language-switcher variant="mobile" drop="up" />
         </div>
 
         {{-- Auth --}}

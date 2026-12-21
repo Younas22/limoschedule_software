@@ -38,30 +38,7 @@
                 </svg>
             </button>
 
-            @if ($activeLanguages->count() > 1)
-                <div x-data="{ open: false }" class="relative inline-block">
-                    <button type="button" @click="open = !open" @click.outside="open = false"
-                        class="la-iconbtn !w-auto gap-1.5 px-2.5 text-xs font-semibold">
-                        @if ($currentLanguage?->flag_country_code)
-                            <span class="fi fi-{{ $currentLanguage->flag_country_code }} shrink-0 rounded-sm"></span>
-                        @endif
-                        <span>{{ $currentLanguage?->native_name ?: $currentLanguage?->name }}</span>
-                        <x-icon name="chevron-down" class="h-3.5 w-3.5" />
-                    </button>
-
-                    <div x-show="open" x-cloak x-transition class="la-menu !w-44">
-                        @foreach ($activeLanguages as $language)
-                            <button type="button" @click="open = false; setLocale('{{ $language->code }}')"
-                                class="flex w-full items-center gap-2 px-3.5 py-2.5 text-start text-xs {{ $language->code === $currentLanguage?->code ? 'text-luxury-gold' : 'text-luxury-muted hover:bg-luxury-graphite hover:text-luxury-white' }}">
-                                @if ($language->flag_country_code)
-                                    <span class="fi fi-{{ $language->flag_country_code }} shrink-0 rounded-sm"></span>
-                                @endif
-                                {{ $language->native_name ?: $language->name }}
-                            </button>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
+            <x-language-switcher variant="topbar" action="js" />
         </div>
 
         {{-- Availability — always visible, every size: this is a driver's

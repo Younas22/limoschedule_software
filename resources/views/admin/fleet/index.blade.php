@@ -4,18 +4,51 @@
         <p class="mt-1 text-sm text-luxury-muted">{{ __('Every driver, their online status, current job and availability.') }}</p>
     </div>
 
-    <div x-data="adminFleet(@js($rows), @js($office), @js(route('admin.fleet.data')))" x-init="init()" class="space-y-6">
-        <x-dispatch-map id="admin-fleet-map" class="h-64 sm:h-80 lg:h-96" />
+    <div x-data="adminFleet(@js($rows), @js($office), @js(route('admin.fleet.data')), @js(route('admin.fleet.positions')), @js([
+            'office' => __('Head Office'),
+            'onTrip' => __('On Trip'),
+            'available' => __('Online — Available'),
+            'liveGps' => __('Live GPS'),
+            'simulated' => __('Simulated'),
+            'lastKnown' => __('Last known position'),
+        ]))" class="space-y-6">
 
-        <div class="flex items-center gap-3">
-            <label for="fleet-category-filter" class="text-xs font-medium text-luxury-muted">{{ __('Vehicle Type') }}</label>
-            <select id="fleet-category-filter" x-model="categoryFilter" @change="renderMap()"
-                class="la-input la-input--sm !w-auto">
-                <option value="">{{ __('All Vehicle Types') }}</option>
-                <template x-for="category in categories()" :key="category">
-                    <option :value="category" x-text="category"></option>
-                </template>
-            </select>
+        {{-- Live map --}}
+        <div class="la-card lf-card">
+            <div class="lf-toolbar">
+                <span class="lf-live"><span class="lf-live__dot"></span>{{ __('Live') }}</span>
+
+                <div class="lf-legend">
+                    <span><i class="lf-dot lf-dot--available"></i>{{ __('Online — Available') }}</span>
+                    <span><i class="lf-dot lf-dot--busy"></i>{{ __('On Trip') }}</span>
+                    <span><i class="lf-dot lf-dot--office"></i>{{ __('Head Office') }}</span>
+                </div>
+
+                <div class="lf-toolbar__actions">
+                    <select id="fleet-category-filter" x-model="categoryFilter" @change="setCategory()" class="la-input la-input--sm !w-auto">
+                        <option value="">{{ __('All Vehicle Types') }}</option>
+                        <template x-for="category in categories()" :key="category">
+                            <option :value="category" x-text="category"></option>
+                        </template>
+                    </select>
+
+                    <label class="lf-switch" title="{{ __('Drivers without live GPS follow a simulated road route so you can watch the fleet move.') }}">
+                        <input type="checkbox" x-model="demo" @change="toggleDemo()">
+                        <span class="lf-switch__track"><span class="lf-switch__thumb"></span></span>
+                        <span>{{ __('Demo movement') }}</span>
+                    </label>
+
+                    <button type="button" class="la-btn la-btn--secondary la-btn--sm" @click="fitAll()">{{ __('Show all') }}</button>
+                </div>
+            </div>
+
+            <x-dispatch-map id="admin-fleet-map" class="lf-map" />
+
+            <div class="lf-foot">
+                <span><strong x-text="liveCount"></strong> {{ __('Live GPS') }}</span>
+                <span x-show="demo"><strong x-text="simulatedCount"></strong> {{ __('Simulated') }}</span>
+                <span x-show="demo && simulatedCount > 0" class="lf-foot__note">{{ __('Drivers without live GPS follow a simulated road route so you can watch the fleet move.') }}</span>
+            </div>
         </div>
 
         {{-- Desktop: full table --}}
@@ -37,7 +70,7 @@
                     </thead>
                     <tbody class="divide-y divide-luxury-border/60">
                         <template x-for="row in filteredRows()" :key="row.id">
-                            <tr class="hover:bg-luxury-graphite" :class="!row.online ? 'opacity-50' : ''">
+                            <tr class="hover:bg-luxury-graphite" :class="!row.online ? 'opacity-50' : 'cursor-pointer'" @click="row.online && focus(row.id)">
                                 <td class="px-6 py-3 font-medium text-luxury-white" x-text="row.name"></td>
                                 <td class="px-6 py-3 text-luxury-muted" x-text="row.vehicle_category || '—'"></td>
                                 <td class="px-6 py-3">
@@ -68,7 +101,7 @@
         {{-- Mobile: cards, same reactive data as the table above. --}}
         <div class="space-y-3 sm:hidden">
             <template x-for="row in filteredRows()" :key="row.id">
-                <div class="la-card p-4" :class="!row.online ? 'opacity-50' : ''">
+                <div class="la-card p-4" :class="!row.online ? 'opacity-50' : 'cursor-pointer'" @click="row.online && focus(row.id)">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <p class="truncate text-sm font-medium text-luxury-white" x-text="row.name"></p>
@@ -116,16 +149,31 @@
     </div>
 
     <script>
-        function adminFleet(initialRows, office, dataUrl) {
+        function adminFleet(initialRows, office, dataUrl, positionsUrl, labels) {
+            // The Google map lives outside Alpine's reactive data on purpose —
+            // wrapping map objects in Alpine proxies breaks them.
+            let liveMap = null;
+
             return {
                 rows: initialRows,
-                office,
-                dataUrl,
                 categoryFilter: '',
+                demo: true,
+                liveCount: 0,
+                simulatedCount: 0,
 
                 init() {
-                    this.renderMap();
-                    setInterval(() => this.poll(), 20000);
+                    liveMap = new window.LiveFleetMap(document.getElementById('admin-fleet-map'), {
+                        positionsUrl,
+                        office,
+                        labels,
+                        onUpdate: (drivers) => {
+                            this.liveCount = drivers.filter((d) => d.live).length;
+                            this.simulatedCount = drivers.filter((d) => d.simulated).length;
+                        },
+                    });
+                    this.demo = liveMap.demo;
+                    // The table (ETAs, next pickups) refreshes less often; the map polls on its own.
+                    setInterval(() => this.poll(), 30000);
                 },
 
                 categories() {
@@ -137,44 +185,19 @@
                     return this.rows.filter((row) => row.vehicle_category === this.categoryFilter);
                 },
 
-                renderMap() {
-                    const visible = this.filteredRows();
-
-                    window.renderDispatchMap('admin-fleet-map', {
-                        office: this.office,
-                        driver: null,
-                        pickup: this.office || (visible[0] ? { lat: visible[0].lat, lng: visible[0].lng } : null),
-                        showRoute: false,
-                        routeFrom: null,
-                    });
-
-                    visible.forEach((row) => {
-                        if (row.lat && row.lng && window.google) {
-                            new google.maps.Marker({
-                                position: { lat: row.lat, lng: row.lng },
-                                map: window.__dispatchMapInstances['admin-fleet-map']?.map,
-                                icon: {
-                                    path: google.maps.SymbolPath.CIRCLE,
-                                    scale: 7,
-                                    fillColor: row.status === 'busy' ? '#f97316' : '#3b82f6',
-                                    fillOpacity: 1,
-                                    strokeColor: '#ffffff',
-                                    strokeWeight: 2,
-                                },
-                                title: row.name,
-                            });
-                        }
-                    });
+                setCategory() { liveMap?.setCategory(this.categoryFilter); },
+                toggleDemo() { liveMap?.setDemo(this.demo); },
+                fitAll() { liveMap?.fitAll(); },
+                focus(id) {
+                    liveMap?.focus(id);
+                    document.getElementById('admin-fleet-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 },
 
                 async poll() {
                     try {
-                        const response = await fetch(this.dataUrl, { headers: { Accept: 'application/json' } });
+                        const response = await fetch(dataUrl, { headers: { Accept: 'application/json' } });
                         if (! response.ok) return;
-                        const json = await response.json();
-                        this.rows = json.rows;
-                        this.office = json.office;
-                        this.renderMap();
+                        this.rows = (await response.json()).rows;
                     } catch (e) {
                         // Next tick will retry.
                     }

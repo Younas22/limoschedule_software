@@ -36,6 +36,53 @@ class FleetController extends Controller
     }
 
     /**
+     * Lightweight feed for the live map, polled every few seconds: only the
+     * online drivers, their last GPS fix and their current trip's endpoints.
+     * No Google API calls here, so it is cheap to poll often.
+     */
+    public function positions(): JsonResponse
+    {
+        $drivers = Driver::active()
+            ->where('is_online', true)
+            ->with(['vehicle.category'])
+            ->orderBy('name')
+            ->get()
+            ->map(function (Driver $driver) {
+                $ride = $driver->activeBooking();
+                $hasTripPoints = $ride
+                    && $ride->pickup_lat !== null && $ride->pickup_lng !== null
+                    && $ride->dropoff_lat !== null && $ride->dropoff_lng !== null;
+
+                return [
+                    'id' => $driver->id,
+                    'name' => $driver->name,
+                    'vehicle' => trim(($driver->vehicle?->name ?? '').' '.($driver->vehicle?->category?->name ? '· '.$driver->vehicle->category->name : '')) ?: null,
+                    'category' => $driver->vehicle?->category?->name,
+                    'status' => $ride ? 'busy' : 'available',
+                    'live' => $driver->hasFreshLocation(),
+                    'lat' => $driver->current_lat !== null ? (float) $driver->current_lat : null,
+                    'lng' => $driver->current_lng !== null ? (float) $driver->current_lng : null,
+                    'updated_at' => $driver->location_updated_at?->toIso8601String(),
+                    'trip' => $hasTripPoints ? [
+                        'number' => $ride->booking_number,
+                        'label' => Str::limit($ride->pickup_location, 28).' → '.Str::limit($ride->dropoff_location, 28),
+                        'pickup' => ['lat' => (float) $ride->pickup_lat, 'lng' => (float) $ride->pickup_lng],
+                        'dropoff' => ['lat' => (float) $ride->dropoff_lat, 'lng' => (float) $ride->dropoff_lng],
+                        'started_at' => $ride->ride_started_at?->toIso8601String(),
+                        'ends_at' => $ride->estimated_arrival_at?->toIso8601String(),
+                    ] : null,
+                ];
+            })
+            ->values();
+
+        return response()->json([
+            'server_time' => now()->toIso8601String(),
+            'office' => $this->officeLocation->coordinates(),
+            'drivers' => $drivers,
+        ]);
+    }
+
+    /**
      * @return array<int, array<string, mixed>>
      */
     private function buildRows(): array

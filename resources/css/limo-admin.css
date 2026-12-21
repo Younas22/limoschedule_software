@@ -1514,3 +1514,155 @@ a.la-row:hover { background: var(--la-surface-2); }
 
 /* Flight number field in the public booking card */
 .ls-flight-hint { margin-top: 0.3rem; font-size: 0.7rem; color: var(--color-luxury-muted); }
+
+/* ------------------------------------------------------------------ */
+/* Live Fleet map (admin/fleet/index.blade.php, js/fleet-live-map.js)  */
+/* ------------------------------------------------------------------ */
+
+.lf-card { overflow: hidden; }
+
+.lf-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--la-line);
+}
+
+.lf-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-inline-start: auto;
+}
+
+.lf-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(239 68 68 / 0.12);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f87171;
+}
+
+.lf-live__dot {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #ef4444;
+}
+
+.lf-live__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: lf-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes lf-ping {
+    75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+.lf-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.75rem;
+    color: var(--color-luxury-muted);
+}
+
+.lf-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+.lf-dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+}
+
+.lf-dot--available { background: #22c55e; }
+.lf-dot--busy { background: #f59e0b; }
+.lf-dot--office { background: var(--color-luxury-gold); }
+
+.lf-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-luxury-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.lf-switch input { position: absolute; opacity: 0; pointer-events: none; }
+
+.lf-switch__track {
+    position: relative;
+    display: inline-block;
+    width: 2.1rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    background: var(--la-line);
+    transition: background-color 0.2s;
+}
+
+.lf-switch__thumb {
+    position: absolute;
+    top: 0.15rem;
+    inset-inline-start: 0.15rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 999px;
+    background: #fff;
+    transition: inset-inline-start 0.2s;
+}
+
+.lf-switch input:checked + .lf-switch__track { background: var(--color-luxury-gold); }
+.lf-switch input:checked + .lf-switch__track .lf-switch__thumb { inset-inline-start: 1.05rem; }
+.lf-switch input:focus-visible + .lf-switch__track { box-shadow: 0 0 0 3px var(--la-gold-ring); }
+
+.lf-map {
+    height: 22rem;
+    border-radius: 0 !important;
+}
+
+@media (min-width: 640px) { .lf-map { height: 28rem; } }
+@media (min-width: 1024px) { .lf-map { height: 34rem; } }
+
+.lf-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.25rem;
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--la-line);
+    font-size: 0.75rem;
+    color: var(--color-luxury-muted);
+}
+
+.lf-foot strong { color: var(--color-luxury-white); }
+.lf-foot__note { flex-basis: 100%; }
+
+@media (min-width: 768px) {
+    .lf-foot__note { flex-basis: auto; margin-inline-start: auto; }
+}
+
+/* Info bubble on a car (Google's InfoWindow is always white). */
+.lf-info { min-width: 11rem; color: #141416; font-family: var(--font-sans); }
+.lf-info__name { font-size: 0.875rem; font-weight: 700; }
+.lf-info__muted { margin-top: 0.15rem; font-size: 0.75rem; color: #6b6b6f; }
+.lf-info__trip { margin-top: 0.35rem; font-size: 0.75rem; }
+.lf-info__status { margin-top: 0.35rem; font-size: 0.75rem; font-weight: 700; }
+.lf-info__status--available { color: #15803d; }
+.lf-info__status--busy { color: #b45309; }

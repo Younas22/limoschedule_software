@@ -1,4 +1,5 @@
 import './bootstrap';
+import './fleet-live-map';
 
 /**
  * "Enable browser notifications on this device" Alpine component — shared by

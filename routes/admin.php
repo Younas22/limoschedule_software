@@ -370,6 +370,7 @@ Route::middleware('admin.auth:admin')->group(function () use ($locationResource)
     Route::prefix('fleet')->name('fleet.')->group(function () {
         Route::get('/', [FleetController::class, 'index'])->name('index')->middleware('permission:drivers.view');
         Route::get('data', [FleetController::class, 'data'])->name('data')->middleware('permission:drivers.view');
+        Route::get('positions', [FleetController::class, 'positions'])->name('positions')->middleware('permission:drivers.view');
     });
 
     Route::prefix('customers')->name('customers.')->group(function () {

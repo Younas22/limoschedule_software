@@ -165,12 +165,20 @@ export class LiveFleetMap {
         const bounds = new google.maps.LatLngBounds();
         if (this.office) bounds.extend(this.office);
         this.vehicles.forEach((v) => {
-            if (v.marker.getVisible()) bounds.extend(v.pos);
+            if (! v.marker.getVisible()) return;
+            bounds.extend(v.pos);
+            // Include the whole route a car is driving, so it never drives off-screen.
+            if (this.isSimulated(v) && v.sim) {
+                const pts = v.sim.path.points;
+                const step = Math.max(1, Math.floor(pts.length / 20));
+                for (let i = 0; i < pts.length; i += step) bounds.extend(pts[i]);
+                bounds.extend(pts[pts.length - 1]);
+            }
         });
         if (! bounds.isEmpty()) {
-            this.map.fitBounds(bounds, 64);
+            this.map.fitBounds(bounds, 48);
             google.maps.event.addListenerOnce(this.map, 'idle', () => {
-                if (this.map.getZoom() > 15) this.map.setZoom(15);
+                if (this.map.getZoom() > 14) this.map.setZoom(14);
             });
         }
     }
@@ -244,6 +252,8 @@ export class LiveFleetMap {
         if (! this.fitted && this.vehicles.size) {
             this.fitted = true;
             this.fitAll();
+            // Routes for simulated cars arrive a moment later — fit again once they're in.
+            setTimeout(() => this.fitAll(), 2500);
         }
 
         this.emit();

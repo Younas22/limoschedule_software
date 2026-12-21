@@ -3,6 +3,7 @@
 @import './limo-theme.css' layer(components);
 @import './limo-admin.css' layer(components);
 @import './language-switcher.css' layer(components);
+@import './locale-fonts.css' layer(components);
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

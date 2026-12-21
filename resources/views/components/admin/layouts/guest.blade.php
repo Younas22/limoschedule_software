@@ -8,6 +8,8 @@
     <link rel="icon" href="{{ setting('favicon_url') ?: asset('favicon.ico') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <x-locale-font />
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body class="min-h-screen font-sans antialiased">

@@ -13,6 +13,8 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    <x-locale-font />
+
     {{-- Windows doesn't render flag emoji, so the topbar language switcher
          uses this CSS sprite library instead (matches the public site). --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">

@@ -6,6 +6,7 @@
     <meta name="robots" content="noindex, follow">
     <title>{{ __('Page Not Found') }} — {{ setting('company_name', config('app.name', 'Limo Schedule')) }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <x-locale-font />
     @include('admin.partials.theme-vars')
 </head>
 <body class="flex min-h-screen items-center justify-center bg-luxury-black px-4 font-sans text-luxury-white antialiased">

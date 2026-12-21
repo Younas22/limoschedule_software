@@ -1,0 +1,45 @@
+/* ------------------------------------------------------------------ */
+/* Per-language fonts                                                  */
+/* The matching Google Font is loaded by components/locale-font.blade  */
+/* only for the active language. Plus Jakarta Sans stays first so      */
+/* Latin text, numbers and the brand look the same in every language;  */
+/* the browser falls through to the script font for the rest.          */
+/* ------------------------------------------------------------------ */
+
+html[lang='ar'] { --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; }
+html[lang='fa'] { --font-sans: 'Plus Jakarta Sans', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; }
+html[lang='he'] { --font-sans: 'Plus Jakarta Sans', 'Heebo', 'Segoe UI', Arial, sans-serif; }
+html[lang='hi'] { --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif; }
+html[lang='bn'] { --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', 'Nirmala UI', sans-serif; }
+html[lang='th'] { --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', 'Leelawadee UI', sans-serif; }
+html[lang='zh'] { --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+html[lang='ja'] { --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+html[lang='ko'] { --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+
+/* Plus Jakarta Sans has no Cyrillic or Greek — Manrope matches its shape. */
+html[lang='ru'],
+html[lang='uk'],
+html[lang='bg'],
+html[lang='el'] { --font-sans: 'Plus Jakarta Sans', 'Manrope', 'Segoe UI', sans-serif; }
+
+/* Urdu: proper Nastaliq. It is a tall script, so lines get more room or
+   the dots and descenders would be clipped in buttons and truncated text. */
+html[lang='ur'] {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+    --text-xs--line-height: 2.1;
+    --text-sm--line-height: 2.1;
+    --text-base--line-height: 2.1;
+    --text-lg--line-height: 2;
+    --text-xl--line-height: 1.9;
+    --text-2xl--line-height: 1.8;
+    --text-3xl--line-height: 1.7;
+    --text-4xl--line-height: 1.6;
+    --text-5xl--line-height: 1.5;
+}
+
+html[lang='ur'] body { line-height: 2.1; }
+
+/* Thai, Hindi and Bengali stack vowel marks above and below — a little more line room. */
+html[lang='th'] body,
+html[lang='hi'] body,
+html[lang='bn'] body { line-height: 1.75; }

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>403 — Access Denied</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <x-locale-font />
     @include('admin.partials.theme-vars')
 </head>
 <body class="flex min-h-screen items-center justify-center bg-luxury-black px-4 font-sans text-luxury-white antialiased">

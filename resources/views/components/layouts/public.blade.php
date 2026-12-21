@@ -114,6 +114,8 @@
     <script type="application/ld+json">{!! json_encode($schemaBuilder->website(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <x-locale-font />
     @include('admin.partials.theme-vars')
 
     {{-- Windows doesn't render flag emoji, so currency/language flags use this CSS sprite library instead. --}}

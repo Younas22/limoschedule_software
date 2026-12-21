@@ -15,6 +15,8 @@
 
     <x-locale-font />
 
+    <x-sidebar-state />
+
     {{-- Windows doesn't render flag emoji, so the topbar language switcher
          uses this CSS sprite library instead (matches driver/admin/public). --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">

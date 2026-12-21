@@ -106,6 +106,56 @@
 
 .la-brand { min-width: 0; }
 
+.la-brand__link {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Close button in the sidebar header — closes the drawer on phones and
+   collapses the sidebar on desktop (window.laSidebar in app.js). */
+.la-sidebar__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-inline-start: -0.25rem;
+    border-radius: 0.6rem;
+    color: #8a8a92;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.la-sidebar__close:hover {
+    background: #1c1c20;
+    color: var(--color-luxury-gold);
+}
+
+.la-sidebar__close svg { width: 1.1rem; height: 1.1rem; }
+
+[dir='rtl'] .la-sidebar__close svg { transform: rotate(180deg); }
+
+/* Topbar button that opens / closes the sidebar — desktop only; phones
+   and tablets use the menu button and bottom nav instead. */
+.la-sidebar-toggle { display: none !important; }
+
+@media (min-width: 1024px) {
+    .la-sidebar-toggle { display: inline-flex !important; }
+
+    .la-sidebar {
+        transition: margin 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+    }
+
+    html.la-sb-collapsed .la-sidebar {
+        margin-inline-start: calc(-1 * var(--la-sidebar-w));
+        visibility: hidden;
+    }
+}
+
 .la-brand img {
     height: 1.9rem;
     width: auto;

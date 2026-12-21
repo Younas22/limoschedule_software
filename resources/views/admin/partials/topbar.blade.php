@@ -5,6 +5,12 @@
 @endphp
 
 <header class="la-topbar">
+    <button type="button" class="la-iconbtn la-iconbtn--plain la-sidebar-toggle" onclick="window.laSidebar.toggle()" aria-label="{{ __('Menu') }}" title="{{ __('Menu') }}">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.75" y="4.5" width="16.5" height="15" rx="2.25" />
+            <path stroke-linecap="round" d="M9.75 4.5v15" />
+        </svg>
+    </button>
     {{-- Mobile: menu on the dashboard, back arrow on inner pages. --}}
     @if ($isDashboard)
         <button type="button" @click="sidebarOpen = true" class="la-iconbtn la-iconbtn--plain lg:hidden" aria-label="{{ __('Menu') }}">

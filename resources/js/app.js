@@ -167,3 +167,33 @@ window.pushNotificationToggle = function (vapidPublicKey, serviceWorkerUrl, subs
         },
     };
 };
+
+/**
+ * Desktop sidebar open/closed for the admin, customer and driver panels.
+ * Stored per browser; the <x-sidebar-state /> head snippet applies it
+ * before the first paint so the page never flashes the wrong layout.
+ * On phones and tablets the sidebar is a drawer driven by Alpine's
+ * `sidebarOpen`, so these helpers only act from the lg breakpoint up.
+ */
+window.laSidebar = {
+    key: 'la-sidebar-collapsed',
+    isDesktop() {
+        return window.matchMedia('(min-width: 1024px)').matches;
+    },
+    set(collapsed) {
+        document.documentElement.classList.toggle('la-sb-collapsed', collapsed);
+        try {
+            localStorage.setItem(this.key, collapsed ? '1' : '0');
+        } catch (e) {
+            // Storage blocked (private mode) — the toggle still works for this page.
+        }
+    },
+    toggle() {
+        this.set(! document.documentElement.classList.contains('la-sb-collapsed'));
+    },
+    close() {
+        if (this.isDesktop()) {
+            this.set(true);
+        }
+    },
+};

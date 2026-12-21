@@ -22,14 +22,21 @@
     ];
 @endphp
 
-<a href="{{ route('driver.dashboard') }}" class="la-brand">
-    @if (setting('logo_url'))
-        <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}">
-    @else
-        <span class="text-base font-extrabold text-white">{{ setting('company_name', config('app.name', 'Limo Schedule')) }}</span>
-    @endif
-    <span class="la-brand__badge">{{ __('Driver') }}</span>
-</a>
+<div class="la-brand">
+    <a href="{{ route('driver.dashboard') }}" class="la-brand__link">
+        @if (setting('logo_url'))
+            <img src="{{ setting('logo_url') }}" alt="{{ setting('company_name') }}">
+        @else
+            <span class="text-base font-extrabold text-white">{{ setting('company_name', config('app.name', 'Limo Schedule')) }}</span>
+        @endif
+        <span class="la-brand__badge">{{ __('Driver') }}</span>
+    </a>
+    <button type="button" class="la-sidebar__close" @click="sidebarOpen = false; window.laSidebar.close()" aria-label="{{ __('Close') }}" title="{{ __('Close') }}">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+    </button>
+</div>
 
 {{-- Availability — mobile menu drawer only (lg:hidden); desktop keeps it
      in the topbar. Shown first since it's the driver's #1 priority. --}}

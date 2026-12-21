@@ -18,7 +18,7 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE `translations` MODIFY `key` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL');
+        DB::statement('ALTER TABLE `translations` MODIFY `key` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL');
     }
 
     public function down(): void
@@ -27,6 +27,6 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE `translations` MODIFY `key` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL');
+        DB::statement('ALTER TABLE `translations` MODIFY `key` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL');
     }
 };

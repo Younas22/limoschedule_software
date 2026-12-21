@@ -188,7 +188,7 @@ class Booking extends Model
 
     public function getTypeLabelAttribute(): string
     {
-        return self::TYPES[$this->type] ?? ucfirst(str_replace('_', ' ', $this->type));
+        return __(self::TYPES[$this->type] ?? ucfirst(str_replace('_', ' ', $this->type)));
     }
 
     public function getStatusLabelAttribute(): string

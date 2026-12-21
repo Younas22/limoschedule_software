@@ -115,7 +115,7 @@
                 <select id="type" name="type" x-model="type" required
                     class="la-input">
                     @foreach ($types as $value => $label)
-                        <option value="{{ $value }}">{{ $label }}</option>
+                        <option value="{{ $value }}">{{ __($label) }}</option>
                     @endforeach
                 </select>
                 <x-admin.input-error :messages="$errors->get('type')" />
@@ -126,7 +126,7 @@
                 <select id="status" name="status" required
                     class="la-input">
                     @foreach ($statuses as $value => $label)
-                        <option value="{{ $value }}" @selected(old('status', $booking?->status ?? 'pending') === $value)>{{ $label }}</option>
+                        <option value="{{ $value }}" @selected(old('status', $booking?->status ?? 'pending') === $value)>{{ __($label) }}</option>
                     @endforeach
                 </select>
                 <x-admin.input-error :messages="$errors->get('status')" />

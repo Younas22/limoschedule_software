@@ -24,7 +24,7 @@
                     <select name="type" class="la-input la-input--sm !w-auto">
                         <option value="">{{ __('All Types') }}</option>
                         @foreach (\App\Models\Booking::TYPES as $value => $label)
-                            <option value="{{ $value }}" @selected($type === $value)>{{ $label }}</option>
+                            <option value="{{ $value }}" @selected($type === $value)>{{ __($label) }}</option>
                         @endforeach
                     </select>
                 </div>

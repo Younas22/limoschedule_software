@@ -26,7 +26,7 @@
         ->values();
     $initialStops = old('stops', []);
     $initialReturnStops = old('return_stops', []);
-    $serviceTypes = collect(\App\Models\Booking::TYPES)->map(fn ($label, $value) => ['value' => $value, 'label' => $label])->values();
+    $serviceTypes = collect(\App\Models\Booking::TYPES)->map(fn ($label, $value) => ['value' => $value, 'label' => __($label)])->values();
     $googleMapsKey = config('services.google_maps.key');
     $dialCodes = \App\Models\DialCode::query()
         ->whereNotNull('iso2')

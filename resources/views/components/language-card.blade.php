@@ -2,7 +2,7 @@
 
 <x-language-flag :language="$language" class="lsw-flag--lg" />
 <span class="lsw-card__text">
-    <span class="lsw-card__native" dir="{{ $language->direction ?? 'ltr' }}">{{ $language->native_name ?: $language->name }}</span>
+    <span class="lsw-card__native">{{ $language->native_name ?: $language->name }}</span>
     <span class="lsw-card__name">{{ $language->name }}</span>
 </span>
 @if ($active)

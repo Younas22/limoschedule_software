@@ -325,7 +325,13 @@ html.lsw-lock { overflow: hidden; }
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 1.25rem 1.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-luxury-border) transparent;
 }
+
+.lsw-modal__grid::-webkit-scrollbar { width: 6px; }
+.lsw-modal__grid::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--color-luxury-border); }
+.lsw-modal__grid::-webkit-scrollbar-track { background: transparent; }
 
 @media (min-width: 640px) {
     .lsw-modal__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
